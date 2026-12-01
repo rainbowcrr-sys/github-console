@@ -168,7 +168,7 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
 </div>
 
 <script>
-const BUILD='20261201-2200-replay';
+const BUILD='20261201-2300-fastio';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -311,7 +311,20 @@ async function putInput(bytes){
     }
   }
 }
-const sendBytes=bytes=>enqueue(()=>putInput(bytes));
+/* 低延迟：输入直接 POST 到同域 /io/in，Worker 反代后写进 PTY fd，
+   不经过仓库 commit。隧道不可用时才回退仓库通道（那条才需要串行防 409）。 */
+async function ioSend(bytes){
+  try{
+    const r=await fetch('/io/in',{method:'POST',cache:'no-store',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({data:b64(new Uint8Array(bytes))})});
+    return r.ok;
+  }catch(e){return false;}
+}
+async function sendBytes(bytes){
+  if(await ioSend(bytes))return true;
+  return enqueue(()=>putInput(bytes));
+}
 const sendStr=s=>sendBytes(new TextEncoder().encode(s));
 
 /* ---------- 会话 ---------- */
@@ -374,21 +387,49 @@ async function pollSvc(force){
     $('#svc').classList.add('show');
   }catch(e){/* 文件还没生成 */}
 }
-async function poll(){
-  pollSvc();pollSnap();pollAuto();
+async function poll(){ pollSvc();pollSnap();pollAuto(); }
+
+let ioSince=0;
+function applyFrame(d){
+  if(d.session_id){
+    if(curSid&&d.session_id!==curSid){
+      say('dim',`⟳ 上一会话结束，新会话 #${d.session_id} 已继承仓库文件`);
+      lastSig='';ioSince=0;
+    }
+    curSid=d.session_id;
+  }
+  if(d.dur_min)sessionDur=Number(d.dur_min)||180;
+  if(!waited){waited=true;sayOnce('● Ubuntu 终端已接入');}
+}
+/* 兜底：隧道没起来 / 切换窗口期，才读仓库里的低频快照 */
+async function repoPoll(){
   try{
     const j=await api(`/contents/${LIVE}?t=${Date.now()}`);
     const d=JSON.parse(decB64(j.content));
-    if(d.session_id!==curSid){
-      if(curSid)say('dim',`⟳ 上一会话结束，新会话 #${d.session_id} 已继承仓库文件`);
-      curSid=d.session_id;lastSig='';
-    }
-    if(d.dur_min)sessionDur=Number(d.dur_min)||180;
-    if(!waited){waited=true;sayOnce('● Ubuntu 终端已接入');}
+    applyFrame(d);
     renderTerm(d.lines||[],d.tail||'');
   }catch(e){
     const sec=Math.floor((Date.now()-started)/1000);
     if(!waited&&sec>15)say('dim','● 会话已派发，runner 正在排队 / 启动 Ubuntu…');
+  }
+}
+/* 主通道：同域长轮询，VM 一有输出立刻返回，端到端约 0.1~0.3 秒 */
+async function ioPoll(){
+  while(true){
+    try{
+      const r=await fetch('/io/out?since='+ioSince+'&_='+Date.now(),{cache:'no-store'});
+      if(!r.ok)throw new Error('io '+r.status);
+      const d=await r.json();
+      if(d.session_id||d.dur_min)applyFrame(d);
+      if(d.seq&&d.seq>ioSince&&d.lines){
+        ioSince=d.seq;
+        renderTerm(d.lines,d.tail||'');
+      }
+      dot(true);
+    }catch(e){
+      try{await repoPoll();}catch(_){}
+      await sleep(900);
+    }
   }
 }
 
@@ -837,6 +878,7 @@ $('#paneclose').onclick=()=>$('#pane').classList.remove('show');
   localStorage.setItem('gh_seq',String(seqBase));
   await loadCfg();
   await ensureSession();poll();pollSvc(true);pollSnap(true);pollAuto(true);
+  ioPoll();                       // 低延迟主通道，后台常驻长轮询
   setInterval(poll,1200);
   setInterval(async()=>{
     try{
