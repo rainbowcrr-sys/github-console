@@ -147,7 +147,7 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
     <div class="tabpane" id="tab-persist" style="display:none">
       <div class="sec">
         <label class="opt"><input type="checkbox" id="autocol" checked> 全自动保护（默认开启，不用管）</label>
-        <div class="tiny">会话后台每 <b>45 秒</b>自动扫一遍 VM，有变化就存进仓库；<b>接力后自动解回</b>。你在任意位置写文件、装软件、建网站都会被保住，<b>不需要指定路径或点任何按钮</b>。</div>
+        <div class="tiny">会话后台每轮随机 <b>3~10 分钟</b>扫一遍 VM，有变化就存进仓库；<b>接力后自动解回</b>。写文件、装软件、建网站都会被保住：apt / npm / pip 装的包、项目依赖、自启服务、启动脚本全部自动重放，<b>不需要指定路径或点任何按钮</b>。</div>
       </div>
       <div class="sec">
         <div class="lbl">当前保护状态</div>
@@ -168,7 +168,7 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
 </div>
 
 <script>
-const BUILD='20261201-2100-terminal';
+const BUILD='20261201-2200-replay';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -731,15 +731,20 @@ async function pollAuto(force){
     if(j.content===lastAuto)return;lastAuto=j.content;
     const m=JSON.parse(decB64(j.content));
     const mb=(m.bytes||0)/1048576, tot=(m.total_bytes||0)/1048576;
+    const iv=String(m.interval_sec||'');
+    const ivTxt=iv.startsWith('random:')?'3~10 分钟':(iv?esc(iv)+' 秒':'自动');
+    const ins=m.install||{};
     $('#autoInfo').innerHTML=`已保护 <b>${esc(String(m.file_count||0))}</b> 个文件 · `+
-      `快照 <b>${mb.toFixed(1)} MB</b> / ${esc(String(m.parts||0))} 片 · 每 <b>${esc(String(m.interval_sec||60))} 秒</b>自动检测 · 接力自动恢复`;
+      `快照 <b>${mb.toFixed(1)} MB</b> / ${esc(String(m.parts||0))} 片 · 每 <b>${ivTxt}</b>自动检测 · `+
+      `已记录 <b>${esc(String((ins.apt||[]).length))}</b> 个 apt 包 · 接力自动重装`;
     $('#autoTime').textContent=m.created_at?('· 上次 '+esc(String(m.created_at).slice(9,11)+':'+String(m.created_at).slice(11,13)+':'+String(m.created_at).slice(13,15))+'Z'):'';
     $('#auto').classList.add('show');
     $('#autoStat').innerHTML=
       `<div class="runrow"><span class="rst ok">● 运行中</span><span class="rtime">${esc(m.created_at||'')}</span></div>`+
       `<div class="runrow"><span>快照</span><span class="rid">${esc(m.id||'')}</span></div>`+
       `<div class="runrow"><span>覆盖 ${esc(String((m.watch_dirs||[]).length))} 类目录 · ${esc(String(m.file_count||0))} 文件 · 原始 ${tot.toFixed(1)} MB</span></div>`+
-      `<div class="tiny" style="padding:5px 2px">内容不变就不提交；仓库恒定只留 1 份快照。软件清单（apt/pip/docker/crontab）一并保存，接力后自动补装。</div>`;
+      `<div class="runrow"><span>安装清单</span><span class="rid">apt ${esc(String(((m.install||{}).apt||[]).length))} · npm-g ${esc(String(((m.install||{}).npm_global||[]).length))} · 项目 ${esc(String(((m.install||{}).npm_projects||[]).length))} · unit ${esc(String(((m.install||{}).systemctl_enabled||[]).length))}</span></div>`+
+      `<div class="tiny" style="padding:5px 2px">内容不变就不提交；仓库恒定只留 1 份快照。装过的包、项目依赖、自启服务和 ~/autostart 脚本接力后自动重放。</div>`;
   }catch(e){
     $('#autoInfo').innerHTML='<span class="warn">守护进程启动中，首轮自动保存约 30 秒后完成</span>';
     $('#auto').classList.add('show');
