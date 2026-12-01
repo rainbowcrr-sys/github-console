@@ -168,7 +168,7 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
 </div>
 
 <script>
-const BUILD='20261130-1245-edge';
+const BUILD='20261201-2100-terminal';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -315,7 +315,7 @@ const sendBytes=bytes=>enqueue(()=>putInput(bytes));
 const sendStr=s=>sendBytes(new TextEncoder().encode(s));
 
 /* ---------- 会话 ---------- */
-let sessionRun=null,sessionStart=0,seenSession=Number(localStorage.getItem('gh_s')||0);
+let sessionRun=null,sessionStart=0,sessionDur=180,seenSession=Number(localStorage.getItem('gh_s')||0);
 async function ensureSession(){
   let j;
   try{j=await api('/actions/workflows/session.yml/runs?status=in_progress&per_page=5');}
@@ -336,7 +336,7 @@ function attach(r){sessionRun=r.id;sessionStart=new Date(r.run_started_at).getTi
 function dot(on){$('#dot').className='dot'+(on?'':' off');}
 function tick(){
   if(!sessionStart)return;
-  const left=sessionStart+345*60*1000-Date.now();
+  const left=sessionStart+sessionDur*60*1000-Date.now();
   if(left<=0){$('#eta').textContent='接力中…';return;}
   const h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
   $('#eta').textContent=`剩余 ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} → 自动接力`;
@@ -348,7 +348,7 @@ async function pollSnap(force){
   if(!force && Date.now()-(window.__snapAt||0)<60000)return;
   window.__snapAt=Date.now();
   try{
-    const j=await api('/contents/state/snapshot/manifest.json?t='+Date.now());
+    const j=await api('/contents/state/autosave/manifest.json?t='+Date.now());
     if(j.content===lastSnap)return;lastSnap=j.content;
     const m=JSON.parse(decB64(j.content));
     $('#svcsnap').innerHTML='<span style="color:#3fb950">· VM 快照 '+esc(m.id||'')+
@@ -369,7 +369,7 @@ async function pollSvc(force){
     $('#svcurl').innerHTML=
       (site?'<a href="'+esc(site)+'" target="_blank" rel="noopener">'+esc(site)+'</a>　':'')+
       (panel?'<a href="'+esc(panel)+'" target="_blank" rel="noopener">'+esc(panel)+'</a>　':'');
-    $('#svcauth').innerHTML='主站与面板分离　· 面板首次访问在域名后加 <code>?k=你设的口令</code>';
+    $('#svcauth').innerHTML='主站与终端分离　· 终端首次访问在域名后加 <code>?k=你设的口令</code>';
     $('#svctime').textContent=s.version?('· v'+esc(String(s.version).slice(-6))):'';
     $('#svc').classList.add('show');
   }catch(e){/* 文件还没生成 */}
@@ -383,6 +383,7 @@ async function poll(){
       if(curSid)say('dim',`⟳ 上一会话结束，新会话 #${d.session_id} 已继承仓库文件`);
       curSid=d.session_id;lastSig='';
     }
+    if(d.dur_min)sessionDur=Number(d.dur_min)||180;
     if(!waited){waited=true;sayOnce('● Ubuntu 终端已接入');}
     renderTerm(d.lines||[],d.tail||'');
   }catch(e){
