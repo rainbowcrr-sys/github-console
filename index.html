@@ -168,7 +168,7 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
 </div>
 
 <script>
-const BUILD='20261201-2300-fastio';
+const BUILD='20261201-2330-clean';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -384,7 +384,9 @@ async function pollSvc(force){
       (panel?'<a href="'+esc(panel)+'" target="_blank" rel="noopener">'+esc(panel)+'</a>　':'');
     $('#svcauth').innerHTML='主站与终端分离　· 终端首次访问在域名后加 <code>?k=你设的口令</code>';
     $('#svctime').textContent=s.version?('· v'+esc(String(s.version).slice(-6))):'';
-    $('#svc').classList.add('show');
+    // 平时不挂彩色横幅；只有切换窗口才提示一句
+    if(st==='switching')$('#svc').classList.add('show');
+    else $('#svc').classList.remove('show');
   }catch(e){/* 文件还没生成 */}
 }
 async function poll(){ pollSvc();pollSnap();pollAuto(); }
@@ -779,7 +781,7 @@ async function pollAuto(force){
       `快照 <b>${mb.toFixed(1)} MB</b> / ${esc(String(m.parts||0))} 片 · 每 <b>${ivTxt}</b>自动检测 · `+
       `已记录 <b>${esc(String((ins.apt||[]).length))}</b> 个 apt 包 · 接力自动重装`;
     $('#autoTime').textContent=m.created_at?('· 上次 '+esc(String(m.created_at).slice(9,11)+':'+String(m.created_at).slice(11,13)+':'+String(m.created_at).slice(13,15))+'Z'):'';
-    $('#auto').classList.add('show');
+    $('#auto').classList.remove('show');
     $('#autoStat').innerHTML=
       `<div class="runrow"><span class="rst ok">● 运行中</span><span class="rtime">${esc(m.created_at||'')}</span></div>`+
       `<div class="runrow"><span>快照</span><span class="rid">${esc(m.id||'')}</span></div>`+
@@ -788,7 +790,7 @@ async function pollAuto(force){
       `<div class="tiny" style="padding:5px 2px">内容不变就不提交；仓库恒定只留 1 份快照。装过的包、项目依赖、自启服务和 ~/autostart 脚本接力后自动重放。</div>`;
   }catch(e){
     $('#autoInfo').innerHTML='<span class="warn">守护进程启动中，首轮自动保存约 30 秒后完成</span>';
-    $('#auto').classList.add('show');
+    $('#auto').classList.remove('show');
     $('#autoStat').innerHTML='<div class="tiny">等第一份快照生成，之后全自动，无需操作。</div>';
   }
 }
