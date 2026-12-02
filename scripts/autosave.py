@@ -461,6 +461,19 @@ def commit(items, fp, force=False, inst=None):
             tree.append({'path': FPREFIX + '/' + rel, 'mode': '100644',
                          'type': 'blob', 'sha': j['sha']})
 
+    # ---- 周榜增量：只有内容 id 与数字，无用户名无正文，明文进仓库给 Worker 读 ----
+    try:
+        wf = '/var/www/community-data/weekly-source.json'
+        if os.path.isfile(wf):
+            wr = open(wf, 'rb').read()
+            st, j = gh('POST', '/git/blobs',
+                       {'content': b64(wr), 'encoding': 'base64'})
+            if st in (200, 201) and 'sha' in j:
+                tree.append({'path': 'state/weekly-source.json', 'mode': '100644',
+                             'type': 'blob', 'sha': j['sha']})
+    except Exception as e:
+        print('autosave: weekly skip %s' % e, flush=True)
+
     # ---- 加密保险箱：敏感目录只以密文进仓库，与本次快照同一次原子提交 ----
     vault_ok = False
     try:
