@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261202T132539Z",
+  "updated_at": "20261202T141658Z",
   "count": 400,
   "files": [
     {
@@ -89,10 +89,6 @@
     {
       "name": "var/lib/mysql/mysql_upgrade_history",
       "size": 242
-    },
-    {
-      "name": "var/www/community-data/reg_open",
-      "size": 2
     },
     {
       "name": "var/www/html/community/index.php",
@@ -1601,6 +1597,10 @@
     {
       "name": "etc/systemd/system/hosted-compute-agent.service",
       "size": 260
+    },
+    {
+      "name": "etc/systemd/system/hv-kvp-daemon.service.d/override.conf",
+      "size": 173
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
