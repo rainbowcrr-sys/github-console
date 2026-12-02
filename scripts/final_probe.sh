@@ -25,6 +25,22 @@ echo "ADMIN_PANEL -> $C" >> "$LOG" 2>&1
 C2=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 12 \
      http://127.0.0.1/_sys/control 2>/dev/null || echo 000)
 echo "ANON_PANEL -> $C2" >> "$LOG" 2>&1
+# 视觉实测：admin 身份徽章 / 控制台入口 / 控制台框架 / 超管 Hero
+HOME_HTML=$(curl -sS --max-time 12 -H "Cookie: cmty_sid=$SID" \
+            http://127.0.0.1/ 2>/dev/null || echo '')
+U_HTML=$(curl -sS --max-time 12 -H "Cookie: cmty_sid=$SID" \
+         http://127.0.0.1/u/admin 2>/dev/null || echo '')
+P_HTML=$(curl -sS --max-time 12 -H "Cookie: cmty_sid=$SID" \
+         http://127.0.0.1/_sys/control 2>/dev/null || echo '')
+echo "VIS_HOME_ADMIN_BADGE=$(printf '%s' "$HOME_HTML" | grep -c 'gh-admin')" >> "$LOG" 2>&1
+echo "VIS_HOME_CONSOLE_LINK=$(printf '%s' "$HOME_HTML" | grep -c 'gh-console-link')" >> "$LOG" 2>&1
+echo "VIS_PROFILE_HERO=$(printf '%s' "$U_HTML" | grep -c 'gh-hero admin')" >> "$LOG" 2>&1
+echo "VIS_PROFILE_ADMIN=$(printf '%s' "$U_HTML" | grep -c 'gh-admin')" >> "$LOG" 2>&1
+echo "VIS_CONSOLE_SHELL=$(printf '%s' "$P_HTML" | grep -c 'adm-shell')" >> "$LOG" 2>&1
+echo "VIS_CONSOLE_KPI=$(printf '%s' "$P_HTML" | grep -c 'adm-kpi')" >> "$LOG" 2>&1
+echo "VIS_CONSOLE_TABLE=$(printf '%s' "$P_HTML" | grep -c 'adm-table')" >> "$LOG" 2>&1
+EMOJI_N=$(printf '%s%s%s' "$HOME_HTML" "$U_HTML" "$P_HTML" | grep -cP '[\x{1F300}-\x{1FAFF}]' 2>/dev/null || true)
+echo "VIS_NO_EMOJI=${EMOJI_N:-0}" >> "$LOG" 2>&1
 sudo -n -u www-data php -r 'require "/var/www/html/community/lib.php"; $sid=trim((string)@file_get_contents("/tmp/vf_sid")); $s=d_read($SESSIONS_F); unset($s[$sid]); d_write($SESSIONS_F,$s); echo "SESSIONS_LEFT=".count(d_read($SESSIONS_F))."\n";' >> "$LOG" 2>&1
 rm -f /tmp/vf_sid
 for p in / /login /register /u/admin /weekly /search /assets/style.css \
