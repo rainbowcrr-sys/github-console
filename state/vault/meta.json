@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "alg": "AES-256-CBC + PBKDF2-SHA256(200000) + random salt + HMAC-SHA256",
+  "created_at": "2026-12-02T14:06:56Z",
+  "session_id": "recovered-from-snap_20261202T132539Z_366905",
+  "dirs": [
+    "/var/www/community-data"
+  ],
+  "plain_bytes": 1146,
+  "enc_bytes": 1168,
+  "key_source": "GitHub Actions Secret DATA_ENC_KEY",
+  "note": "仓库里只有密文；明文只存在于 VM 的 /run/community/key 与内存里"
+}

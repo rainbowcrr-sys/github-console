@@ -1,0 +1,1607 @@
+{
+  "updated_at": "20261202T132539Z",
+  "count": 400,
+  "files": [
+    {
+      "name": "home/runner/.bash_profile",
+      "size": 67
+    },
+    {
+      "name": "home/runner/.bashrc",
+      "size": 3771
+    },
+    {
+      "name": "home/runner/.docker/config.json",
+      "size": 167
+    },
+    {
+      "name": "home/runner/.profile",
+      "size": 807
+    },
+    {
+      "name": "opt/volume-initializer/initialize-volume.sh",
+      "size": 1059
+    },
+    {
+      "name": "usr/local/bin/LICENSE.txt",
+      "size": 4943
+    },
+    {
+      "name": "usr/local/bin/activate-global-python-argcomplete",
+      "size": 253
+    },
+    {
+      "name": "usr/local/bin/bazel",
+      "size": 2343
+    },
+    {
+      "name": "usr/local/bin/bazelisk",
+      "size": 2343
+    },
+    {
+      "name": "usr/local/bin/corepack",
+      "size": 174
+    },
+    {
+      "name": "usr/local/bin/n",
+      "size": 55570
+    },
+    {
+      "name": "usr/local/bin/npm",
+      "size": 54
+    },
+    {
+      "name": "usr/local/bin/npx",
+      "size": 2921
+    },
+    {
+      "name": "usr/local/bin/pipx",
+      "size": 206
+    },
+    {
+      "name": "usr/local/bin/register-python-argcomplete",
+      "size": 246
+    },
+    {
+      "name": "usr/local/bin/userpath",
+      "size": 219
+    },
+    {
+      "name": "usr/local/bin/yarn",
+      "size": 1015
+    },
+    {
+      "name": "usr/local/bin/yarnpkg",
+      "size": 1015
+    },
+    {
+      "name": "usr/local/bin/zstdgrep",
+      "size": 3869
+    },
+    {
+      "name": "usr/local/bin/zstdless",
+      "size": 197
+    },
+    {
+      "name": "var/lib/mysql/ib_buffer_pool",
+      "size": 3482
+    },
+    {
+      "name": "var/lib/mysql/mysql_upgrade_history",
+      "size": 242
+    },
+    {
+      "name": "var/www/community-data/reg_open",
+      "size": 2
+    },
+    {
+      "name": "var/www/html/community/index.php",
+      "size": 158
+    },
+    {
+      "name": "var/www/html/community/lib.php",
+      "size": 11962
+    },
+    {
+      "name": "var/www/html/community/login.php",
+      "size": 1133
+    },
+    {
+      "name": "var/www/html/community/logout.php",
+      "size": 122
+    },
+    {
+      "name": "var/www/html/community/register.php",
+      "size": 2555
+    },
+    {
+      "name": "var/www/html/index.html",
+      "size": 93
+    },
+    {
+      "name": "etc/cron.d/e2scrub_all",
+      "size": 188
+    },
+    {
+      "name": "etc/cron.d/php",
+      "size": 712
+    },
+    {
+      "name": "etc/mysql/debian-start",
+      "size": 120
+    },
+    {
+      "name": "etc/nginx/conf.d/00-realip.conf",
+      "size": 61
+    },
+    {
+      "name": "etc/nginx/fastcgi.conf",
+      "size": 1125
+    },
+    {
+      "name": "etc/nginx/fastcgi_params",
+      "size": 1126
+    },
+    {
+      "name": "etc/nginx/koi-utf",
+      "size": 2837
+    },
+    {
+      "name": "etc/nginx/koi-win",
+      "size": 2223
+    },
+    {
+      "name": "etc/nginx/nginx.conf",
+      "size": 1547
+    },
+    {
+      "name": "etc/nginx/proxy_params",
+      "size": 204
+    },
+    {
+      "name": "etc/nginx/scgi_params",
+      "size": 704
+    },
+    {
+      "name": "etc/nginx/sites-available/default",
+      "size": 582
+    },
+    {
+      "name": "etc/nginx/sites-enabled/default",
+      "size": 582
+    },
+    {
+      "name": "etc/nginx/snippets/fastcgi-php.conf",
+      "size": 423
+    },
+    {
+      "name": "etc/nginx/snippets/snakeoil.conf",
+      "size": 217
+    },
+    {
+      "name": "etc/nginx/uwsgi_params",
+      "size": 733
+    },
+    {
+      "name": "etc/nginx/win-utf",
+      "size": 3071
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/10-mysqlnd.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/10-pdo.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/15-xml.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-amqp.ini",
+      "size": 54
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-apcu.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-bcmath.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-bz2.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-calendar.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-ctype.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-curl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-dba.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-dom.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-enchant.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-exif.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-ffi.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-fileinfo.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-ftp.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-gd.ini",
+      "size": 64
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-gettext.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-gmp.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-iconv.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-igbinary.ini",
+      "size": 364
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-imagick.ini",
+      "size": 60
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-intl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-ldap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-mbstring.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-memcache.ini",
+      "size": 1909
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-mongodb.ini",
+      "size": 21
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-msgpack.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-mysqli.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-odbc.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-pdo_dblib.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-pdo_firebird.ini",
+      "size": 81
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-pdo_mysql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-pdo_odbc.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-pdo_pgsql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-pdo_sqlite.ini",
+      "size": 77
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-pgsql.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-phar.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-posix.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-pspell.ini",
+      "size": 20
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-readline.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-shmop.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-simplexml.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-snmp.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-soap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-sockets.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-sqlite3.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-sysvmsg.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-sysvsem.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-sysvshm.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-tidy.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-tokenizer.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-xdebug.ini",
+      "size": 25
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-xmlreader.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-xmlwriter.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-xsl.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-yaml.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-zip.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/20-zmq.ini",
+      "size": 17
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/25-memcached.ini",
+      "size": 6765
+    },
+    {
+      "name": "etc/php/8.5/cgi/conf.d/25-redis.ini",
+      "size": 33
+    },
+    {
+      "name": "etc/php/8.5/cgi/php.ini",
+      "size": 70628
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/10-mysqlnd.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/10-pdo.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/15-xml.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-amqp.ini",
+      "size": 54
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-apcu.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-bcmath.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-bz2.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-calendar.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-ctype.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-curl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-dba.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-dom.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-enchant.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-exif.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-ffi.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-fileinfo.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-ftp.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-gd.ini",
+      "size": 64
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-gettext.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-gmp.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-iconv.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-igbinary.ini",
+      "size": 364
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-imagick.ini",
+      "size": 60
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-intl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-ldap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-mbstring.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-memcache.ini",
+      "size": 1909
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-mongodb.ini",
+      "size": 21
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-msgpack.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-mysqli.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-odbc.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-pdo_dblib.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-pdo_firebird.ini",
+      "size": 81
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-pdo_mysql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-pdo_odbc.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-pdo_pgsql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-pdo_sqlite.ini",
+      "size": 77
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-pgsql.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-phar.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-posix.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-pspell.ini",
+      "size": 20
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-readline.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-shmop.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-simplexml.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-snmp.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-soap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-sockets.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-sqlite3.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-sysvmsg.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-sysvsem.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-sysvshm.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-tidy.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-tokenizer.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-xdebug.ini",
+      "size": 25
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-xmlreader.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-xmlwriter.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-xsl.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-yaml.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-zip.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/20-zmq.ini",
+      "size": 17
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/25-memcached.ini",
+      "size": 6765
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/25-redis.ini",
+      "size": 33
+    },
+    {
+      "name": "etc/php/8.5/cli/php.ini",
+      "size": 70624
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/10-mysqlnd.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/10-pdo.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/15-xml.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-amqp.ini",
+      "size": 54
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-apcu.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-bcmath.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-bz2.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-calendar.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-ctype.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-curl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-dba.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-dom.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-enchant.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-exif.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-ffi.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-fileinfo.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-ftp.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-gd.ini",
+      "size": 64
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-gettext.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-gmp.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-iconv.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-igbinary.ini",
+      "size": 364
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-imagick.ini",
+      "size": 60
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-intl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-ldap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-mbstring.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-memcache.ini",
+      "size": 1909
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-mongodb.ini",
+      "size": 21
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-msgpack.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-mysqli.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-odbc.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_dblib.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_firebird.ini",
+      "size": 81
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_mysql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_odbc.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_pgsql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_sqlite.ini",
+      "size": 77
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pgsql.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-phar.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-posix.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pspell.ini",
+      "size": 20
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-readline.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-shmop.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-simplexml.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-snmp.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-soap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-sockets.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-sqlite3.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-sysvmsg.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-sysvsem.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-sysvshm.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-tidy.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-tokenizer.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-xdebug.ini",
+      "size": 25
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-xmlreader.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-xmlwriter.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-xsl.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-yaml.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-zip.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-zmq.ini",
+      "size": 17
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/25-memcached.ini",
+      "size": 6765
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/25-redis.ini",
+      "size": 33
+    },
+    {
+      "name": "etc/php/8.5/fpm/php-fpm.conf",
+      "size": 5427
+    },
+    {
+      "name": "etc/php/8.5/fpm/php.ini",
+      "size": 70628
+    },
+    {
+      "name": "etc/php/8.5/fpm/pool.d/www.conf",
+      "size": 22110
+    },
+    {
+      "name": "etc/php/8.5/mods-available/amqp.ini",
+      "size": 54
+    },
+    {
+      "name": "etc/php/8.5/mods-available/apcu.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/mods-available/bcmath.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/mods-available/bz2.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/calendar.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/mods-available/ctype.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/mods-available/curl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/mods-available/dba.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/dom.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/enchant.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/mods-available/exif.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/mods-available/ffi.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/mods-available/fileinfo.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/mods-available/ftp.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/mods-available/gd.ini",
+      "size": 64
+    },
+    {
+      "name": "etc/php/8.5/mods-available/gettext.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/mods-available/gmp.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/iconv.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/mods-available/igbinary.ini",
+      "size": 364
+    },
+    {
+      "name": "etc/php/8.5/mods-available/imagick.ini",
+      "size": 60
+    },
+    {
+      "name": "etc/php/8.5/mods-available/intl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/mods-available/ldap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/mods-available/mbstring.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/mods-available/memcache.ini",
+      "size": 1909
+    },
+    {
+      "name": "etc/php/8.5/mods-available/memcached.ini",
+      "size": 6765
+    },
+    {
+      "name": "etc/php/8.5/mods-available/mongodb.ini",
+      "size": 21
+    },
+    {
+      "name": "etc/php/8.5/mods-available/msgpack.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/mods-available/mysqli.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/mods-available/mysqlnd.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/mods-available/odbc.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/mods-available/pcov.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/mods-available/pdo.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/mods-available/pdo_dblib.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/mods-available/pdo_firebird.ini",
+      "size": 81
+    },
+    {
+      "name": "etc/php/8.5/mods-available/pdo_mysql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/mods-available/pdo_odbc.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/mods-available/pdo_pgsql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/mods-available/pdo_sqlite.ini",
+      "size": 77
+    },
+    {
+      "name": "etc/php/8.5/mods-available/pgsql.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/mods-available/phar.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/mods-available/posix.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/mods-available/pspell.ini",
+      "size": 20
+    },
+    {
+      "name": "etc/php/8.5/mods-available/readline.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/mods-available/redis.ini",
+      "size": 33
+    },
+    {
+      "name": "etc/php/8.5/mods-available/shmop.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/mods-available/simplexml.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/mods-available/snmp.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/mods-available/soap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/mods-available/sockets.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/mods-available/sqlite3.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/mods-available/sysvmsg.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/mods-available/sysvsem.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/mods-available/sysvshm.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/mods-available/tidy.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/mods-available/tokenizer.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/mods-available/xdebug.ini",
+      "size": 25
+    },
+    {
+      "name": "etc/php/8.5/mods-available/xml.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/xmlreader.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/mods-available/xmlwriter.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/mods-available/xsl.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/yaml.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/mods-available/zip.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/zmq.ini",
+      "size": 17
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/10-mysqlnd.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/10-pdo.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/15-xml.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-amqp.ini",
+      "size": 54
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-apcu.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-bcmath.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-bz2.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-calendar.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-ctype.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-curl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-dba.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-dom.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-enchant.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-exif.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-ffi.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-fileinfo.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-ftp.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-gd.ini",
+      "size": 64
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-gettext.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-gmp.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-iconv.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-igbinary.ini",
+      "size": 364
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-imagick.ini",
+      "size": 60
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-intl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-ldap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-mbstring.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-memcache.ini",
+      "size": 1909
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-mongodb.ini",
+      "size": 21
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-msgpack.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-mysqli.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-odbc.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-pdo_dblib.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-pdo_firebird.ini",
+      "size": 81
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-pdo_mysql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-pdo_odbc.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-pdo_pgsql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-pdo_sqlite.ini",
+      "size": 77
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-pgsql.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-phar.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-posix.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-pspell.ini",
+      "size": 20
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-readline.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-shmop.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-simplexml.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-snmp.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-soap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-sockets.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-sqlite3.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-sysvmsg.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-sysvsem.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-sysvshm.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-tidy.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-tokenizer.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-xdebug.ini",
+      "size": 25
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-xmlreader.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-xmlwriter.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-xsl.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-yaml.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-zip.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/20-zmq.ini",
+      "size": 17
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/25-memcached.ini",
+      "size": 6765
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/conf.d/25-redis.ini",
+      "size": 33
+    },
+    {
+      "name": "etc/php/8.5/phpdbg/php.ini",
+      "size": 70628
+    },
+    {
+      "name": "etc/postgresql/18/main/environment",
+      "size": 315
+    },
+    {
+      "name": "etc/postgresql/18/main/pg_ctl.conf",
+      "size": 143
+    },
+    {
+      "name": "etc/postgresql/18/main/pg_hba.conf",
+      "size": 5934
+    },
+    {
+      "name": "etc/postgresql/18/main/pg_ident.conf",
+      "size": 2681
+    },
+    {
+      "name": "etc/postgresql/18/main/postgresql.conf",
+      "size": 32830
+    },
+    {
+      "name": "etc/postgresql/18/main/start.conf",
+      "size": 317
+    },
+    {
+      "name": "etc/profile.d/01-locale-fix.sh",
+      "size": 96
+    },
+    {
+      "name": "etc/profile.d/70-systemd-shell-extra.sh",
+      "size": 1484
+    },
+    {
+      "name": "etc/profile.d/80-systemd-osc-context.sh",
+      "size": 4476
+    },
+    {
+      "name": "etc/profile.d/Z99-cloud-locale-test.sh",
+      "size": 3415
+    },
+    {
+      "name": "etc/profile.d/Z99-cloudinit-warnings.sh",
+      "size": 844
+    },
+    {
+      "name": "etc/profile.d/apps-bin-path.sh",
+      "size": 840
+    },
+    {
+      "name": "etc/profile.d/bash_completion.sh",
+      "size": 747
+    },
+    {
+      "name": "etc/profile.d/debuginfod.sh",
+      "size": 923
+    },
+    {
+      "name": "etc/profile.d/gawk.sh",
+      "size": 757
+    },
+    {
+      "name": "etc/profile.d/linux-base-sgx.sh",
+      "size": 62
+    },
+    {
+      "name": "etc/systemd/system/chronyd.service",
+      "size": 2003
+    },
+    {
+      "name": "etc/systemd/system/cloud-final.service.wants/snapd.seeded.service",
+      "size": 308
+    },
+    {
+      "name": "etc/systemd/system/cloud-init-local.service.requires/configure-dm-snapshot-growpart.service",
+      "size": 322
+    },
+    {
+      "name": "etc/systemd/system/cloud-init.target.wants/cloud-config.service",
+      "size": 1154
+    },
+    {
+      "name": "etc/systemd/system/cloud-init.target.wants/cloud-final.service",
+      "size": 1256
+    },
+    {
+      "name": "etc/systemd/system/cloud-init.target.wants/cloud-init-local.service",
+      "size": 1243
+    },
+    {
+      "name": "etc/systemd/system/cloud-init.target.wants/cloud-init-main.service",
+      "size": 1014
+    },
+    {
+      "name": "etc/systemd/system/cloud-init.target.wants/cloud-init-network.service",
+      "size": 1399
+    },
+    {
+      "name": "etc/systemd/system/configure-dm-snapshot-growpart.service",
+      "size": 322
+    },
+    {
+      "name": "etc/systemd/system/dbus-org.freedesktop.ModemManager1.service",
+      "size": 515
+    },
+    {
+      "name": "etc/systemd/system/dbus-org.freedesktop.resolve1.service",
+      "size": 1991
+    },
+    {
+      "name": "etc/systemd/system/default.target.wants/netavark-dhcp-proxy.service",
+      "size": 248
+    },
+    {
+      "name": "etc/systemd/system/default.target.wants/nvmefc-boot-connections.service",
+      "size": 628
+    },
+    {
+      "name": "etc/systemd/system/default.target.wants/nvmf-autoconnect.service",
+      "size": 685
+    },
+    {
+      "name": "etc/systemd/system/emergency.target.wants/grub-initrd-fallback.service",
+      "size": 409
+    },
+    {
+      "name": "etc/systemd/system/final.target.wants/snapd.system-shutdown.service",
+      "size": 608
+    },
+    {
+      "name": "etc/systemd/system/firewalld.service.wants/netavark-firewalld-reload.service",
+      "size": 414
+    },
+    {
+      "name": "etc/systemd/system/getty.target.wants/getty@tty1.service",
+      "size": 2028
+    },
+    {
+      "name": "etc/systemd/system/graphical.target.wants/udisks2.service",
+      "size": 207
+    },
+    {
+      "name": "etc/systemd/system/hibernate.target.wants/grub2-common.service",
+      "size": 772
+    },
+    {
+      "name": "etc/systemd/system/hosted-compute-agent.service",
+      "size": 260
+    }
+  ],
+  "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
+}

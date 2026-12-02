@@ -1,0 +1,68 @@
+name: 会话容器
+on:
+  repository_dispatch:
+    types: [start-session]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: single-session
+  cancel-in-progress: false
+
+jobs:
+  session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 继承上一个会话的文件
+        run: |
+          echo "== 从仓库继承到的产物 =="
+          find output state -type f ! -name .gitkeep | sort | tail -n 40 || true
+          echo "共 $(find output state -type f ! -name .gitkeep | wc -l) 个文件"
+
+      - name: 初始化环境（清 Apache 默认页 / 起 nginx / 起 sshd / 恢复数据）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          BRANCH: ${{ github.ref_name }}
+          PANEL_KEY: ${{ secrets.PANEL_KEY }}
+          DATA_ENC_KEY: ${{ secrets.DATA_ENC_KEY }}
+        run: bash state/restore.sh
+
+      - name: 启动交互式 Ubuntu PTY（随机 1~3h，段内留 15 分钟给影子机预热）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          BRANCH: ${{ github.ref_name }}
+          PANEL_KEY: ${{ secrets.PANEL_KEY }}
+        run: |
+          mkdir -p state/live state/in
+          python3 scripts/pty_bridge.py
+
+      - name: 段末保温 8 分钟（影子机接管窗口）
+        if: always()
+        run: sleep 480
+
+      - name: 自动开启下一个会话（影子机已就绪则跳过）
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # 影子机一旦 ready 就已成为新主，绝不再开一台 session.yml
+          if gh api "repos/$GH_REPO/contents/state/standby_ready.json" --jq .sha >/dev/null 2>&1; then
+            echo "影子机已接管，跳过 session.yml 接力"; exit 0
+          fi
+          if gh api "repos/$GH_REPO/contents/state/relay.off" --jq .sha >/dev/null 2>&1; then
+            echo "检测到 relay.off，跳过自动接力"; exit 0
+          fi
+          ref=$(gh api "repos/$GH_REPO" --jq .default_branch)
+          gh workflow run session.yml --ref "$ref"
+          echo "兜底已开启下一个会话"
