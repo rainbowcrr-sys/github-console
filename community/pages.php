@@ -85,25 +85,36 @@ function page_home(string $tab, string $sort, int $page, string $cat): void {
         $total = count($items); $items = sort_items($items, $sort);
     }
     $items = array_slice($items, ($page - 1) * $CFG['page_size'], $CFG['page_size']);
-    if (!$items) echo '<div class="gh-empty">' . h(t('empty')) . '</div>';
+    if (!$items) {
+        echo '<div class="gh-empty"><b>' . h(t('empty')) . '</b>' .
+             h(t('anonymous_tip'));
+        if ($ME !== null && can_interact()) {
+            echo '<br><a class="gh-btn ghost" href="' .
+                 h($tab === 'discuss' ? '/t/new' : '/a/new') . '">' .
+                 h($tab === 'discuss' ? t('new_thread') : t('new_article')) . '</a>';
+        }
+        echo '</div>';
+    }
     foreach ($items as $o) ui_card($o);
     ui_pager($page, $total, $base . '&sort=' . rawurlencode($sort));
     echo '</div><aside class="gh-col-side">';
     $scores = weekly_scores();
     foreach (['article'=>'articles', 'thread'=>'discuss'] as $k => $label) {
         $cards = weekly_cards($scores, $k, 3);
-        echo '<section class="gh-side"><h3>' . h(t('last_week')) . ' · ' . h(t($label)) . '</h3>';
+        echo '<section class="gh-side weekly"><h3>' . h(t('last_week')) . ' · ' .
+             h(t($label)) . '</h3>';
         if (!$cards) echo '<p class="gh-hint">' . h(t('weekly_note')) . '</p>';
         else { echo '<ol class="gh-rank">'; $i = 1;
             foreach ($cards as $c) {
-                echo '<li><a href="' . h($c['link']) . '">' . h($c['title']) . '</a>' .
-                     '<span>' . (int)$c['score'] . '</span></li>'; $i++;
+                echo '<li><span class="gh-rank-n">' . $i . '</span>' .
+                     '<a href="' . h($c['link']) . '">' . h($c['title']) . '</a>' .
+                     '<span><b>' . (int)$c['score'] . '</b></span></li>'; $i++;
             }
             echo '</ol>';
         }
         echo '<a class="gh-mini" href="/weekly">' . h(t('all_time')) . '</a></section>';
     }
-    echo '<section class="gh-side"><h3>' . h(t('official')) . '</h3>';
+    echo '<section class="gh-side official"><h3>' . h(t('official')) . '</h3>';
     echo '<p class="gh-hint">' . h(meta_get('badge_text', t('official'))) . '</p></section>';
     echo '</aside></div>';
     ui_foot();
@@ -153,15 +164,31 @@ function page_profile(string $name): void {
         page_404(); return;
     }
     $rec = $u[$name];
+    $isAdm = is_admin($name);
     ui_head($name, '');
-    echo '<div class="gh-profile-head">' . ui_avatar($name, 72);
-    echo '<div><h1>' . h($name) . '</h1>';
-    if (($rec['role'] ?? '') === 'superadmin' && (D($ADMINS_F)[$name] ?? 0) === 1)
-        echo '<span class="gh-badge">' . h(meta_get('badge_text', t('official'))) . '</span>';
-    if ($rec['banned'] ?? false) echo '<span class="gh-badge grey">' . h(t('banned')) . '</span>';
+    $fo = D($GLOBALS['FOLLOWS_F']); $fr = D($GLOBALS['FRIENDS_F']);
+    $followers = 0; $following = 0; $friends = 0;
+    foreach ($fo as $k => $v) { [$a,$b] = explode('|',$k,2);
+        if ($b === $name) $followers++; if ($a === $name) $following++; }
+    foreach ($fr as $k => $v) if (str_starts_with($k,'f|')) { [$a,$b] = explode('|',substr($k,2),2);
+        if ($a === $name || $b === $name) $friends++; }
+
+    echo '<div class="gh-hero' . ($isAdm ? ' admin' : '') . '">' .
+         '<div class="gh-hero-top"></div><div class="gh-hero-in">' .
+         ui_avatar($name, 64) . '<div class="gh-hero-txt"><h1>' . h($name);
+    if ($isAdm) echo '<span class="gh-admin">ADMIN</span>';
+    if ($rec['banned'] ?? false) echo '<span class="gh-badge red">' . h(t('banned')) . '</span>';
+    echo '</h1>';
     echo '<p class="gh-hint">' . h((string)($rec['bio'] ?? '')) . '</p>';
-    echo '<p class="gh-hint">' . h(t('joined')) . ' ' . h(gmdate('Y-m-d', (int)$rec['at'])) . '</p>';
-    echo '</div><div class="gh-profile-actions">';
+    echo '<p class="gh-hint">' . h(t('joined')) . ' ' .
+         h(gmdate('Y-m-d', (int)$rec['at'])) . '</p></div>';
+    echo '<div class="gh-hero-actions">';
+    if ($isAdm && $ME === $name) {
+        echo '<a class="gh-btn gh-console-link" href="' . h(sys_path()) . '">' .
+             h(t('sys_title')) . '</a>';
+        echo '<a class="gh-btn ghost" href="/a/new?root=official">' .
+             h(t('new_article')) . '</a>';
+    }
     if ($ME !== null && $ME !== $name) {
         $fs = is_following($name) ? 'off' : 'on';
         echo '<form method="post" action="/act/follow">' . ui_hidden('tk', form_token()) .
@@ -176,16 +203,24 @@ function page_profile(string $name): void {
              '<button class="gh-btn ghost">' . h($fbtn) . '</button></form>';
         if (is_mutual($ME, $name)) echo '<span class="gh-badge">' . h(t('mutual')) . '</span>';
     }
+    echo '</div></div><div class="gh-stats-row">';
+    if ($isAdm) {
+        $reports = 0;
+        foreach (D($GLOBALS['REPORTS_F']) as $e) if (($e['state'] ?? '') === 'open') $reports++;
+        echo '<span>' . h(t('all')) . ' <b>' . count($u) . '</b></span>';
+        echo '<span>' . h(t('articles')) . ' <b>' . count(art_index()) . '</b></span>';
+        echo '<span>' . h(t('discuss')) . ' <b>' . count(th_index()) . '</b></span>';
+        echo '<span>' . h(t('report')) . ' <b>' . $reports . '</b></span>';
+    } else {
+        echo '<span>' . h(t('followers')) . ' <b>' . $followers . '</b></span>' .
+             '<span>' . h(t('following')) . ' <b>' . $following . '</b></span>' .
+             '<span>' . h(t('friends')) . ' <b>' . $friends . '</b></span>';
+    }
     echo '</div></div>';
-    $fo = D($GLOBALS['FOLLOWS_F']); $fr = D($GLOBALS['FRIENDS_F']);
-    $followers = 0; $following = 0; $friends = 0;
-    foreach ($fo as $k => $v) { [$a,$b] = explode('|',$k,2);
-        if ($b === $name) $followers++; if ($a === $name) $following++; }
-    foreach ($fr as $k => $v) if (str_starts_with($k,'f|')) { [$a,$b] = explode('|',substr($k,2),2);
-        if ($a === $name || $b === $name) $friends++; }
-    echo '<div class="gh-counts"><span>' . h(t('followers')) . ' <b>' . $followers . '</b></span>' .
-         '<span>' . h(t('following')) . ' <b>' . $following . '</b></span>' .
-         '<span>' . h(t('friends')) . ' <b>' . $friends . '</b></span></div>';
+    if ($isAdm && $ME === $name) {
+        echo '<div class="adm-note">' . h(t('sys_title')) . ' · ' . h(sys_path()) .
+             ' · ' . h(t('audit_log')) . '</div>';
+    }
     echo '<div class="gh-two"><section><h2>' . h(t('my_articles')) . '</h2>';
     $n = 0;
     foreach (art_index() as $a) if ($a['by'] === $name && (!($a['deleted']??0) || $ME === $name || is_admin())) {
@@ -296,6 +331,9 @@ function reply_block(string $obj, array $rec): void {
 
 function editor(string $action, string $title, string $body, array $extra): void {
     echo '<div class="gh-editor"><h1>' . h($title) . '</h1>';
+    echo '<div class="gh-editor-bar"><span>Markdown</span><span>**粗体** `代码`</span>' .
+         '<span>``` 代码块</span><span>&gt; 引用</span><span>@用户名</span>' .
+         '<span>' . h(t('big_note')) . '</span></div>';
     echo ui_form_open($action);
     echo '<label>' . h(t('title')) . '<input name="title" required maxlength="200" value="' .
          h((string)($extra['title'] ?? '')) . '"></label>';
