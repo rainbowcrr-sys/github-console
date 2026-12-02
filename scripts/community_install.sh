@@ -38,6 +38,19 @@ for f in /var/www/html/index.php /var/www/html/community/*.php; do
 done
 echo "  all php -l OK"
 
+echo "== [2.5] 正文不设字节上限（php-fpm 侧同步放开） =="
+for ini in /etc/php/*/fpm/php.ini; do
+  [ -f "$ini" ] || continue
+  sudo -n sed -i -E \
+    -e 's/^;?post_max_size[[:space:]]*=.*/post_max_size = 256M/' \
+    -e 's/^;?memory_limit[[:space:]]*=.*/memory_limit = 512M/' \
+    -e 's/^;?max_execution_time[[:space:]]*=.*/max_execution_time = 300/' \
+    -e 's/^;?max_input_time[[:space:]]*=.*/max_input_time = 300/' "$ini" 2>/dev/null || true
+done
+sudo -n bash -c 'for u in /etc/systemd/system/php*-fpm.service /lib/systemd/system/php*-fpm.service; do [ -f "$u" ] && systemctl restart "$(basename "$u")" 2>/dev/null; done' || true
+sleep 2
+echo "  php-fpm 已重启"
+
 echo "== [3/7] nginx 前端控制器 =="
 SOCK=$(ls /run/php/php*-fpm.sock 2>/dev/null | head -1)
 if [ -z "$SOCK" ]; then
@@ -94,9 +107,24 @@ PHP
 sudo -n -u www-data php /tmp/init.php || { echo "  FAIL init"; exit 1; }
 rm -f /tmp/init.php
 
-echo "== [7/7] 本地状态码实测 =="
-for p in / /login /register /u/admin /weekly /search /assets/style.css; do
+echo "== [7/7] 状态码 + 301 + 零污染冒烟测试 =="
+for p in / /login /register /u/admin /weekly /search /assets/style.css /api/weekly.json; do
   c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 "http://127.0.0.1$p" 2>/dev/null || echo 000)
-  echo "  $p -> $c"
+  echo "  LOCAL $p -> $c"
 done
+echo "  旧入口 301（不带 -L，期望 301）:"
+for p in /community/register.php /community/login.php /community/logout.php /community/index.php; do
+  c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 "http://127.0.0.1$p" 2>/dev/null || echo 000)
+  echo "  OLD $p -> $c"
+done
+echo "  零污染冒烟测试（数据全落 /tmp，跑完即删）:"
+curl -fsS "${A[@]}" "$BASE/community/smoke.php?ref=main" -o /tmp/community_smoke.php \
+  || { echo "  FAIL smoke 下载"; exit 1; }
+rm -rf /tmp/cmty_smoke /tmp/lib_smoke.php /tmp/store_smoke.php
+sed 's#/var/www/community-data#/tmp/cmty_smoke#g' /var/www/html/community/lib.php   > /tmp/lib_smoke.php
+sed 's#/var/www/community-data#/tmp/cmty_smoke#g' /var/www/html/community/store.php > /tmp/store_smoke.php
+sudo -n -u www-data php /tmp/community_smoke.php
+SM=$?
+rm -rf /tmp/cmty_smoke /tmp/lib_smoke.php /tmp/store_smoke.php /tmp/community_smoke.php
+echo "  SMOKE_RC=$SM"
 echo "== COMMUNITY_INSTALL_DONE =="
