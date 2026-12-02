@@ -256,7 +256,10 @@ function is_banned(?string $u = null): bool {
     $users = D($USERS_F);
     return (bool)($users[$u]['banned'] ?? false);
 }
-function can_interact(): bool { return $ME !== null && !is_banned(); }
+function can_interact(): bool {
+    global $ME;
+    return $ME !== null && !is_banned();
+}
 function need_login(): void {
     global $ME;
     if ($ME === null) { header('Location: /login?next=' . rawurlencode((string)($_SERVER['REQUEST_URI'] ?? '/')), true, 302); exit; }

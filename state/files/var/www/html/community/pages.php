@@ -212,6 +212,15 @@ function page_profile(string $name): void {
         }
     }
     if (!$n) echo '<p class="gh-hint">' . h(t('empty')) . '</p>';
+    echo '</section><section><h2>' . h(t('recent_likes')) . '</h2>';
+    $liked = [];
+    foreach (art_index() as $id => $a) if ($a['by'] === $name && !($a['deleted']??0))
+        $liked[] = ['c'=>article_card($a), 'n'=>(int)($a['like']??0)];
+    foreach (th_index() as $id => $x) if ($x['by'] === $name && !($x['deleted']??0))
+        $liked[] = ['c'=>thread_card($x), 'n'=>(int)($x['like']??0)];
+    usort($liked, fn($a,$b) => $b['n'] <=> $a['n']);
+    foreach (array_slice($liked, 0, 5) as $l) ui_card($l['c']);
+    if (!$liked) echo '<p class="gh-hint">' . h(t('empty')) . '</p>';
     echo '</section>';
     if ($ME === $name) {
         echo '<section class="gh-settings"><h2>' . h(t('settings')) . '</h2>';

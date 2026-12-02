@@ -397,13 +397,38 @@ function search_all(string $q): array {
 }
 
 /* ---------- 周榜：从 Worker 拿 id+分数，本地补标题作者 ---------- */
+function weekly_local(): array {
+    /* 本地兜底：与 Worker 同口径 Star×3 + 赞×2 + 浏览×1，按 a_/t_ 分榜 Top10。
+       Worker 未接管 / CF 侧被挡时，周榜照样出真实数据。 */
+    global $WEEKLY_F;
+    $raw = is_file($WEEKLY_F) ? (string)file_get_contents($WEEKLY_F) : '';
+    $j = $raw !== '' ? json_decode($raw, true) : null;
+    $out = ['article'=>[], 'thread'=>[]];
+    if (!is_array($j) || !isset($j['items'])) return $out;
+    foreach ($j['items'] as $id => $v) {
+        if (str_starts_with((string)$id, 'a_')) $g = 'article';
+        elseif (str_starts_with((string)$id, 't_')) $g = 'thread';
+        else continue;
+        $score = (int)($v['star'] ?? 0) * 3 + (int)($v['like'] ?? 0) * 2 + (int)($v['view'] ?? 0);
+        if ($score <= 0) continue;
+        $out[$g][] = ['id'=>(string)$id, 'score'=>$score];
+    }
+    foreach (['article','thread'] as $k) {
+        usort($out[$k], fn($a,$b) => $b['score'] <=> $a['score']);
+        $out[$k] = array_slice($out[$k], 0, 10);
+    }
+    return $out;
+}
 function weekly_scores(): array {
     $url = 'https://rainbowcrrsys.de5.net/api/weekly.json';
-    $ctx = stream_context_create(['http' => ['timeout' => 4, 'header' => "Accept: application/json\r\n"]]);
+    $ctx = stream_context_create(['http' => ['timeout' => 2,
+        'header' => "Accept: application/json\r\n"]]);
     $raw = @file_get_contents($url, false, $ctx);
-    if ($raw === false) return [];
-    $j = json_decode($raw, true);
-    return is_array($j) ? $j : [];
+    if ($raw !== false) {
+        $j = json_decode($raw, true);
+        if (is_array($j) && isset($j['article']) && isset($j['thread'])) return $j;
+    }
+    return weekly_local();
 }
 function weekly_cards(array $scores, string $kind, int $top = 10): array {
     $out = [];

@@ -89,6 +89,15 @@ function handle_post(): ?string {
     if (!guard_post()) { ui_msg_h(t('err_bot')); exit; }
     if (!can_interact() && !is_admin()) { ui_msg_h(t('readonly')); exit; }
 
+    /* 类目新建 */
+    if ($uri === '/cat/new') {
+        $root = post_str('root'); $parent = post_str('parent');
+        if ($root !== 'official') $root = 'users:' . $ME;
+        if (!cat_can_manage($root)) { ui_msg_h(t('no_perm')); exit; }
+        $id = cat_new($parent, $root, post_str('name', 60));
+        redirect('/cat/new?root=' . rawurlencode($root) . '&parent=' . rawurlencode($parent));
+    }
+
     /* 文章 */
     if ($uri === '/a/new') {
         $title = post_str('title', 200); $body = (string)($_POST['body'] ?? '');
@@ -111,17 +120,6 @@ function handle_post(): ?string {
         $a['badge'] = is_admin() && (int)($_POST['badge'] ?? 0) === 1 ? 1 : (int)($a['badge'] ?? 0);
         $a['edited'] = time(); art_put($a);
         audit('article_edit', $a['id']);
-        redirect('/a/' . $a['id']);
-    }
-    if (preg_match('#^/a/(a_[a-f0-9]+)/move$#', $uri, $m)) {
-        $a = art_get($m[1]);
-        if (!$a || (($a['by'] ?? '') !== $ME && !is_admin())) { ui_msg_h(t('no_perm')); exit; }
-        $cat = post_str('cat'); $cd = cat_get($cat);
-        if ($cd && ($cd['root'] ?? '') === ($a['root'] ?? '')) {
-            @unlink(art_file($a));
-            $a['cat'] = $cat; art_put($a);
-            art_write($a, (string)art_read_safe($a), false);
-        }
         redirect('/a/' . $a['id']);
     }
     if ($uri === '/act/rollback') {
@@ -217,14 +215,19 @@ function handle_post(): ?string {
         redirect('/a/' . $id);
     }
     if (in_array($uri, ['/act/pin','/act/featured','/act/soft'], true)) {
-        if (!is_admin()) { ui_msg_h(t('no_perm')); exit; }
         $obj = post_str('obj', 64); $rec = obj_rec($obj);
+        $owner = (string)($rec['by'] ?? '');
+        if ($uri === '/act/soft') {
+            if (!$rec || ($owner !== $ME && !is_admin())) { ui_msg_h(t('no_perm')); exit; }
+        } elseif (!is_admin()) {
+            ui_msg_h(t('no_perm')); exit;
+        }
         if ($rec) {
             $f = ['/act/pin'=>'pinned', '/act/featured'=>'featured', '/act/soft'=>'deleted'][$uri];
             $rec[$f] = (int)($_POST['val'] ?? 0);
             obj_rec_put($obj, $rec); audit($f, $obj, (string)$rec[$f]);
         }
-        redirect((string)($_POST['back'] ?? '/'));
+        redirect((string)($_POST['back'] ?? obj_link($obj)));
     }
     if ($uri === '/notices/read') {
         $n = D($GLOBALS['NOTICES_F']);
@@ -284,6 +287,10 @@ function handle_post(): ?string {
                 $u[$who]['banned'] = $do === 'ban' ? 1 : 0; W($USERS_F, $u);
             }
             audit($do, $who);
+        } elseif ($do === 'profile') {
+            $u = D($USERS_F); $who = post_str('who');
+            if (isset($u[$who])) { $u[$who]['bio'] = post_str('bio', 500); W($USERS_F, $u); }
+            audit('profile_edit', $who);
         } elseif ($do === 'limit') {
             meta_set('reg_limit', (string)max(0, min(100, (int)post_str('val'))));
             audit('reg_limit', post_str('val'));
