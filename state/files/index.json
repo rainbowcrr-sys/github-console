@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261202T174435Z",
+  "updated_at": "20261202T182913Z",
   "count": 400,
   "files": [
     {
@@ -117,6 +117,10 @@
     {
       "name": "var/www/html/community/ui.php",
       "size": 9676
+    },
+    {
+      "name": "var/www/html/index.html",
+      "size": 93
     },
     {
       "name": "var/www/html/index.php",
@@ -1597,10 +1601,6 @@
     {
       "name": "etc/systemd/system/graphical.target.wants/udisks2.service",
       "size": 207
-    },
-    {
-      "name": "etc/systemd/system/hibernate.target.wants/grub2-common.service",
-      "size": 772
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
