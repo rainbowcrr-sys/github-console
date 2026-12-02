@@ -1,4 +1,4 @@
-=== FINAL PROBE 2026-12-02T17:38:40Z ===
+=== FINAL PROBE 2026-12-02T17:43:39Z ===
 --- [1/3] 前端控制器安装 + 全量冒烟 ---
 == [1/7] 下载社区源码 ==
   ok index.php (23187 bytes)
@@ -20,7 +20,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 == [4/7] 权限 ==
 == [5/7] admin 双处提权（不动口令哈希、不动其他用户） ==
 admin role=superadmin + admins.d=1
-users=1 sessions=1
+users=1 sessions=0
 == [6/7] 初始化板块 / 官文根 / 注册开关 / meta ==
 boards=4 official_root=ok
 articles=0 threads=0
@@ -90,7 +90,8 @@ VIS_CONSOLE_SHELL=1
 VIS_CONSOLE_KPI=1
 VIS_CONSOLE_TABLE=1
 VIS_NO_EMOJI=0
-SESSIONS_LEFT=1
+SESSIONS_LEFT=0
+SESSIONS_RESTORED=0
 FINALPUB / -> 200
 FINALPUB /login -> 200
 FINALPUB /register -> 200
@@ -103,9 +104,12 @@ FINALPUB /_sys/control -> 404
 FINALPUB /community/register.php -> 301
 --- [3/3] 强制同步（周榜源 + 加密包进仓库） ---
 autosave: packing 545 files -> 3.0 MB / 1 parts
-vault: packed 1 dirs / 3873 bytes plain -> 3904 bytes cipher
-AUTOSAVE OK snap_20261202T173856Z_990026 files=545 bytes=3142092 parts=1 commit=d475849
+vault: packed 1 dirs / 5443 bytes plain -> 5472 bytes cipher
+autosave: vault blob fail data.bin 403
+autosave: vault blob fail data.mac 403
+autosave: vault blob fail meta.json 403
+AUTOSAVE OK snap_20261202T174354Z_990026 files=545 bytes=3142092 parts=1 commit=51ea161
 SYNC_RC=0
 --- 数据零残留核验 ---
-CHK users=1 admin_role=superadmin admins_d=1 hash_kept=yes articles=0 threads=0 boards=4 sessions=1
+CHK users=1 admin_role=superadmin admins_d=1 hash_kept=yes articles=0 threads=0 boards=4 sessions=0
 === PROBE_DONE ===
