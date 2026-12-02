@@ -1,0 +1,26 @@
+name: 每周推荐 Worker 部署
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - name: 从仓库取部署脚本（不依赖 checkout 快照）
+        run: |
+          curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+               -H "Accept: application/vnd.github.raw" \
+               "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/scripts/cf_weekly_deploy.py?ref=main" \
+               -o /tmp/cf_weekly_deploy.py
+      - name: 建 KV + 上传 Worker + 绑 Cron + 绑 Route + 实测
+        run: python3 /tmp/cf_weekly_deploy.py
