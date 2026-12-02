@@ -122,6 +122,17 @@ else
 fi
 export VAULT_FILES
 
+# ---------- 3.3 交还数据目录属主给 php-fpm ----------
+# 保险箱由 root 解包，/var/www/community-data 会变成 root:root / 700。
+# php-fpm 以 www-data 跑，读不到 .d → 用户表变空、/u/<name> 全 404、
+# 注册/登录/帖子在换 VM 后集体失效。install.sh 不会在接力时跑，必须在这里修。
+echo "[3.3] 交还数据目录属主给 www-data"
+sudo -n chown -R www-data:www-data /var/www/community-data 2>/dev/null || true
+sudo -n chmod 700 /var/www/community-data 2>/dev/null || true
+sudo -n chmod 600 /var/www/community-data/*.d 2>/dev/null || true
+sudo -n chmod 644 /var/www/community-data/reg_open /var/www/community-data/weekly-source.json 2>/dev/null || true
+sudo -n -u www-data php -r 'require "/var/www/html/community/lib.php"; echo "[3.3] users=".count(d_read($USERS_F))." boards=".count(d_read($BOARDS_F))."\n";' 2>/dev/null || true
+
 # ---------- 3.1 每次新 VM 都清掉 Ubuntu/Apache2 自带欢迎页 ----------
 # 注意：只删 Apache2 那个橙色 "It works!" 页（/var/www/html/index.html），
 # nginx 自己的 index.nginx-debian.html 保留。按内容判断，绝不误删你自己放的 index.html。
