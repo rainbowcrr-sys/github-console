@@ -1,0 +1,76 @@
+=== UI V3 PROBE 2026-12-02T23:42:20Z ===
+--- [1/8] 下载新视觉层 ---
+  ok assets/md-editor.js -> /var/www/html/assets/md-editor.js (10408 B)
+  ok community/lib.php -> /var/www/html/community/lib.php (20507 B)
+  ok community/front.php -> /var/www/html/index.php (23187 B)
+  ok community/ui.php -> /var/www/html/community/ui.php (12205 B)
+  ok assets/style.css -> /var/www/html/assets/style.css (35716 B)
+  ok community/pages.php -> /var/www/html/community/pages.php (27768 B)
+--- [2/8] PHP 语法自检 ---
+No syntax errors detected in /var/www/html/index.php
+No syntax errors detected in /var/www/html/community/actions.php
+No syntax errors detected in /var/www/html/community/lib.php
+No syntax errors detected in /var/www/html/community/md.php
+No syntax errors detected in /var/www/html/community/pages.php
+No syntax errors detected in /var/www/html/community/store.php
+No syntax errors detected in /var/www/html/community/ui.php
+PHP_LINT_BAD=0
+JS_CHECK_RC=0
+--- [3/8] 修 admin 注册时间（不再 1970-01-01） ---
+AT_OK=1970-01-01
+USERS=1 hash_kept=yes
+--- [4/8] 临时登录态（测完字节级恢复） ---
+--- [5/8] 公网状态码 ---
+PUB / -> 200
+PUB /login -> 200
+PUB /register -> 200
+PUB /u/admin -> 200
+PUB /weekly -> 200
+PUB /search -> 200
+PUB /assets/style.css -> 200
+PUB /assets/md-editor.js -> 200
+PUB /api/weekly.json -> 200
+PUB /_sys/control -> 404
+PUB /community/register.php -> 301
+ADMIN_PANEL=200
+ANON_PANEL=404
+EDITOR_CODE=200
+--- [6/8] 视觉与编辑器元素实测 ---
+VIS_gh-welcome=1
+VIS_gh-kpis=1
+VIS_gh-filters=1
+VIS_gh-quick=1
+VIS_hot_tags=0
+0
+VIS_gh-more=1
+VIS_gh-contrib=1
+VIS_gh-mini-tabs=1
+VIS_md-product=1
+VIS_md-ribbon=1
+VIS_md-paper=1
+VIS_md-outline=1
+VIS_md-status=1
+VIS_gh-console-link=1
+VIS_gh-admin=1
+VIS_data-theme=1
+VIS_PRODUCT_NAME=1
+VIS_NO_1970=1
+VIS_NO_GRADIENT=0
+0
+VIS_NO_APACHE=0
+0
+VIS_OK_TRUE=0
+0
+VIS_BTN_FIX=1
+VIS_BTN_BAD=0
+0
+VIS_NO_EMOJI=0
+--- [7/8] 恢复会话表 + 强制同步 ---
+SESSIONS_LEFT=1
+autosave: packing 546 files -> 3.0 MB / 1 parts
+vault: packed 1 dirs / 2860 bytes plain -> 2880 bytes cipher
+AUTOSAVE OK snap_20261202T234232Z_446769 files=546 bytes=3151406 parts=1 commit=d6a04c1
+SYNC_RC=0
+--- [8/8] 数据零残留核验 ---
+CHK users=1 admin_at=1970-01-01 admin_role=superadmin admins_d=1 hash_kept=yes articles=0 threads=0 boards=4 sessions=1
+=== UI_V3_DONE ===
