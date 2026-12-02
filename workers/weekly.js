@@ -104,6 +104,10 @@ export default {
     });
   },
   async scheduled(event, env) {
+    /* 北京时间周一 00:00 = UTC 周日 16:00。
+       若 Cron 绑的是「每日 16:00 UTC」，这里只在周日真正结算，语义等价。 */
+    const t = new Date(event.scheduledTime || Date.now());
+    if (t.getUTCDay() !== 0) return;
     await settle(env.WEEKLY_KV);
   }
 };
