@@ -1,0 +1,23 @@
+=== V3 LAST 2026-12-02T23:49:19Z ===
+LINT=No syntax errors detected in /var/www/html/community/pages.php
+--- 校准 admin 注册日期 ---
+REG_MIN_AT=none
+ADMIN_AT=2026-12-02 (raw=1796255360)
+VIS_DATE=注册于 2026-12-02
+VIS_NO_1970=0
+VIS_EDIT_BTN=1
+VIS_PREVIEW_BTN=1
+VIS_PRODUCT=1
+VIS_MOBILE_TABS=1
+PUB_U=200
+PUB_E=200
+SESSIONS_LEFT=0
+autosave: packing 546 files -> 3.0 MB / 1 parts
+vault: packed 1 dirs / 3407 bytes plain -> 3424 bytes cipher
+autosave: vault blob fail data.bin 403
+autosave: vault blob fail data.mac 403
+autosave: vault blob fail meta.json 403
+AUTOSAVE OK snap_20261202T234922Z_446769 files=546 bytes=3151415 parts=1 commit=a3eaa17
+SYNC_RC=0
+CHK admin_at=2026-12-02 users=1 sessions=0
+=== V3_LAST_DONE ===
