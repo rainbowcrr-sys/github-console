@@ -10,6 +10,7 @@ function ck(string $n, bool $c, string $e = ''): void {
 }
 require '/tmp/lib_smoke.php';
 require '/tmp/store_smoke.php';
+require '/var/www/html/community/actions.php';   /* rename_user() 定义在这里 */
 require '/var/www/html/community/md.php';
 
 init_store();
