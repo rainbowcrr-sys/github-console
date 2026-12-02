@@ -1,17 +1,23 @@
 server {
     listen 80 default_server;
     listen [::]:80 default_server;
-    root /var/www/html;
-    index index.html index.php;
     server_name _;
-    location / { try_files $uri $uri/ =404; }
+    root /var/www/html;
+    index index.php index.html;
+
+    # Worker 透传 CF-Connecting-IP；00-realip.conf 已 set_real_ip_from 127.0.0.1
+    # 这里再把原始头交给 PHP，双重保险
+    location /assets/ { try_files $uri =404; }
+    location ~ ^/(community-data|articles|\.git) { deny all; }
+    location / { try_files $uri $uri/ /index.php?$query_string; }
     location ~ \.php$ {
-        include fastcgi_params;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        fastcgi_param HTTP_CF_CONNECTING_IP $http_cf_connecting_ip;
-        fastcgi_param HTTP_X_FORWARDED_FOR $http_x_forwarded_for;
+        include snippets/fastcgi-php.conf;
         fastcgi_pass unix:/run/php/php-fpm.sock;
-        fastcgi_index index.php;
+        fastcgi_param HTTP_CF_CONNECTING_IP $http_cf_connecting_ip;
+        fastcgi_param HTTP_X_REAL_IP $http_x_real_ip;
+        fastcgi_param HTTP_X_FORWARDED_PROTO $http_x_forwarded_proto;
+        fastcgi_read_timeout 60;
     }
     location ~ /\. { deny all; }
+    client_max_body_size 64m;
 }
