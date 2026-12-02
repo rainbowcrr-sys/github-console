@@ -464,19 +464,28 @@ def commit(items, fp, force=False, inst=None):
     # ---- 加密保险箱：敏感目录只以密文进仓库，与本次快照同一次原子提交 ----
     vault_ok = False
     try:
-        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        _here = os.path.dirname(os.path.abspath(__file__))
+        for cand in (_here,
+                     os.path.join(os.environ.get('GITHUB_WORKSPACE', ''), 'scripts'),
+                     '/home/runner/work/github-console/github-console/scripts'):
+            if cand and cand not in sys.path:
+                sys.path.insert(0, cand)
         import data_vault
         vdir = '/tmp/vault_commit_%d' % os.getpid()
         shutil.rmtree(vdir, ignore_errors=True)
         if data_vault.build_local(vdir):
+            got = 0
             for vf in ('data.bin', 'data.mac', 'meta.json'):
                 vr = open(os.path.join(vdir, vf), 'rb').read()
                 st, j = gh('POST', '/git/blobs',
                            {'content': b64(vr), 'encoding': 'base64'})
-                if st in (200, 201):
+                if st in (200, 201) and 'sha' in j:
                     tree.append({'path': 'state/vault/' + vf, 'mode': '100644',
                                  'type': 'blob', 'sha': j['sha']})
-            vault_ok = True
+                    got += 1
+                else:
+                    print('autosave: vault blob fail %s %s' % (vf, st), flush=True)
+            vault_ok = (got == 3)
         shutil.rmtree(vdir, ignore_errors=True)
     except Exception as e:
         print('autosave: vault skip %s' % e, flush=True)
@@ -521,10 +530,19 @@ def commit(items, fp, force=False, inst=None):
         stale_files = [e['path'] for e in full.get('tree', [])
                        if e['type'] == 'blob' and e['path'].startswith(FPREFIX + '/')
                        and e['path'] not in keep_files]
-        cur = list(base_tree) + [
-            {'path': p, 'mode': '100644', 'type': 'blob', 'sha': None}
-            for p in set(old_parts(full)) | set(stale_files)]
-        body = {'tree': cur, 'base_tree': cm['tree']['sha']}
+        # 显式构造全量 tree，不依赖 base_tree 的同名覆盖（实测覆盖不稳定，
+        # 会导致 state/vault/* 与 manifest 停留在旧值，新分片却写进去了）。
+        keep = {}
+        for e in full.get('tree', []):
+            if e['type'] == 'blob':
+                keep[e['path']] = {'path': e['path'],
+                                   'mode': e.get('mode', '100644'),
+                                   'type': 'blob', 'sha': e['sha']}
+        for p in set(old_parts(full)) | set(stale_files):
+            keep.pop(p, None)
+        for ent in base_tree:
+            keep[ent['path']] = ent
+        body = {'tree': list(keep.values())}
         st, nt = gh('POST', '/git/trees', body)
         if st not in (200, 201):
             print('autosave: tree fail', st, str(nt)[:160], flush=True); return False
