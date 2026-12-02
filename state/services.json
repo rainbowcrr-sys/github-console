@@ -1,13 +1,13 @@
 {
   "status": "ready",
-  "site": "https://development-pricing-personnel-newfoundland.trycloudflare.com",
-  "io": "https://mobility-parents-induction-mesh.trycloudflare.com",
+  "site": "https://working-editorials-addressed-ping.trycloudflare.com",
+  "io": "https://sends-map-quiz-visual.trycloudflare.com",
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796220656095,
+  "version": 1796220736865,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-02T11:23:41Z",
+  "updated_at": "2026-12-02T14:12:16Z",
   "ssh": {
     "host": "oruxw-134-138-43-55.run.pinggy-free.link",
     "port": 35757,
