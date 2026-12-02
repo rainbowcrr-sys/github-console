@@ -146,11 +146,21 @@ def main():
     step('worker_upload', st, j)
     wok = j.get('success') is True
 
-    # 3) Cron：UTC 周日 16:00 = 北京时间周一 00:00
-    st, j = q('PUT', '/accounts/%s/workers/scripts/community-weekly/schedules' % ACC,
-              [{'cron': '0 16 * * 0'}])
-    step('cron_trigger', st, j)
-    res['cron'] = j.get('success') is True
+    # 3) Cron：UTC 周日 16:00 = 北京时间周一 00:00。
+    #    CF 对部分星期写法会报 10100，逐个回退；最终若落到「每日 16:00 UTC」，
+    #    Worker 的 scheduled() 里有 getUTCDay()===0 判断，仍只在周一结算。
+    cron_used = None
+    cron_ok = False
+    for expr in ('0 16 * * 0', '0 16 * * SUN', '0 16 * * sun',
+                 '0 16 * * 7', '0 16 * * *'):
+        st, j = q('PUT', '/accounts/%s/workers/scripts/community-weekly/schedules' % ACC,
+                  [{'cron': expr}])
+        if j.get('success') is True:
+            cron_used, cron_ok = expr, True
+            break
+    step('cron_trigger', st, j, {'expr': cron_used})
+    res['cron'] = cron_ok
+    res['cron_expr'] = cron_used
 
     # 4) Route：精确路径优先于已有 /* 通配
     pattern = HOST + '/api/weekly.json'
