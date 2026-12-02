@@ -1,4 +1,4 @@
-=== FINAL PROBE 2026-12-02T15:03:21Z ===
+=== FINAL PROBE 2026-12-02T17:06:38Z ===
 --- [1/3] 前端控制器安装 + 全量冒烟 ---
 == [1/7] 下载社区源码 ==
   ok index.php (21084 bytes)
@@ -70,11 +70,13 @@ articles=0 threads=0
   PASS 周榜双榜 + 计分
   PASS 周榜 Star×3 口径
   PASS 24h 浏览去重
-PHP Fatal error:  Uncaught Error: Call to undefined function rename_user() in /tmp/community_smoke.php:90
-Stack trace:
-#0 {main}
-  thrown in /tmp/community_smoke.php on line 90
-  SMOKE_RC=255
+  PASS 改名全量迁移
+  PASS 旧名 45 天保护
+  PASS 改名后文章署名迁移
+  PASS 中英双语键值齐全
+  PASS 审计日志落盘
+SMOKE PASS=36 FAIL=0
+  SMOKE_RC=0
 == COMMUNITY_INSTALL_DONE ==
 INSTALL_RC=0
 --- [2/3] 超管后台 / 旧入口 301 / 公网状态码 ---
@@ -93,8 +95,9 @@ FINALPUB /_sys/control -> 404
 FINALPUB /community/register.php -> 301
 --- [3/3] 强制同步（周榜源 + 加密包进仓库） ---
 autosave: packing 545 files -> 3.0 MB / 1 parts
-vault: packed 1 dirs / 3933 bytes plain -> 3952 bytes cipher
-AUTOSAVE OK snap_20261202T150334Z_170065 files=545 bytes=3136540 parts=1 commit=cab2e75
+vault: packed 1 dirs / 2682 bytes plain -> 2704 bytes cipher
+AUTOSAVE OK snap_20261202T170709Z_990026 files=545 bytes=3136540 parts=1 commit=efb2a95
 SYNC_RC=0
 --- 数据零残留核验 ---
 CHK users=1 admin_role=superadmin admins_d=1 hash_kept=yes articles=0 threads=0 boards=4 sessions=0
+=== PROBE_DONE ===
