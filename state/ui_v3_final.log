@@ -1,0 +1,51 @@
+=== UI V3 FINAL 2026-12-02T23:45:43Z ===
+--- [1/6] 修注册时间（at < 2000-01-01 都视为无效） ---
+FIXED_AT=2026-12-01 was=2026
+--- [2/6] 清空遗留测试会话 ---
+SESSIONS=0
+--- [3/6] 临时登录态测页面，结束恢复 ---
+PAGE_U_CODE=200
+PAGE_E_CODE=200
+--- [4/6] 视觉复测 ---
+VIS_gh-welcome=1
+VIS_gh-kpis=1
+VIS_gh-filters=1
+VIS_gh-quick=1
+VIS_gh-more=1
+VIS_gh-contrib=1
+VIS_gh-mini-tabs=1
+VIS_md-product=1
+VIS_md-ribbon=1
+VIS_md-paper=1
+VIS_md-outline=1
+VIS_md-status=1
+VIS_gh-console-link=1
+VIS_gh-admin=1
+VIS_data-theme=1
+VIS_PRODUCT=1
+VIS_DATE=注册于 2026-12-01
+VIS_NO_1970=0
+VIS_BTN_FIX=1
+VIS_BTN_BAD=0
+VIS_NO_GRADIENT=0
+VIS_NO_EMOJI=0
+--- [5/6] 恢复空会话 + 强制同步 ---
+SESSIONS_LEFT=0
+autosave: packing 546 files -> 3.0 MB / 1 parts
+vault: packed 1 dirs / 3034 bytes plain -> 3056 bytes cipher
+AUTOSAVE OK snap_20261202T234548Z_446769 files=546 bytes=3151406 parts=1 commit=1b4e06d
+SYNC_RC=0
+--- [6/6] 全路径 + 数据核验 ---
+PUB / -> 200
+PUB /login -> 200
+PUB /register -> 200
+PUB /u/admin -> 200
+PUB /weekly -> 200
+PUB /search -> 200
+PUB /assets/style.css -> 200
+PUB /assets/md-editor.js -> 200
+PUB /api/weekly.json -> 200
+PUB /_sys/control -> 404
+PUB /community/register.php -> 301
+CHK users=1 admin_at=2026-12-01 admin_role=superadmin admins_d=1 hash_kept=yes articles=0 threads=0 boards=4 sessions=0
+=== V3_FINAL_DONE ===
