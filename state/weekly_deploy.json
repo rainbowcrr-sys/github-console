@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-02T14:53:12Z",
+  "steps": [
+    {
+      "name": "kv_namespace",
+      "http": 200,
+      "success": true,
+      "errors": [],
+      "namespace_id": "1a57d2d0aa674bd2833674811219bb77"
+    },
+    {
+      "name": "worker_upload",
+      "http": 200,
+      "success": true,
+      "errors": []
+    },
+    {
+      "name": "cron_trigger",
+      "http": 400,
+      "success": false,
+      "errors": [
+        {
+          "code": 10100,
+          "message": "invalid cron string: 0 16 * * 0"
+        }
+      ]
+    },
+    {
+      "name": "route_bind",
+      "http": 200,
+      "success": true,
+      "errors": [],
+      "pattern": "rainbowcrrsys.de5.net/api/weekly.json"
+    }
+  ],
+  "auth_used": "bearer_raw",
+  "zone": "a982eb1e2711eac5e01dbad248abaf9e",
+  "kv": "1a57d2d0aa674bd2833674811219bb77",
+  "cron": false,
+  "route": true,
+  "api_http": 200,
+  "api_body": "{\"article\":[],\"thread\":[]}"
+}
