@@ -18,11 +18,18 @@ function switching() {
   });
 }
 
-// 网站尚未建立：只说访问正常，其他东西一概不露
-function ok() {
-  return new Response('{"ok":true}', {
-    status: 200,
-    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+// 源站隧道不可达 / 回源 5xx：诚实告知正在恢复。
+// 早期空站点时这里返回过 {"ok":true} 并伪装 200，网站建好后就成了
+// 「站挂了却显示正常」的假象，已废弃。
+function recovering() {
+  return new Response('服务正在恢复，请稍后刷新\n', {
+    status: 503,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Refresh': '10',
+      'Retry-After': '10',
+      'Cache-Control': 'no-store'
+    }
   });
 }
 
@@ -70,11 +77,10 @@ async function handle(request) {
     const init = { method: request.method, headers: h, redirect: 'manual' };
     if (request.method !== 'GET' && request.method !== 'HEAD') init.body = request.body;
     const resp = await fetch(new Request(u, init));
-    // 网站还没建（80 无服务 / 隧道源站 5xx）：只说访问正常，别的一概不露。
-    // 等你在 nginx 站点目录放好文件，这里自动变成正常反代，无需改 Worker。
-    if (resp.status >= 500) return ok();
+    // 回源 5xx 说明源站没起来，别把错误页当正常内容透出去
+    if (resp.status >= 500) return recovering();
     return resp;
-  } catch (e) { return ok(); }
+  } catch (e) { return recovering(); }
 }
 
 addEventListener('fetch', e => e.respondWith(handle(e.request)));
