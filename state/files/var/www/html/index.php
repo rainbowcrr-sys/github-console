@@ -299,106 +299,173 @@ if ($uri === '/notices') {
     ui_foot(); exit;
 }
 
-/* ---------- 超管隐藏后台：非超管 404，连存在都不暴露 ---------- */
+/* ---------- 超管控制台：非超管 404，连存在都不暴露 ---------- */
 if ($uri === sys_path()) {
     if (!is_admin()) { page_404(); exit; }
-    ui_head(t('sys_title'));
-    echo '<h1>' . h(t('sys_title')) . '</h1>';
-    echo '<div class="gh-two">';
-    echo '<section><h2>' . h(t('reg_limit')) . '</h2>' .
-         ui_form_open(sys_path()) . ui_hidden('do','limit') .
-         '<input name="val" type="number" min="0" max="100" value="' .
-         h(meta_get('reg_limit', (string)$CFG['reg_per_ip_per_hour'])) . '"> ' .
-         ui_honeypot() . '<button class="gh-btn">' . h(t('save')) . '</button></form>';
-    echo '<h2>' . h(t('reg_switch')) . '</h2>' .
-         ui_form_open(sys_path()) . ui_hidden('do','reg_switch') .
-         '<select name="val"><option value="1">on</option><option value="0">off</option></select> ' .
-         ui_honeypot() . '<button class="gh-btn">' . h(t('save')) . '</button></form>';
-    echo '<h2>' . h(t('badge_text')) . '</h2>' .
-         ui_form_open(sys_path()) . ui_hidden('do','badge') .
-         '<input name="val" maxlength="40" value="' . h(meta_get('badge_text', t('official'))) . '"> ' .
-         ui_honeypot() . '<button class="gh-btn">' . h(t('save')) . '</button></form>';
-    echo '<h2>' . h(t('admin')) . '</h2>' .
-         ui_form_open(sys_path()) . ui_hidden('do','sys_path') .
-         '<input name="val" maxlength="40" value="' . h(sys_path()) . '"> ' .
-         ui_honeypot() . '<button class="gh-btn">' . h(t('save')) . '</button></form>';
-    echo '</section>';
-    echo '<section><h2>' . h(t('boards_manage')) . '</h2>';
-    foreach (boards(true) as $id => $b) {
-        echo '<div class="gh-row">' . h($b['name']) .
-             (($b['deleted']??0) ? ' <span class="gh-badge grey">' . h(t('deleted')) . '</span>' : '') .
-             ui_form_open(sys_path()) . ui_hidden('do','board_del') . ui_hidden('id',$id) .
-             ui_honeypot() . '<button class="gh-mini">' . h(t('delete')) . '</button></form></div>';
-    }
-    echo ui_form_open(sys_path()) . ui_hidden('do','boards') .
-         '<input name="name" placeholder="' . h(t('board')) . '"> ' .
-         ui_honeypot() . '<button class="gh-btn">' . h(t('save')) . '</button></form>';
-    echo '<h2>' . h(t('ban')) . '</h2>';
-    echo ui_form_open(sys_path()) . ui_hidden('do','ban') .
-         '<input name="who" placeholder="' . h(t('name')) . '"> ' .
-         ui_honeypot() . '<button class="gh-btn">' . h(t('ban')) . '</button></form>';
-    echo ui_form_open(sys_path()) . ui_hidden('do','unban') .
-         '<input name="who" placeholder="' . h(t('name')) . '"> ' .
-         ui_honeypot() . '<button class="gh-btn ghost">' . h(t('unban')) . '</button></form>';
-    echo '</section></div>';
+    adm_head(t('sys_title'));
 
-    echo '<h2>' . h(t('report')) . '</h2>';
+    $uAll    = D($USERS_F);
+    $artAll  = art_index();
+    $thAll   = th_index();
+    $repAll  = rep_all();
+    $repOpen = 0;
+    foreach (D($REPORTS_F) as $e) if (($e['state'] ?? '') === 'open') $repOpen++;
+    $bannedN = 0;
+    foreach ($uAll as $x) if ($x['banned'] ?? false) $bannedN++;
+    $sessN   = count(D($SESSIONS_F));
+
+    adm_shell_open('overview');
+    adm_kpis([
+        [t('all') . ' · ' . t('name'), count($uAll), ''],
+        [t('articles') . ' / ' . t('discuss'), count($artAll) + count($thAll), ''],
+        [t('replies'), count($repAll), ''],
+        [t('report') . ' · open', $repOpen, $repOpen > 0 ? 'warn' : 'ok'],
+    ]);
+    echo '<div class="adm-note">' . h(t('hi')) . ' ' . h($ME) .
+         ' · ' . h(t('sys_title')) . ' ' . h(sys_path()) .
+         ' · ' . h(t('sessions')) . ' ' . $sessN . ' · ' . h(t('banned')) . ' ' . $bannedN .
+         '</div>';
+
+    /* 站点设置 */
+    adm_panel('site', t('settings'), t('reg_limit') . ' / ' . t('reg_switch') . ' / ' .
+              t('badge_text') . ' / ' . t('admin'));
+    echo '<div class="adm-grid">';
+    $siteForms = [
+        ['limit',      t('reg_limit'),
+         '<input name="val" type="number" min="0" max="100" value="' .
+         h(meta_get('reg_limit', (string)$CFG['reg_per_ip_per_hour'])) . '">'],
+        ['reg_switch', t('reg_switch'),
+         '<select name="val"><option value="1">on</option><option value="0">off</option></select>'],
+        ['badge',      t('badge_text'),
+         '<input name="val" maxlength="40" value="' . h(meta_get('badge_text', t('official'))) . '">'],
+        ['sys_path',   t('admin'),
+         '<input name="val" maxlength="40" value="' . h(sys_path()) . '">'],
+    ];
+    foreach ($siteForms as $f) {
+        echo '<div class="adm-form">' . ui_form_open(sys_path()) . ui_hidden('do', $f[0]) .
+             '<label>' . h($f[1]) . '</label>' . $f[2] . ui_honeypot() .
+             '<button class="gh-btn ghost">' . h(t('save')) . '</button></form></div>';
+    }
+    echo '</div><p class="gh-hint"><a href="/cat/new?root=official">' .
+         h(t('official_root')) . ' · ' . h(t('new_cat')) . '</a> · ' .
+         '<a href="/a/new?root=official">' . h(t('new_article')) . '</a></p>';
+    adm_panel_end();
+
+    /* 板块 */
+    adm_panel('boards', t('boards_manage'));
+    echo '<div class="adm-list">';
+    foreach (boards(true) as $id => $b) {
+        echo '<div class="adm-row"><span class="grow">' . h($b['name']) .
+             (($b['deleted'] ?? 0) ? ' <span class="gh-badge grey">' . h(t('deleted')) . '</span>' : '') .
+             '</span>' . ui_form_open(sys_path()) . ui_hidden('do','board_del') .
+             ui_hidden('id',$id) . ui_honeypot() .
+             '<button class="gh-mini">' . h(t('delete')) . '</button></form></div>';
+    }
+    echo '</div><div class="adm-form">' . ui_form_open(sys_path()) . ui_hidden('do','boards') .
+         '<input name="name" placeholder="' . h(t('board')) . '"> ' . ui_honeypot() .
+         '<button class="gh-btn">' . h(t('save')) . '</button></form></div>';
+    adm_panel_end();
+
+    /* 用户 */
+    adm_panel('users', t('ban') . ' / ' . t('profile'));
+    echo '<table class="adm-table"><thead><tr><th>' . h(t('name')) . '</th><th>role</th>' .
+         '<th>' . h(t('joined')) . '</th><th>' . h(t('banned')) . '</th></tr></thead><tbody>';
+    foreach ($uAll as $un => $ur) {
+        echo '<tr><td><a href="/u/' . rawurlencode((string)$un) . '">' . h((string)$un) . '</a>' .
+             (is_admin((string)$un) ? '<span class="gh-admin">ADMIN</span>' : '') . '</td>' .
+             '<td>' . h((string)($ur['role'] ?? 'user')) . '</td>' .
+             '<td>' . h(gmdate('Y-m-d', (int)($ur['at'] ?? 0))) . '</td>' .
+             '<td>' . (($ur['banned'] ?? false) ? '<span class="gh-badge red">' .
+             h(t('banned')) . '</span>' : '<span class="gh-badge green">ok</span>') . '</td></tr>';
+    }
+    echo '</tbody></table>';
+    foreach (['ban' => t('ban'), 'unban' => t('unban')] as $do => $label) {
+        echo '<div class="adm-form">' . ui_form_open(sys_path()) . ui_hidden('do', $do) .
+             '<label>' . h($label) . '</label><input name="who" placeholder="' . h(t('name')) .
+             '"> ' . ui_honeypot() .
+             '<button class="gh-btn ' . ($do === 'ban' ? 'danger' : 'ghost') . '">' .
+             h($label) . '</button></form></div>';
+    }
+    echo '<div class="adm-form">' . ui_form_open(sys_path()) . ui_hidden('do','profile') .
+         '<label>' . h(t('profile')) . '</label><input name="who" placeholder="' . h(t('name')) .
+         '"><input name="bio" placeholder="' . h(t('bio')) . '"> ' . ui_honeypot() .
+         '<button class="gh-btn ghost">' . h(t('save')) . '</button></form></div>';
+    adm_panel_end();
+
+    /* 内容管理 */
+    adm_panel('content', t('pin') . ' / ' . t('featured') . ' / ' . t('delete'));
+    foreach ([['pin', t('pin'), '/act/pin'], ['featured', t('featured'), '/act/featured'],
+             ['soft', t('delete'), '/act/soft']] as $x) {
+        echo '<div class="adm-form">' . ui_form_open($x[2]) . '<label>' . h($x[1]) .
+             '</label><input name="obj" placeholder="a_xxx / t_xxx" required> ' .
+             '<select name="val"><option value="1">on</option><option value="0">off</option></select> ' .
+             ui_hidden('back', sys_path()) . ui_honeypot() .
+             '<button class="gh-btn ghost">' . h($x[1]) . '</button></form></div>';
+    }
+    adm_panel_end();
+
+    /* 举报队列 */
+    adm_panel('reports', t('report'), t('report_done'));
+    $any = false;
     foreach (D($REPORTS_F) as $key => $e) {
         if (($e['state'] ?? '') !== 'open') continue;
-        echo '<article class="gh-card"><a href="' . h(obj_link((string)$e['obj'])) . '">' .
-             h((string)$e['obj']) . '</a> <span class="gh-badge grey">' . h((string)$e['cat']) . '</span>' .
-             '<div class="gh-meta">' . count($e['by'] ?? []) . ' 人 · ' .
-             h(gmdate('Y-m-d H:i', (int)$e['at'])) . '</div>';
-        foreach (array_slice($e['reasons'] ?? [], 0, 8) as $r)
-            echo '<p class="gh-hint">' . h((string)$r['by']) . ': ' . h((string)$r['text']) . '</p>';
-        echo ui_form_open(sys_path()) . ui_hidden('do','report') . ui_hidden('key',$key) .
-             '<select name="val"><option value="deleted">' . h(t('delete')) . '</option>' .
-             '<option value="warn">warn</option><option value="ignored">ignore</option></select> ' .
-             ui_honeypot() . '<button class="gh-btn ghost">' . h(t('report_done')) . '</button></form></article>';
+        $any = true;
+        echo '<div class="adm-list" style="margin-bottom:12px">';
+        echo '<div class="adm-row"><span class="grow"><a href="' .
+             h(obj_link((string)$e['obj'])) . '">' . h((string)$e['obj']) . '</a> ' .
+             '<span class="gh-badge grey">' . h((string)$e['cat']) . '</span></span>' .
+             '<span class="gh-hint">' . count($e['by'] ?? []) . ' · ' .
+             h(gmdate('Y-m-d H:i', (int)$e['at'])) . '</span></div>';
+        foreach (array_slice($e['reasons'] ?? [], 0, 6) as $r) {
+            echo '<div class="adm-row gh-hint">' . h((string)$r['by']) . ': ' .
+                 h((string)$r['text']) . '</div>';
+        }
+        echo '<div class="adm-row">' . ui_form_open(sys_path()) . ui_hidden('do','report') .
+             ui_hidden('key', (string)$key) .
+             '<select name="val"><option value="deleted">' . h(t('delete')) .
+             '</option><option value="warn">warn</option><option value="ignored">ignore</option></select> ' .
+             ui_honeypot() . '<button class="gh-btn ghost">' . h(t('report_done')) .
+             '</button></form></div></div>';
     }
-    echo '<h2>' . h(t('audit_log')) . '</h2>';
+    if (!$any) echo '<p class="gh-hint">' . h(t('empty')) . '</p>';
+    adm_panel_end();
+
+    /* 审计 */
+    adm_panel('audit', t('audit_log'));
     $au = D($AUDIT_F);
-    uasort($au, fn($a,$b) => (int)($b['at']??0) <=> (int)($a['at']??0));
-    foreach (array_slice($au, 0, 80, true) as $a) {
-        echo '<div class="gh-row gh-hint">' . h(gmdate('Y-m-d H:i', (int)$a['at'])) . ' · ' .
-             h((string)$a['by']) . ' · ' . h((string)$a['act']) . ' · ' .
-             h((string)$a['target']) . ' ' . h((string)$a['extra']) . '</div>';
+    uasort($au, fn($a,$b) => (int)($b['at'] ?? 0) <=> (int)($a['at'] ?? 0));
+    echo '<table class="adm-table"><thead><tr><th>' . h(t('at')) . '</th><th>' .
+         h(t('by')) . '</th><th>action</th><th>target</th></tr></thead><tbody>';
+    foreach (array_slice($au, 0, 60, true) as $a) {
+        echo '<tr><td>' . h(gmdate('Y-m-d H:i', (int)$a['at'])) . '</td><td>' .
+             h((string)$a['by']) . '</td><td>' . h((string)$a['act']) . '</td><td>' .
+             h((string)$a['target'] . ' ' . (string)$a['extra']) . '</td></tr>';
     }
-    echo '<h2>' . h(t('pin')) . ' / ' . h(t('featured')) . ' / ' . h(t('delete')) . '</h2>';
-    echo ui_form_open('/act/pin') . '<input name="obj" placeholder="a_xxx / t_xxx" required> ' .
-         '<select name="val"><option value="1">on</option><option value="0">off</option></select> ' .
-         ui_honeypot() . '<button class="gh-btn">' . h(t('pin')) . '</button></form>';
-    echo ui_form_open('/act/featured') . '<input name="obj" placeholder="a_xxx / t_xxx" required> ' .
-         '<select name="val"><option value="1">on</option><option value="0">off</option></select> ' .
-         ui_honeypot() . '<button class="gh-btn ghost">' . h(t('featured')) . '</button></form>';
-    echo ui_form_open('/act/soft') . '<input name="obj" placeholder="a_xxx / t_xxx" required> ' .
-         '<select name="val"><option value="1">' . h(t('delete')) . '</option><option value="0">' .
-         h(t('cancel')) . '</option></select> ' . ui_honeypot() .
-         '<button class="gh-btn ghost">' . h(t('delete')) . '</button></form>';
-    echo '<h2>' . h(t('profile')) . '</h2>';
-    echo ui_form_open(sys_path()) . ui_hidden('do','profile') .
-         '<input name="who" placeholder="' . h(t('name')) . '"> ' .
-         '<input name="bio" placeholder="' . h(t('bio')) . '"> ' . ui_honeypot() .
-         '<button class="gh-btn ghost">' . h(t('save')) . '</button></form>';
-    echo '<h2>' . h(t('category')) . '</h2>';
-    echo '<p class="gh-hint"><a href="/cat/new?root=official">' . h(t('official_root')) . ' · ' .
-         h(t('new_cat')) . '</a></p>';
-    echo '<h2>' . h(t('export')) . '</h2>';
-    $export = $_GET['export'] ?? '';
-    $dfs = glob($C_DATA . '/*.d') ?: [];
-    foreach ($dfs as $f) {
+    if (!$au) echo '<tr><td colspan="4">' . h(t('empty')) . '</td></tr>';
+    echo '</tbody></table>';
+    adm_panel_end();
+
+    /* 导出 */
+    adm_panel('export', t('export'));
+    $export = (string)($_GET['export'] ?? '');
+    echo '<div class="adm-export">';
+    foreach (glob($C_DATA . '/*.d') ?: [] as $f) {
         $n = basename($f);
-        echo '<a class="gh-mini" href="' . h(sys_path()) . '?export=' . rawurlencode($n) .
-             '">' . h($n) . ' (' . (int)filesize($f) . ' B)</a> ';
+        echo '<a href="' . h(sys_path()) . '?export=' . rawurlencode($n) . '">' .
+             h($n) . ' · ' . (int)filesize($f) . ' B</a>';
     }
-    if ($export !== '' && preg_match('/^[a-z0-9_]+\.d$/', (string)$export)) {
+    echo '</div>';
+    if ($export !== '' && preg_match('/^[a-z0-9_]+\.d$/', $export)) {
         $f = $C_DATA . '/' . $export;
         if (is_file($f)) {
-            echo '<pre class="md-pre"><code>' . h(base64_encode((string)file_get_contents($f))) .
-                 '</code></pre>';
+            echo '<pre class="md-pre"><code>' .
+                 h(base64_encode((string)file_get_contents($f))) . '</code></pre>';
         }
     }
     echo '<p class="gh-hint">/var/www/community-data/*.d · base64 原文</p>';
+    adm_panel_end();
+
+    adm_shell_close();
     ui_foot(); exit;
 }
 

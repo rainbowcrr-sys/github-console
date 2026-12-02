@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261202T170709Z",
+  "updated_at": "20261202T173856Z",
   "count": 400,
   "files": [
     {
@@ -92,7 +92,7 @@
     },
     {
       "name": "var/www/html/assets/style.css",
-      "size": 10438
+      "size": 25287
     },
     {
       "name": "var/www/html/community/actions.php",
@@ -100,7 +100,7 @@
     },
     {
       "name": "var/www/html/community/lib.php",
-      "size": 17554
+      "size": 17714
     },
     {
       "name": "var/www/html/community/md.php",
@@ -108,7 +108,7 @@
     },
     {
       "name": "var/www/html/community/pages.php",
-      "size": 16488
+      "size": 18181
     },
     {
       "name": "var/www/html/community/store.php",
@@ -116,11 +116,11 @@
     },
     {
       "name": "var/www/html/community/ui.php",
-      "size": 6885
+      "size": 9676
     },
     {
       "name": "var/www/html/index.php",
-      "size": 21084
+      "size": 23187
     },
     {
       "name": "etc/cron.d/e2scrub_all",
