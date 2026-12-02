@@ -1,11 +1,16 @@
 {
-  "at": "2026-12-02T14:53:12Z",
+  "at": "2026-12-02T14:56:06Z",
   "steps": [
     {
       "name": "kv_namespace",
-      "http": 200,
-      "success": true,
-      "errors": [],
+      "http": 400,
+      "success": false,
+      "errors": [
+        {
+          "code": 10014,
+          "message": "a namespace with this account ID and title already exists"
+        }
+      ],
       "namespace_id": "1a57d2d0aa674bd2833674811219bb77"
     },
     {
@@ -16,14 +21,10 @@
     },
     {
       "name": "cron_trigger",
-      "http": 400,
-      "success": false,
-      "errors": [
-        {
-          "code": 10100,
-          "message": "invalid cron string: 0 16 * * 0"
-        }
-      ]
+      "http": 200,
+      "success": true,
+      "errors": [],
+      "expr": "0 16 * * SUN"
     },
     {
       "name": "route_bind",
@@ -36,7 +37,8 @@
   "auth_used": "bearer_raw",
   "zone": "a982eb1e2711eac5e01dbad248abaf9e",
   "kv": "1a57d2d0aa674bd2833674811219bb77",
-  "cron": false,
+  "cron": true,
+  "cron_expr": "0 16 * * SUN",
   "route": true,
   "api_http": 200,
   "api_body": "{\"article\":[],\"thread\":[]}"
