@@ -100,6 +100,9 @@ init_store();
 if (!file_exists($OPEN_F)) @file_put_contents($OPEN_F, '1', LOCK_EX);
 if (meta_get('badge_text') === '') meta_set('badge_text', t('official'));
 if (meta_get('sys_path') === '') meta_set('sys_path', '/_sys/control');
+if (!file_exists($WEEKLY_F))
+    @file_put_contents($WEEKLY_F,
+        json_encode(['items'=>[], 'updated'=>time()], JSON_UNESCAPED_SLASHES), LOCK_EX);
 foreach ([$ART_DIR.'/official', $ART_DIR.'/users'] as $d) if (!is_dir($d)) @mkdir($d,0700,true);
 echo "boards=" . count(boards()) . " official_root=" . (is_dir($ART_DIR.'/official')?'ok':'no') . "\n";
 echo "articles=" . count(art_index()) . " threads=" . count(th_index()) . "\n";
