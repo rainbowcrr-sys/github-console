@@ -1,0 +1,22 @@
+=== ADMIN PROBE 2026-12-02T23:06:58Z ===
+USERS_KEYS=
+ADMINS_KEYS=
+KEY_FILE=yes
+DATA_DIR=total 48 drwx------ 3 root root 4096 Jan  1  1970 . drwxr-xr-x 4 root root 4096 Dec  2 23:00 .. -rw------- 1 root root   26 Jan  1  1970 admins.d drwx------ 5 root root 4096 Jan  1  1970 articles -rw------- 1 root root  273 Jan  1  1970 boards.d -rw------- 1 root root   67 Jan  1  1970 meta.d -rw------- 1 root root 4290 Jan  1  1970 reg.d -rw-r--r-- 1 root root    2 Jan  1  1970 reg_open -rw------- 1 root root   14 Jan  1  1970 sessions.d -rw------- 1 root root  176 Jan  1  1970 users.d -rw-r--r-- 1 root root   33 Jan  1  1970 weekly-source.json 
+LOCAL_U_BEFORE=404
+ADMIN_MISSING=yes
+--- 重新解密还原保险箱 ---
+vault: RESTORED 13 members from 2026-12-02T23:05:10Z (AES-256-CBC + PBKDF2-SHA256(200000) + random salt + HMAC-SHA256)
+RESTORE_RC=0
+PROMOTE_OK
+PROMOTE_RC=0
+USERS_KEYS_AFTER=admin
+LOCAL_U_AFTER=200
+PUB_U_AFTER=200
+PUB_U_BODY=<!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>admin · 社区</title><link rel="stylesheet"
+--- 强制同步（把补好的数据重新打包进仓库） ---
+autosave: packing 546 files -> 3.0 MB / 1 parts
+vault: packed 1 dirs / 5443 bytes plain -> 5472 bytes cipher
+AUTOSAVE OK snap_20261202T230702Z_446769 files=546 bytes=3142128 parts=1 commit=9a1239d
+SYNC_RC=0
+=== ADMIN_PROBE_DONE ===
