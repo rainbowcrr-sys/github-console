@@ -108,15 +108,18 @@ def main():
         json.dump(res, open(OUT, 'w'), ensure_ascii=False, indent=2)
         return 1
 
-    # 1) KV namespace
-    st, j = q('POST', '/accounts/%s/storage/kv/namespaces' % ACC,
-              {'title': 'community-weekly'})
-    ns = (j.get('result') or {}).get('id') if st in (200, 201) else None
+    # 1) KV namespace：先查后建，重跑时不产生 400
+    st, kl = q('GET', '/accounts/%s/storage/kv/namespaces?per_page=50' % ACC)
+    ns = None
+    for x in (kl.get('result') or []):
+        if x.get('title') == 'community-weekly': ns = x['id']
     if not ns:
-        st2, kl = q('GET', '/accounts/%s/storage/kv/namespaces?per_page=50' % ACC)
-        for x in (kl.get('result') or []):
-            if x.get('title') == 'community-weekly': ns = x['id']
-    step('kv_namespace', st, j, {'namespace_id': ns})
+        st, j = q('POST', '/accounts/%s/storage/kv/namespaces' % ACC,
+                  {'title': 'community-weekly'})
+        ns = (j.get('result') or {}).get('id') if st in (200, 201) else None
+        step('kv_namespace', st, j, {'namespace_id': ns})
+    else:
+        step('kv_namespace', 200, {'success': True}, {'namespace_id': ns, 'reused': True})
     res['kv'] = ns
     if not ns:
         json.dump(res, open(OUT, 'w'), ensure_ascii=False, indent=2)
