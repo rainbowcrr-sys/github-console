@@ -144,7 +144,7 @@ $T = [
   'by'=>'作者','at'=>'发布于','to'=>'至','back'=>'返回','cancel'=>'取消',
   'confirm'=>'确认','edit'=>'编辑','delete'=>'删除','move'=>'移动类目',
   'add_cat'=>'添加子目录','official_root'=>'官方','user_root'=>'用户文章',
-  'anonymous_tip'=>'登录后即可参与互动','dark_css'=>'外观',
+  'anonymous_tip'=>'登录后即可参与互动','dark_css'=>'外观','sessions'=>'会话',
  ],
  'en' => [
   'home'=>'Community','reg'=>'Register','login'=>'Log in','logout'=>'Log out',
@@ -187,7 +187,7 @@ $T = [
   'by'=>'by','at'=>'at','to'=>'to','back'=>'Back','cancel'=>'Cancel','confirm'=>'Confirm',
   'edit'=>'Edit','delete'=>'Delete','move'=>'Move','add_cat'=>'Add subcategory',
   'official_root'=>'Official','user_root'=>'User articles','anonymous_tip'=>'Log in to interact',
-  'dark_css'=>'Appearance',
+  'dark_css'=>'Appearance','sessions'=>'Sessions',
  ],
 ];
 $L = 'zh';
@@ -241,13 +241,16 @@ function cur_user(): ?string {
 $ME = cur_user();
 function is_admin(?string $u = null): bool {
     global $ME, $USERS_F, $ADMINS_F;
+    static $cache = [];
     $u = $u ?? $ME;
     if ($u === null) return false;
+    if (array_key_exists($u, $cache)) return $cache[$u];
     $users = D($USERS_F);
     $adm   = D($ADMINS_F);
     /* 两处都对上才算超管 */
-    return (($users[$u]['role'] ?? '') === 'superadmin')
-        && (($adm[$u] ?? 0) === 1);
+    $cache[$u] = (($users[$u]['role'] ?? '') === 'superadmin')
+              && (($adm[$u] ?? 0) === 1);
+    return $cache[$u];
 }
 function is_banned(?string $u = null): bool {
     global $ME, $USERS_F;
