@@ -4,6 +4,12 @@ set -u
 cd "${GITHUB_WORKSPACE:-/home/runner/work/github-console/github-console}" 2>/dev/null || true
 REPO="${GITHUB_REPOSITORY:-rainbowcrr-sys/github-console}"
 TOK="${GH_TOKEN:-}"
+# sudo -E 在 runner 上会被忽略（-E 不保环境），所以从 boot 写的 env 文件兜底
+if [ -z "$TOK" ] && [ -f /tmp/autosave.env ]; then
+  . /tmp/autosave.env 2>/dev/null || true
+  TOK="${GH_TOKEN:-}"
+fi
+if [ -z "$TOK" ]; then echo "  FAIL no GH_TOKEN"; exit 1; fi
 A=(-H "Authorization: Bearer $TOK" -H "Accept: application/vnd.github.raw")
 BASE="https://api.github.com/repos/$REPO/contents"
 mkdir -p /var/www/html/community /var/www/html/assets /var/www/community-data
