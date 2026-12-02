@@ -1,0 +1,29 @@
+=== PERMS VERIFY 2026-12-02T23:10:54Z ===
+--- 框架层：restore.sh 是否含 3.3 ---
+FRAMEWORK_33=1
+FRAMEWORK_CHOWN=1
+--- 模拟保险箱还原后的错误属主（root:root / 700） ---
+SIM_OWNER=root:root 700
+SIM_USERS=
+SIM_U_CODE=404
+--- 执行 3.3 修复 ---
+FIX_OWNER=www-data:www-data 700
+FIX_USERS=admin
+FIX_U_CODE=200
+--- 最终全路径复测（公网） ---
+FINAL / -> 200 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta nam
+FINAL /login -> 200 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta nam
+FINAL /register -> 200 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta nam
+FINAL /u/admin -> 200 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta nam
+FINAL /weekly -> 200 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta nam
+FINAL /search -> 200 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta nam
+FINAL /assets/style.css -> 200 | /* 社区视觉层 v2 · 零 JS 零 CDN · 站内无 emoji    思路：更细的中性色�
+FINAL /api/weekly.json -> 200 | {"article":[],"thread":[]}
+FINAL /_sys/control -> 404 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta nam
+FINAL /community/register.php -> 301 | <html> <head><title>301 Moved Permanently</title></head> <body> <center><h1>301 Moved P
+--- Apache 与端口 ---
+APACHE_DPKG=un  apache2        <none>       <none>       (no description available) 
+APACHE_DIR=no
+INDEX_HTML=GITHUB-CONSOLE-CLEAN-20261202-2302 nginx ready - VM 46990446769 put your own index.html here 
+PORT80=LISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=19397,fd=5),("nginx",pid=19396,fd=5),("nginx",pid=19394,fd=5),("nginx",pid=19393,fd=5),("nginx",pid=19224,fd=5)) 
+=== VERIFY_DONE ===
