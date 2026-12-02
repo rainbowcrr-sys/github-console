@@ -43,7 +43,7 @@ echo "SYNC_RC=$?" >> "$LOG" 2>&1
 echo "--- 数据零残留核验 ---" >> "$LOG" 2>&1
 sudo -n -u www-data php -r 'require "/var/www/html/community/lib.php"; $u=d_read($USERS_F); $a=d_read($ADMINS_F); echo "CHK users=".count($u)." admin_role=".($u["admin"]["role"]??"-")." admins_d=".($a["admin"]??"-")." hash_kept=".(isset($u["admin"]["hash"])?"yes":"no")." articles=".count(d_read($ARTICLES_F))." threads=".count(d_read($THREADS_F))." boards=".count(d_read($BOARDS_F))." sessions=".count(d_read($SESSIONS_F))."\n";' >> "$LOG" 2>&1
 
+echo "=== PROBE_DONE ===" >> "$LOG" 2>&1
 curl -fsS "${A[@]}" "$BASE/scripts/persist.py?ref=main" -o /tmp/persist.py >> "$LOG" 2>&1
 GH_TOKEN="$GH_TOKEN" GITHUB_REPOSITORY="$REPO" BRANCH=main \
   python3 /tmp/persist.py "$LOG" state/community_final.log >> "$LOG" 2>&1
-echo "=== PROBE_PERSISTED ===" >> "$LOG" 2>&1
