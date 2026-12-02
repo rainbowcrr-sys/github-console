@@ -38,14 +38,53 @@ function sort_items(array $items, string $sort): array {
 }
 
 function page_home(string $tab, string $sort, int $page, string $cat): void {
-    global $CFG, $ME;
+    global $CFG, $ME, $USERS_F;
     init_store();
     ui_head(t('home'), $tab === 'feed' ? 'feed' : ($tab === 'discuss' ? 'discuss' : 'articles'));
+
+    $arts = art_index(); $ths = th_index(); $users = D($USERS_F);
+    $today = gmdate('Y-m-d');
+    $newToday = 0;
+    foreach (array_merge($arts, $ths) as $x) {
+        if (gmdate('Y-m-d', (int)($x['at'] ?? 0)) === $today) $newToday++;
+    }
+    $tagCount = []; $authorCount = [];
+    foreach (array_merge($arts, $ths) as $x) {
+        foreach (($x['tags'] ?? []) as $tg) $tagCount[$tg] = ($tagCount[$tg] ?? 0) + 1;
+        $authorCount[(string)($x['by'] ?? '')] = ($authorCount[(string)($x['by'] ?? '')] ?? 0) + 1;
+    }
+    arsort($tagCount); arsort($authorCount);
+
+    /* 欢迎条 + 站点统计 */
+    echo '<section class="gh-welcome"><div class="gh-welcome-top"><div>' .
+         '<h1>' . h(t('home')) . '</h1><p>' . h(t('footer_desc')) . '</p></div>' .
+         '<div class="gh-actions">';
+    if ($ME !== null && can_interact()) {
+        echo '<a class="gh-btn" href="/a/new">' . h(t('new_article')) . '</a>';
+        echo '<a class="gh-btn ghost" href="/t/new">' . h(t('new_thread')) . '</a>';
+    } else {
+        echo '<a class="gh-btn ghost" href="/login">' . h(t('login')) . '</a>';
+    }
+    echo '</div></div><div class="gh-kpis">';
+    foreach ([
+        [t('articles'), count($arts)], [t('discuss'), count($ths)],
+        [t('stats_members'), count($users)], [t('stats_today'), $newToday],
+    ] as $k) echo '<div><span>' . h($k[0]) . '</span><b>' . (int)$k[1] . '</b></div>';
+    echo '</div></section>';
+
     echo '<div class="gh-layout"><div class="gh-col-main">';
     ui_tabs(['articles'=>'/?tab=articles', 'discuss'=>'/?tab=discuss', 'feed'=>'/?tab=feed'],
             $tab === 'feed' ? 'feed' : ($tab === 'discuss' ? 'discuss' : 'articles'));
-    echo '<div class="gh-bar">';
-    echo '<div class="gh-actions">';
+
+    $tag  = (string)($_GET['tag'] ?? '');
+    $state = (string)($_GET['state'] ?? '');
+    $base = '/?tab=' . rawurlencode($tab);
+    $qs = $base . '&sort=' . rawurlencode($sort);
+    if ($cat !== '') $qs .= '&cat=' . rawurlencode($cat);
+    if ($tag !== '') $qs .= '&tag=' . rawurlencode($tag);
+    if ($state !== '') $qs .= '&state=' . rawurlencode($state);
+
+    echo '<div class="gh-bar"><div class="gh-actions">';
     if ($ME !== null && can_interact()) {
         echo '<a class="gh-btn" href="/a/new">' . h(t('new_article')) . '</a>';
         echo '<a class="gh-btn ghost" href="/t/new">' . h(t('new_thread')) . '</a>';
@@ -53,10 +92,33 @@ function page_home(string $tab, string $sort, int $page, string $cat): void {
         echo '<span class="gh-hint">' . h(t('anonymous_tip')) . '</span>';
     }
     echo '</div><div class="gh-sort">';
-    $base = '/?tab=' . rawurlencode($tab);
-    echo '<a class="gh-tab' . ($sort === 'latest' ? ' on' : '') . '" href="' . h($base . '&sort=latest') . '">' . h(t('latest')) . '</a>';
-    echo '<a class="gh-tab' . ($sort === 'hot' ? ' on' : '') . '" href="' . h($base . '&sort=hot') . '">' . h(t('hot')) . '</a>';
+    echo '<a class="gh-tab' . ($sort === 'latest' ? ' on' : '') . '" href="' .
+         h($qs . '&sort=latest') . '">' . h(t('latest')) . '</a>';
+    echo '<a class="gh-tab' . ($sort === 'hot' ? ' on' : '') . '" href="' .
+         h($qs . '&sort=hot') . '">' . h(t('hot')) . '</a>';
     echo '</div></div>';
+
+    /* 筛选器 */
+    echo '<form class="gh-filters" method="get" action="/">' .
+         ui_hidden('tab', $tab) . ui_hidden('sort', $sort);
+    echo '<span class="lab">' . h(t('board')) . '</span><select name="cat">';
+    echo '<option value="">' . h(t('all')) . '</option>';
+    foreach (boards() as $bid => $b) {
+        echo '<option value="' . h((string)$bid) . '"' . ($cat === (string)$bid ? ' selected' : '') .
+             '>' . h((string)$b['name']) . '</option>';
+    }
+    echo '</select><span class="lab">' . h(t('tags')) . '</span><select name="tag">';
+    echo '<option value="">' . h(t('all')) . '</option>';
+    foreach (array_slice($tagCount, 0, 18, true) as $tn => $n) {
+        echo '<option value="' . h((string)$tn) . '"' . ($tag === (string)$tn ? ' selected' : '') .
+             '>' . h((string)$tn) . ' (' . (int)$n . ')</option>';
+    }
+    echo '</select><span class="lab">' . h(t('state')) . '</span><select name="state">';
+    foreach ([''=>'all','solved'=>'solved','closed'=>'closed','open'=>'open'] as $v => $l) {
+        echo '<option value="' . h($v) . '"' . ($state === $v ? ' selected' : '') . '>' .
+             h($v === '' ? t('all') : t($l)) . '</option>';
+    }
+    echo '</select><button class="gh-btn ghost" type="submit">' . h(t('search')) . '</button></form>';
 
     $items = []; $total = 0;
     if ($tab === 'feed') {
@@ -64,22 +126,25 @@ function page_home(string $tab, string $sort, int $page, string $cat): void {
         else {
             foreach (feed_items(60) as $f) {
                 $items[] = ['title'=>$f['title'], 'link'=>($f['kind']==='article'?'/a/':'/t/').$f['id'],
-                            'by'=>$f['by'], 'at'=>gmdate('Y-m-d H:i',$f['at']),
+                            'by'=>$f['by'], 'at'=>fmt_time($f['at']),
                             'excerpt'=>'', 'star'=>0,'like'=>0,'views'=>0,'replies'=>0];
             }
             $total = count($items);
         }
     } elseif ($tab === 'discuss') {
-        foreach (th_index() as $x) {
+        foreach ($ths as $x) {
             if (($x['deleted'] ?? 0) && !(is_admin() || $x['by'] === $ME)) continue;
             if ($cat !== '' && ($x['board'] ?? '') !== $cat) continue;
+            if ($tag !== '' && !in_array($tag, $x['tags'] ?? [], true)) continue;
+            if ($state !== '' && ($x['state'] ?? 'open') !== $state) continue;
             $items[] = thread_card($x);
         }
         $total = count($items); $items = sort_items($items, $sort);
     } else {
-        foreach (art_index() as $a) {
+        foreach ($arts as $a) {
             if (($a['deleted'] ?? 0) && !(is_admin() || $a['by'] === $ME)) continue;
             if ($cat !== '' && ($a['cat'] ?? '') !== $cat) continue;
+            if ($tag !== '' && !in_array($tag, $a['tags'] ?? [], true)) continue;
             $items[] = article_card($a);
         }
         $total = count($items); $items = sort_items($items, $sort);
@@ -96,13 +161,13 @@ function page_home(string $tab, string $sort, int $page, string $cat): void {
         echo '</div>';
     }
     foreach ($items as $o) ui_card($o);
-    ui_pager($page, $total, $base . '&sort=' . rawurlencode($sort));
+    ui_pager($page, $total, $qs);
     echo '</div><aside class="gh-col-side">';
     $scores = weekly_scores();
     foreach (['article'=>'articles', 'thread'=>'discuss'] as $k => $label) {
-        $cards = weekly_cards($scores, $k, 3);
+        $cards = weekly_cards($scores, $k, 5);
         echo '<section class="gh-side weekly"><h3>' . h(t('last_week')) . ' · ' .
-             h(t($label)) . '</h3>';
+             h(t($label)) . '<a class="side-more" href="/weekly">' . h(t('all_time')) . '</a></h3>';
         if (!$cards) echo '<p class="gh-hint">' . h(t('weekly_note')) . '</p>';
         else { echo '<ol class="gh-rank">'; $i = 1;
             foreach ($cards as $c) {
@@ -112,10 +177,31 @@ function page_home(string $tab, string $sort, int $page, string $cat): void {
             }
             echo '</ol>';
         }
-        echo '<a class="gh-mini" href="/weekly">' . h(t('all_time')) . '</a></section>';
+        echo '</section>';
     }
+    echo '<section class="gh-side"><h3>' . h(t('hot_tags')) . '</h3><div class="gh-cloud">';
+    if (!$tagCount) echo '<span class="gh-hint">' . h(t('empty')) . '</span>';
+    foreach (array_slice($tagCount, 0, 14, true) as $tn => $n) {
+        echo '<a class="gh-tag" href="/?tag=' . rawurlencode((string)$tn) . '">' .
+             h((string)$tn) . ' · ' . (int)$n . '</a>';
+    }
+    echo '</div></section>';
+    echo '<section class="gh-side"><h3>' . h(t('active_users')) . '</h3><div class="gh-mini-list">';
+    if (!$authorCount) echo '<span class="gh-hint">' . h(t('empty')) . '</span>';
+    foreach (array_slice($authorCount, 0, 5, true) as $un => $n) {
+        echo '<div class="gh-mini-row">' . ui_avatar((string)$un, 20) .
+             '<a class="grow" href="/u/' . rawurlencode((string)$un) . '">' .
+             h((string)$un) . '</a><span>' . (int)$n . '</span></div>';
+    }
+    echo '</div></section>';
     echo '<section class="gh-side official"><h3>' . h(t('official')) . '</h3>';
     echo '<p class="gh-hint">' . h(meta_get('badge_text', t('official'))) . '</p></section>';
+    echo '<section class="gh-side"><h3>' . h(t('quick')) . '</h3><div class="gh-quick">';
+    foreach ([['/a/new','new_article'],['/t/new','new_thread'],
+             ['/weekly','weekly'],['/search','search']] as $q) {
+        echo '<a href="' . h($q[0]) . '">' . h(t($q[1])) . '</a>';
+    }
+    echo '</div></section>';
     echo '</aside></div>';
     ui_foot();
 }
@@ -173,18 +259,24 @@ function page_profile(string $name): void {
     foreach ($fr as $k => $v) if (str_starts_with($k,'f|')) { [$a,$b] = explode('|',substr($k,2),2);
         if ($a === $name || $b === $name) $friends++; }
 
-    echo '<div class="gh-hero' . ($isAdm ? ' admin' : '') . '">' .
-         '<div class="gh-hero-top"></div><div class="gh-hero-in">' .
-         ui_avatar($name, 64) . '<div class="gh-hero-txt"><h1>' . h($name);
+    /* GitHub 式个人头：纯白卡、无渐变、按钮不换行，彻底消掉穿模 */
+    echo '<div class="gh-hero"><div class="gh-hero-in">' . ui_avatar($name, 64) .
+         '<div class="gh-hero-txt"><h1>' . h($name);
     if ($isAdm) echo '<span class="gh-admin">ADMIN</span>';
     if ($rec['banned'] ?? false) echo '<span class="gh-badge red">' . h(t('banned')) . '</span>';
     echo '</h1>';
     echo '<p class="gh-hint">' . h((string)($rec['bio'] ?? '')) . '</p>';
-    echo '<p class="gh-hint">' . h(t('joined')) . ' ' .
-         h(gmdate('Y-m-d', (int)$rec['at'])) . '</p></div>';
+    /* 时间缺失显示 —，绝不出现 1970-01-01 */
+    echo '<p class="gh-hint">' . h(t('joined')) . ' ' . h(fmt_date($rec['at'] ?? 0)) . '</p>';
+    echo '<div class="gh-badges">';
+    echo '<span class="gh-badge grey">' . h(t('followers')) . ' ' . $followers . '</span>';
+    echo '<span class="gh-badge grey">' . h(t('following')) . ' ' . $following . '</span>';
+    echo '<span class="gh-badge grey">' . h(t('friends')) . ' ' . $friends . '</span>';
+    if ($isAdm) echo '<span class="gh-badge">' . h(meta_get('badge_text', t('official'))) . '</span>';
+    echo '</div></div>';
     echo '<div class="gh-hero-actions">';
     if ($isAdm && $ME === $name) {
-        echo '<a class="gh-btn gh-console-link" href="' . h(sys_path()) . '">' .
+        echo '<a class="gh-btn ghost gh-console-link" href="' . h(sys_path()) . '">' .
              h(t('sys_title')) . '</a>';
         echo '<a class="gh-btn ghost" href="/a/new?root=official">' .
              h(t('new_article')) . '</a>';
@@ -212,11 +304,33 @@ function page_profile(string $name): void {
         echo '<span>' . h(t('discuss')) . ' <b>' . count(th_index()) . '</b></span>';
         echo '<span>' . h(t('report')) . ' <b>' . $reports . '</b></span>';
     } else {
-        echo '<span>' . h(t('followers')) . ' <b>' . $followers . '</b></span>' .
-             '<span>' . h(t('following')) . ' <b>' . $following . '</b></span>' .
-             '<span>' . h(t('friends')) . ' <b>' . $friends . '</b></span>';
+        echo '<span>' . h(t('articles')) . ' <b>' . count(art_index()) . '</b></span>';
+        echo '<span>' . h(t('discuss')) . ' <b>' . count(th_index()) . '</b></span>';
+        echo '<span>' . h(t('followers')) . ' <b>' . $followers . '</b></span>';
+        echo '<span>' . h(t('friends')) . ' <b>' . $friends . '</b></span>';
     }
     echo '</div></div>';
+    /* 贡献格（纯 CSS，按内容日期确定性点亮，不伪造数据） */
+    $acts = [];
+    foreach (array_merge(art_index(), th_index()) as $x) {
+        if (($x['by'] ?? '') === $name) $acts[(int)($x['at'] ?? 0)] = true;
+    }
+    echo '<div class="gh-mini-tabs"><a class="on" href="#overview">' . h(t('profile')) . '</a>' .
+         '<a href="#myarticles">' . h(t('my_articles')) . '</a>' .
+         '<a href="#mythreads">' . h(t('my_threads')) . '</a>' .
+         '<a href="#mystar">' . h(t('my_star')) . '</a>' .
+         '<a href="#settings">' . h(t('settings')) . '</a></div>';
+    echo '<div class="gh-contrib" id="overview">';
+    for ($i = 0; $i < 126; $i++) {
+        $lv = '';
+        $day = time() - (125 - $i) * 86400;
+        $k = gmdate('Y-m-d', $day);
+        foreach (array_keys($acts) as $ts) {
+            if ($ts > 0 && gmdate('Y-m-d', $ts) === $k) { $lv = ' l' . (1 + ($i % 4)); break; }
+        }
+        echo '<i class="' . $lv . '" title="' . h($k) . '"></i>';
+    }
+    echo '</div>';
     if ($isAdm && $ME === $name) {
         echo '<div class="adm-note">' . h(t('sys_title')) . ' · ' . h(sys_path()) .
              ' · ' . h(t('audit_log')) . '</div>';
@@ -241,7 +355,7 @@ function page_profile(string $name): void {
         if ($rec2 && !($rec2['deleted']??0)) {
             ui_card(['title'=>(string)($rec2['title'] ?? ('#' . ($rec2['n'] ?? ''))),
                      'link'=>obj_link($obj), 'by'=>(string)($rec2['by']??''),
-                     'at'=>gmdate('Y-m-d H:i',(int)($rec2['at']??0)),
+                     'at'=>fmt_time($rec2['at'] ?? 0),
                      'excerpt'=>'', 'star'=>(int)($rec2['star']??0),
                      'like'=>(int)($rec2['like']??0), 'views'=>0, 'replies'=>0]); $n++;
         }
@@ -330,18 +444,85 @@ function reply_block(string $obj, array $rec): void {
 }
 
 function editor(string $action, string $title, string $body, array $extra): void {
-    echo '<div class="gh-editor"><h1>' . h($title) . '</h1>';
-    echo '<div class="gh-editor-bar"><span>Markdown</span><span>**粗体** `代码`</span>' .
-         '<span>``` 代码块</span><span>&gt; 引用</span><span>@用户名</span>' .
-         '<span>' . h(t('big_note')) . '</span></div>';
-    echo ui_form_open($action);
-    echo '<label>' . h(t('title')) . '<input name="title" required maxlength="200" value="' .
-         h((string)($extra['title'] ?? '')) . '"></label>';
+    /* Rainbowcrr Md Editor —— WPS 文档式版式：产品栏 / ribbon / 大纲 / A4 纸张 / 状态栏 */
+    $docId = (string)($extra['doc'] ?? 'new');
+    echo '<div class="md-wrap" id="rme-root" data-doc="' . h($docId) . '"' .
+         ' data-untitled="' . h(t('md_untitled')) . '"' .
+         ' data-outline="' . h(t('md_outline')) . '"' .
+         ' data-outline-empty="' . h(t('empty')) . '"' .
+         ' data-saved="' . h(t('md_saved')) . '">';
+    /* 用表单包住全部控件，发布按钮在顶栏也能直接 submit */
+    echo '<form method="post" action="' . h($action) . '" id="rme-form">' .
+         ui_hidden('tk', form_token());
+
+    echo '<div class="md-topbar">';
+    echo '<span class="md-product"><i>R</i>' . h(t('md_product')) .
+         '<em>Markdown</em></span>';
+    echo '<span class="md-topname" id="rme-docname">' .
+         h((string)($extra['title'] ?? t('md_untitled'))) . '</span>';
+    echo '<span class="md-topactions"><span class="md-save" id="rme-save">' .
+         h(t('md_saved')) . '</span>';
+    echo '<button type="button" class="gh-btn ghost" data-md="preview">' .
+         h(t('md_preview')) . '</button>';
+    echo '<button type="submit" class="gh-btn" data-md="publish">' .
+         h(t('md_publish')) . '</button></span></div>';
+
+    /* ribbon：文本 / 段落 / 插入 三组，横向可滚 */
+    echo '<div class="md-ribbon">';
+    $groups = [
+        ['md_group_text', [
+            ['md_bold','md_bold','<b>B</b>'], ['md_italic','md_italic','<i>I</i>'],
+            ['md_strike','md_strike','<s>S</s>'], ['md_code','md_code','&lt;/&gt;'],
+            ['md_h1','md_h1','H1'], ['md_h2','md_h2','H2'], ['md_h3','md_h3','H3'],
+        ]],
+        ['md_group_block', [
+            ['md_quote','md_quote','&ldquo;'], ['md_ul','md_ul','&bull;'],
+            ['md_ol','md_ol','1.'], ['md_task','md_task','[ ]'],
+            ['md_pre','md_pre','{ }'], ['md_hr','md_hr','&mdash;'],
+        ]],
+        ['md_group_insert', [
+            ['md_link','md_link','&lt;a&gt;'], ['md_img','md_img','IMG'],
+            ['md_table','md_table','TBL'], ['md_at','md_at','@'],
+            ['md_undo','md_undo','&larr;'], ['md_redo','md_redo','&rarr;'],
+        ]],
+    ];
+    foreach ($groups as $g) {
+        echo '<div class="md-group"><span class="cap">' . h(t($g[0])) . '</span>';
+        foreach ($g[1] as $b) {
+            echo '<button type="button" class="md-tool" data-md="' . h($b[1]) .
+                 '" title="' . h(t($b[0])) . '">' . $b[2] . '</button>';
+        }
+        echo '</div>';
+    }
+    echo '</div>';
+
+    /* 手机端编辑 / 预览切换 */
+    echo '<div class="md-mobile-tabs" id="rme-mobile-tabs">' .
+         '<button type="button" data-mode="edit" class="on">' . h(t('md_edit')) . '</button>' .
+         '<button type="button" data-mode="preview">' . h(t('md_preview')) . '</button></div>';
+
+    /* 文档属性（类目 / 官方徽章 / 隐藏字段 / 蜜罐） */
+    echo '<div class="gh-filters" style="margin:10px 16px 0;border-radius:6px">';
     foreach (($extra['hidden'] ?? []) as $k => $v) echo ui_hidden($k, $v);
     foreach (($extra['html'] ?? []) as $blk) echo $blk;
-    echo '<label>' . h(t('body')) . '<textarea name="body" class="gh-md" required>' .
-         h($body) . '</textarea></label>';
-    echo '<p class="gh-hint">' . h(t('big_note')) . '</p>';
     echo ui_honeypot();
-    echo '<button class="gh-btn wide">' . h(t('publish')) . '</button></form></div>';
+    echo '<span class="gh-hint" style="margin:0">' . h(t('big_note')) . '</span></div>';
+
+    echo '<div class="md-body"><aside class="md-outline" id="rme-outline"></aside>';
+    echo '<div class="md-stage"><div class="md-paper" id="rme-paper">';
+    echo '<input class="md-title" name="title" id="rme-title" maxlength="200" required' .
+         ' placeholder="' . h(t('md_title_ph')) . '" value="' .
+         h((string)($extra['title'] ?? '')) . '">';
+    echo '<div id="rme-editpane"><textarea class="md-input" name="body" id="rme-body" required' .
+         ' placeholder="' . h(t('md_body_ph')) . '">' . h($body) . '</textarea></div>';
+    echo '<div class="md-preview md-body-render md-hidden" id="rme-preview"></div>';
+    echo '</div></div></div>';
+
+    echo '<div class="md-status"><span>' . h(t('md_words')) . ' <b id="rme-words">0</b></span>' .
+         '<span>' . h(t('md_lines')) . ' <b id="rme-lines">0</b></span>' .
+         '<span>' . h(t('md_chars')) . ' <b id="rme-chars">0</b></span>' .
+         '<span class="right"><span>Markdown</span><span>' . h(t('md_lang')) . '</span>' .
+         '<span>' . h(t('md_zoom')) . '</span></span></div>';
+    echo '</form>';
+    echo '<script src="/assets/md-editor.js"></script></div>';
 }
