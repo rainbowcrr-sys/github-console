@@ -1,0 +1,20 @@
+=== EDGE PROBE 2026-12-02T23:04:48Z ===
+SITE=https://alex-february-davidson-amanda.trycloudflare.com
+--- 直连隧道（跳过 Worker） ---
+TUNNEL_CODE=200
+TUNNEL_BODY=<!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>社区 · 社区</title><link rel="stylesheet" href="/assets/style.css"></head><body>
+--- 镜像仓库 services.json ---
+MIRROR={   "status": "ready",   "site": "https://strange-dan-subscription-harley.trycloudflare.com",   "io": "https://quilt-psychology-internship-threatened.trycloudflare.com",   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",   "site_url": "https://rainbowcrrsys.de5.net",   "panel_url": "h
+--- 公网固定域名：code + body 片段 ---
+EDGE / -> 200 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=de
+EDGE /login -> 200 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=de
+EDGE /register -> 200 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=de
+EDGE /u/admin -> 404 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=de
+EDGE /weekly -> 200 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=de
+EDGE /api/weekly.json -> 200 | {"article":[],"thread":[]}
+EDGE /_sys/control -> 404 | <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=de
+EDGE /community/register.php -> 301 | <html> <head><title>301 Moved Permanently</title></head> <body> <center><h1>301 Moved Permanently</h1></center> <hr>
+--- 带随机参数再抓一次根域 ---
+FRESH_CODE=200
+FRESH_BODY=<!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>社区 · 社区</title><link rel="stylesheet" href="/assets/style.css"></head><body>
+=== EDGE_PROBE_DONE ===
