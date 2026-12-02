@@ -1,17 +1,13 @@
 {
-  "at": "2026-12-02T14:56:06Z",
+  "at": "2026-12-02T15:01:16Z",
   "steps": [
     {
       "name": "kv_namespace",
-      "http": 400,
-      "success": false,
-      "errors": [
-        {
-          "code": 10014,
-          "message": "a namespace with this account ID and title already exists"
-        }
-      ],
-      "namespace_id": "1a57d2d0aa674bd2833674811219bb77"
+      "http": 200,
+      "success": true,
+      "errors": [],
+      "namespace_id": "1a57d2d0aa674bd2833674811219bb77",
+      "reused": true
     },
     {
       "name": "worker_upload",
