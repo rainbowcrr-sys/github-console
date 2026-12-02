@@ -1,14 +1,14 @@
-=== FINAL PROBE 2026-12-02T17:06:38Z ===
+=== FINAL PROBE 2026-12-02T17:38:40Z ===
 --- [1/3] 前端控制器安装 + 全量冒烟 ---
 == [1/7] 下载社区源码 ==
-  ok index.php (21084 bytes)
-  ok community/lib.php (17554 bytes)
-  ok community/ui.php (6885 bytes)
+  ok index.php (23187 bytes)
+  ok community/lib.php (17714 bytes)
+  ok community/ui.php (9676 bytes)
   ok community/md.php (5792 bytes)
   ok community/store.php (18435 bytes)
   ok community/actions.php (17246 bytes)
-  ok community/pages.php (16488 bytes)
-  ok assets/style.css (10438 bytes)
+  ok community/pages.php (18181 bytes)
+  ok assets/style.css (25287 bytes)
 == [2/7] PHP 语法自检 ==
   all php -l OK
 == [2.5] 正文不设字节上限（php-fpm 侧同步放开） ==
@@ -20,7 +20,7 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 == [4/7] 权限 ==
 == [5/7] admin 双处提权（不动口令哈希、不动其他用户） ==
 admin role=superadmin + admins.d=1
-users=1 sessions=0
+users=1 sessions=1
 == [6/7] 初始化板块 / 官文根 / 注册开关 / meta ==
 boards=4 official_root=ok
 articles=0 threads=0
@@ -82,7 +82,15 @@ INSTALL_RC=0
 --- [2/3] 超管后台 / 旧入口 301 / 公网状态码 ---
 ADMIN_PANEL -> 200
 ANON_PANEL -> 404
-SESSIONS_LEFT=0
+VIS_HOME_ADMIN_BADGE=1
+VIS_HOME_CONSOLE_LINK=1
+VIS_PROFILE_HERO=1
+VIS_PROFILE_ADMIN=1
+VIS_CONSOLE_SHELL=1
+VIS_CONSOLE_KPI=1
+VIS_CONSOLE_TABLE=1
+VIS_NO_EMOJI=0
+SESSIONS_LEFT=1
 FINALPUB / -> 200
 FINALPUB /login -> 200
 FINALPUB /register -> 200
@@ -95,9 +103,9 @@ FINALPUB /_sys/control -> 404
 FINALPUB /community/register.php -> 301
 --- [3/3] 强制同步（周榜源 + 加密包进仓库） ---
 autosave: packing 545 files -> 3.0 MB / 1 parts
-vault: packed 1 dirs / 2682 bytes plain -> 2704 bytes cipher
-AUTOSAVE OK snap_20261202T170709Z_990026 files=545 bytes=3136540 parts=1 commit=efb2a95
+vault: packed 1 dirs / 3873 bytes plain -> 3904 bytes cipher
+AUTOSAVE OK snap_20261202T173856Z_990026 files=545 bytes=3142092 parts=1 commit=d475849
 SYNC_RC=0
 --- 数据零残留核验 ---
-CHK users=1 admin_role=superadmin admins_d=1 hash_kept=yes articles=0 threads=0 boards=4 sessions=0
+CHK users=1 admin_role=superadmin admins_d=1 hash_kept=yes articles=0 threads=0 boards=4 sessions=1
 === PROBE_DONE ===
