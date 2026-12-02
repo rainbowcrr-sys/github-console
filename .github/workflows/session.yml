@@ -50,19 +50,39 @@ jobs:
         if: always()
         run: sleep 480
 
-      - name: 自动开启下一个会话（影子机已就绪则跳过）
+      - name: 自动开启下一个会话（仅当确有活 VM 时跳过）
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
-          # 影子机一旦 ready 就已成为新主，绝不再开一台 session.yml
-          if gh api "repos/$GH_REPO/contents/state/standby_ready.json" --jq .sha >/dev/null 2>&1; then
-            echo "影子机已接管，跳过 session.yml 接力"; exit 0
+          # 旧逻辑只看 standby_ready.json / relay.off「文件存在」就跳过。
+          # standby 一旦 failure 或跑完，这两个文件会永久锁死接力：没有活 VM，
+          # services.json 还标 ready 指向死隧道，Worker 只能回兜底页。
+          # 现在改为验证 standby_ready.json 里那个 run 是否真的还在跑。
+          alive=0
+          if gh api "repos/$GH_REPO/contents/state/standby_ready.json" --jq .content 2>/dev/null | base64 -d > /tmp/sr.json 2>/dev/null; then
+            sid=$(python3 -c 'import json;print(json.load(open("/tmp/sr.json")).get("session_id",""))' 2>/dev/null || true)
+            if [ -n "$sid" ]; then
+              st=$(gh api "repos/$GH_REPO/actions/runs/$sid" --jq .status 2>/dev/null || true)
+              echo "standby run=$sid status=$st"
+              case "$st" in
+                in_progress|queued|waiting) alive=1 ;;
+              esac
+            fi
           fi
-          if gh api "repos/$GH_REPO/contents/state/relay.off" --jq .sha >/dev/null 2>&1; then
-            echo "检测到 relay.off，跳过自动接力"; exit 0
+          if [ "$alive" = "1" ]; then
+            echo "确有活影子机在跑，跳过 session.yml 接力"; exit 0
           fi
+          # 没有活 VM：清掉陈旧锁，恢复接力链
+          for f in state/standby_ready.json state/relay.off; do
+            sha=$(gh api "repos/$GH_REPO/contents/$f" --jq .sha 2>/dev/null || true)
+            if [ -n "$sha" ]; then
+              gh api -X DELETE "repos/$GH_REPO/contents/$f" \
+                -f message="relay: 清理陈旧锁，恢复接力" -f sha="$sha" >/dev/null 2>&1 || true
+              echo "已清理 $f"
+            fi
+          done
           ref=$(gh api "repos/$GH_REPO" --jq .default_branch)
           gh workflow run session.yml --ref "$ref"
           echo "兜底已开启下一个会话"
