@@ -387,6 +387,11 @@ boot = (
     'curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" '
     '"https://api.github.com/repos/$GITHUB_REPOSITORY/contents/scripts/autosave.py?ref=main" '
     '-o /tmp/autosave.py 2>/dev/null || true\n'
+    # 加密保险箱模块必须和 autosave 放同一目录，否则独立跑 /tmp/autosave.py
+    # 时 import data_vault 会失败，导致每轮悄悄跳过加密包。
+    'curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" '
+    '"https://api.github.com/repos/$GITHUB_REPOSITORY/contents/scripts/data_vault.py?ref=main" '
+    '-o /tmp/data_vault.py 2>/dev/null || true\n'
     # 守护以 root 跑：/www、/var/lib/mysql 等软件目录常是 root:700，
     # 普通用户 os.walk 进不去会漏扫。env 落文件供 sudo -E 兜底。
     'printf "GH_TOKEN=%s\\nGITHUB_REPOSITORY=%s\\nBRANCH=%s\\nGITHUB_RUN_ID=%s\\n" '
