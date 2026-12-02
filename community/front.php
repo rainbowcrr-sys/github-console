@@ -23,6 +23,14 @@ $old = [
 ];
 if (isset($old[$uri])) { redirect($old[$uri]); }
 
+/* ---------- 周榜只读 API 兜底：Worker 没接管时本机直接算，绝不递归 ---------- */
+if ($uri === '/api/weekly.json') {
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: public, max-age=300');
+    echo json_encode(weekly_local(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+
 /* ---------- 全部 POST ---------- */
 handle_post();
 
@@ -94,9 +102,23 @@ if (preg_match('#^/a/(a_[a-f0-9]+)/edit$#', $uri, $m)) {
     $html = [];
     if (is_admin()) $html[] = '<label class="gh-check"><input type="checkbox" name="badge" value="1"' .
         (($a['badge']??0) ? ' checked' : '') . '> ' . h(meta_get('badge_text', t('official'))) . '</label>';
-    $html[] = '<p class="gh-hint"><a href="/a/' . h($a['id']) . '/history">' . h(t('history')) . '</a></p>';
+    $html[] = '<p class="gh-hint"><a href="/a/' . h($a['id']) . '/history">' . h(t('history')) . '</a> · ' .
+              '<a href="/cat/new?root=' . rawurlencode((string)$a['root']) . '">' . h(t('new_cat')) . '</a></p>';
     editor('/a/' . $a['id'] . '/edit', t('edit'), art_read($a),
            ['title'=>$a['title'], 'html'=>$html]);
+    echo '<div class="gh-two"><section><h2>' . h(t('move')) . '</h2>' .
+         ui_form_open('/act/move') . ui_hidden('id', $a['id']) .
+         '<label>' . h(t('category')) . '<select name="cat"><option value="">—</option>';
+    foreach (cat_children('', (string)$a['root']) as $cid => $c)
+        echo '<option value="' . h($cid) . '"' . ($cid === ($a['cat'] ?? '') ? ' selected' : '') .
+             '>' . h($c['name']) . '</option>';
+    echo '</select></label>' . ui_honeypot() .
+         '<button class="gh-btn ghost">' . h(t('move')) . '</button></form></section>';
+    echo '<section><h2>' . h(t('delete')) . '</h2>' .
+         ui_form_open('/act/soft') . ui_hidden('obj', $a['id']) . ui_hidden('val','1') .
+         ui_hidden('back', '/u/' . rawurlencode($ME)) . ui_honeypot() .
+         '<button class="gh-btn ghost">' . h(t('delete')) . '</button></form>';
+    echo '<p class="gh-hint">' . h(t('soft_deleted')) . '</p></section></div>';
     ui_foot(); exit;
 }
 if (preg_match('#^/a/(a_[a-f0-9]+)$#', $uri, $m)) {
@@ -125,6 +147,33 @@ if (preg_match('#^/a/(a_[a-f0-9]+)$#', $uri, $m)) {
              '<a href="/a/' . h($a['id']) . '/history">' . h(t('history')) . '</a></p>';
     }
     reply_block($a['id'], $a);
+    ui_foot(); exit;
+}
+
+/* ---------- 类目树：无限嵌套、真实目录 cat_<id>、显示名可中文空格 ---------- */
+if ($uri === '/cat/new') {
+    need_login();
+    $root = (string)($_GET['root'] ?? 'users:' . $ME);
+    if ($root !== 'official') $root = 'users:' . $ME;
+    if (!cat_can_manage($root)) { page_404(); exit; }
+    $parent = (string)($_GET['parent'] ?? '');
+    ui_head(t('new_cat'));
+    echo '<div class="gh-narrow"><h1>' . h(t('new_cat')) . '</h1>';
+    echo cat_crumbs($parent, $root);
+    $html = ['<label>' . h(t('category')) . '<input name="name" required maxlength="60" placeholder="Linux 入门"></label>',
+             '<input type="hidden" name="root" value="' . h($root) . '">',
+             '<input type="hidden" name="parent" value="' . h($parent) . '">'];
+    echo ui_form_open('/cat/new');
+    foreach ($html as $x) echo $x;
+    echo '<p class="gh-hint">' . h(t('official_root')) . ' / ' . h(t('user_root')) . '</p>';
+    echo ui_honeypot() . '<button class="gh-btn wide">' . h(t('save')) . '</button></form>';
+    /* 列出已有子类目，可继续往下建 */
+    foreach (cat_children($parent, $root) as $id => $c) {
+        echo '<div class="gh-row"><a href="/?cat=' . rawurlencode($id) . '">' . h($c['name']) . '</a>' .
+             '<a class="gh-mini" href="/cat/new?root=' . rawurlencode($root) . '&parent=' .
+             rawurlencode($id) . '">' . h(t('add_cat')) . '</a></div>';
+    }
+    echo '</div>';
     ui_foot(); exit;
 }
 
@@ -315,8 +364,41 @@ if ($uri === sys_path()) {
              h((string)$a['by']) . ' · ' . h((string)$a['act']) . ' · ' .
              h((string)$a['target']) . ' ' . h((string)$a['extra']) . '</div>';
     }
+    echo '<h2>' . h(t('pin')) . ' / ' . h(t('featured')) . ' / ' . h(t('delete')) . '</h2>';
+    echo ui_form_open('/act/pin') . '<input name="obj" placeholder="a_xxx / t_xxx" required> ' .
+         '<select name="val"><option value="1">on</option><option value="0">off</option></select> ' .
+         ui_honeypot() . '<button class="gh-btn">' . h(t('pin')) . '</button></form>';
+    echo ui_form_open('/act/featured') . '<input name="obj" placeholder="a_xxx / t_xxx" required> ' .
+         '<select name="val"><option value="1">on</option><option value="0">off</option></select> ' .
+         ui_honeypot() . '<button class="gh-btn ghost">' . h(t('featured')) . '</button></form>';
+    echo ui_form_open('/act/soft') . '<input name="obj" placeholder="a_xxx / t_xxx" required> ' .
+         '<select name="val"><option value="1">' . h(t('delete')) . '</option><option value="0">' .
+         h(t('cancel')) . '</option></select> ' . ui_honeypot() .
+         '<button class="gh-btn ghost">' . h(t('delete')) . '</button></form>';
+    echo '<h2>' . h(t('profile')) . '</h2>';
+    echo ui_form_open(sys_path()) . ui_hidden('do','profile') .
+         '<input name="who" placeholder="' . h(t('name')) . '"> ' .
+         '<input name="bio" placeholder="' . h(t('bio')) . '"> ' . ui_honeypot() .
+         '<button class="gh-btn ghost">' . h(t('save')) . '</button></form>';
+    echo '<h2>' . h(t('category')) . '</h2>';
+    echo '<p class="gh-hint"><a href="/cat/new?root=official">' . h(t('official_root')) . ' · ' .
+         h(t('new_cat')) . '</a></p>';
     echo '<h2>' . h(t('export')) . '</h2>';
-    echo '<p class="gh-hint">/var/www/community-data/*.d</p>';
+    $export = $_GET['export'] ?? '';
+    $dfs = glob($C_DATA . '/*.d') ?: [];
+    foreach ($dfs as $f) {
+        $n = basename($f);
+        echo '<a class="gh-mini" href="' . h(sys_path()) . '?export=' . rawurlencode($n) .
+             '">' . h($n) . ' (' . (int)filesize($f) . ' B)</a> ';
+    }
+    if ($export !== '' && preg_match('/^[a-z0-9_]+\.d$/', (string)$export)) {
+        $f = $C_DATA . '/' . $export;
+        if (is_file($f)) {
+            echo '<pre class="md-pre"><code>' . h(base64_encode((string)file_get_contents($f))) .
+                 '</code></pre>';
+        }
+    }
+    echo '<p class="gh-hint">/var/www/community-data/*.d · base64 原文</p>';
     ui_foot(); exit;
 }
 
