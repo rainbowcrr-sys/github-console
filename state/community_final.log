@@ -1,0 +1,100 @@
+=== FINAL PROBE 2026-12-02T15:03:21Z ===
+--- [1/3] 前端控制器安装 + 全量冒烟 ---
+== [1/7] 下载社区源码 ==
+  ok index.php (21084 bytes)
+  ok community/lib.php (17554 bytes)
+  ok community/ui.php (6885 bytes)
+  ok community/md.php (5792 bytes)
+  ok community/store.php (18435 bytes)
+  ok community/actions.php (17246 bytes)
+  ok community/pages.php (16488 bytes)
+  ok assets/style.css (10438 bytes)
+== [2/7] PHP 语法自检 ==
+  all php -l OK
+== [2.5] 正文不设字节上限（php-fpm 侧同步放开） ==
+  php-fpm 已重启
+== [3/7] nginx 前端控制器 ==
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+  nginx OK sock=/run/php/php-fpm.sock
+== [4/7] 权限 ==
+== [5/7] admin 双处提权（不动口令哈希、不动其他用户） ==
+admin role=superadmin + admins.d=1
+users=1 sessions=0
+== [6/7] 初始化板块 / 官文根 / 注册开关 / meta ==
+boards=4 official_root=ok
+articles=0 threads=0
+== [7/7] 状态码 + 301 + 零污染冒烟测试 ==
+  LOCAL / -> 200
+  LOCAL /login -> 200
+  LOCAL /register -> 200
+  LOCAL /u/admin -> 200
+  LOCAL /weekly -> 200
+  LOCAL /search -> 200
+  LOCAL /assets/style.css -> 200
+  LOCAL /api/weekly.json -> 200
+  旧入口 301（不带 -L，期望 301）:
+  OLD /community/register.php -> 301
+  OLD /community/login.php -> 301
+  OLD /community/logout.php -> 301
+  OLD /community/index.php -> 301
+  零污染冒烟测试（数据全落 /tmp，跑完即删）:
+  PASS 4 默认板块
+  PASS CMTY .d 读写往返
+  PASS .d 是二进制容器
+  PASS <?php 当文本不执行
+  PASS Markdown 粗体/行内代码/@
+  PASS 类目新建 + 中文显示名
+  PASS 类目无限嵌套 + 面包屑链
+  PASS 官方类目仅超管
+  PASS 文章落 .md 树
+  PASS 编辑留最近版本
+  PASS 索引可见文章
+  PASS 讨论帖 + 自由标签
+  PASS 讨论帖不可见 PHP 执行
+  PASS 回帖平铺编号 #1
+  PASS 引用快照独立保存
+  PASS 回帖数汇总进主帖
+  PASS Star 开启
+  PASS Star 可取消
+  PASS 点赞独立计数
+  PASS 禁自赞
+  PASS 关注单向
+  PASS 好友需申请
+  PASS 好友需对方同意
+  PASS 互关不等于好友（有独立同意）
+  PASS 举报合并队列
+  PASS 举报结案给回执
+  PASS 全站搜索命中正文
+  PASS 动态 Tab 有关注者内容
+  PASS 周榜双榜 + 计分
+  PASS 周榜 Star×3 口径
+  PASS 24h 浏览去重
+PHP Fatal error:  Uncaught Error: Call to undefined function rename_user() in /tmp/community_smoke.php:90
+Stack trace:
+#0 {main}
+  thrown in /tmp/community_smoke.php on line 90
+  SMOKE_RC=255
+== COMMUNITY_INSTALL_DONE ==
+INSTALL_RC=0
+--- [2/3] 超管后台 / 旧入口 301 / 公网状态码 ---
+ADMIN_PANEL -> 200
+ANON_PANEL -> 404
+SESSIONS_LEFT=0
+FINALPUB / -> 200
+FINALPUB /login -> 200
+FINALPUB /register -> 200
+FINALPUB /u/admin -> 200
+FINALPUB /weekly -> 200
+FINALPUB /search -> 200
+FINALPUB /assets/style.css -> 200
+FINALPUB /api/weekly.json -> 200
+FINALPUB /_sys/control -> 404
+FINALPUB /community/register.php -> 301
+--- [3/3] 强制同步（周榜源 + 加密包进仓库） ---
+autosave: packing 545 files -> 3.0 MB / 1 parts
+vault: packed 1 dirs / 3933 bytes plain -> 3952 bytes cipher
+AUTOSAVE OK snap_20261202T150334Z_170065 files=545 bytes=3136540 parts=1 commit=cab2e75
+SYNC_RC=0
+--- 数据零残留核验 ---
+CHK users=1 admin_role=superadmin admins_d=1 hash_kept=yes articles=0 threads=0 boards=4 sessions=0
