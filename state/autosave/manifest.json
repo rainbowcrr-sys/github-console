@@ -1,16 +1,16 @@
 {
-  "id": "snap_20261202T231827Z_446769",
+  "id": "snap_20261202T234232Z_446769",
   "session_id": "46990446769",
-  "created_at": "20261202T231827Z",
+  "created_at": "20261202T234232Z",
   "vault": "ok",
   "interval_sec": "random:180-600",
-  "fingerprint": "7f143d3e2ef8b4a97ec8843ee20abebe455b29b804d95d50734dd1988c53e966|117300937186713e",
-  "bytes": 3142020,
+  "fingerprint": "f8dc4efa137b1750edb30f78119e0c1e8883657c2d24e6f0be75a42859b7f03d|117300937186713e",
+  "bytes": 3151406,
   "parts": 1,
   "chunk": 4194304,
-  "part_prefix": "state/autosave/snap_20261202T231827Z_446769/part_",
-  "file_count": 545,
-  "total_bytes": 35586944,
+  "part_prefix": "state/autosave/snap_20261202T234232Z_446769/part_",
+  "file_count": 546,
+  "total_bytes": 35622690,
   "small_files": [
     "home/runner/.bash_profile",
     "home/runner/.bashrc",
@@ -34,6 +34,7 @@
     "usr/local/bin/zstdless",
     "var/lib/mysql/ib_buffer_pool",
     "var/lib/mysql/mysql_upgrade_history",
+    "var/www/html/assets/md-editor.js",
     "var/www/html/assets/style.css",
     "var/www/html/community/actions.php",
     "var/www/html/community/lib.php",
@@ -410,8 +411,7 @@
     "etc/systemd/system/final.target.wants/snapd.system-shutdown.service",
     "etc/systemd/system/firewalld.service.wants/netavark-firewalld-reload.service",
     "etc/systemd/system/getty.target.wants/getty@tty1.service",
-    "etc/systemd/system/graphical.target.wants/udisks2.service",
-    "etc/systemd/system/hibernate.target.wants/grub2-common.service"
+    "etc/systemd/system/graphical.target.wants/udisks2.service"
   ],
   "watch_dirs": [
     "/home/runner",
