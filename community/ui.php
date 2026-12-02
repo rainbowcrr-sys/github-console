@@ -1,9 +1,10 @@
 <?php
 declare(strict_types=1);
-/* community/ui.php —— GitHub 式皮。纯 CSS，零 JS 零 CDN，站内不出现 emoji。 */
+/* community/ui.php —— 视觉组件 v2。纯 CSS，零 JS 零 CDN，站内不出现 emoji。
+   ADMIN 身份只对超管自己彰显：顶栏徽章 + 控制台入口；匿名/普通用户看不到任何痕迹。 */
 
 function ui_head(string $title, string $active = ''): void {
-    global $ME, $THEME, $L, $CFG, $NOTICES_F;
+    global $ME, $THEME, $L, $NOTICES_F;
     $unread = 0;
     if ($ME !== null) {
         foreach (D($NOTICES_F) as $n) {
@@ -16,23 +17,32 @@ function ui_head(string $title, string $active = ''): void {
          '<title>' . h($title) . ' · ' . h(t('home')) . '</title>' .
          '<link rel="stylesheet" href="/assets/style.css"></head><body>';
     echo '<header class="gh-head"><div class="gh-wrap">';
-    echo '<a class="gh-brand" href="/">' . h(t('home')) . '</a>';
+    echo '<a class="gh-brand" href="/"><span class="gh-logo">C</span>' . h(t('home')) . '</a>';
     echo '<nav class="gh-nav">';
-    foreach ([['/', 'articles'], ['/?tab=discuss', 'discuss'], ['/?tab=feed', 'feed'], ['/weekly', 'weekly']] as $x) {
-        $on = ($active === $x[1]) ? ' on' : '';
-        echo '<a class="gh-navlink' . $on . '" href="' . h($x[0]) . '">' . h(t($x[1])) . '</a>';
+    foreach ([['/', 'articles'], ['/?tab=discuss', 'discuss'],
+              ['/?tab=feed', 'feed'], ['/weekly', 'weekly']] as $x) {
+        echo '<a class="gh-navlink' . ($active === $x[1] ? ' on' : '') .
+             '" href="' . h($x[0]) . '">' . h(t($x[1])) . '</a>';
     }
     echo '</nav>';
     echo '<form class="gh-search" action="/search" method="get"><input name="q" placeholder="' .
          h(t('search_ph')) . '" value="' . h((string)($_GET['q'] ?? '')) . '"></form>';
     echo '<div class="gh-right">';
-    echo '<a class="gh-mini" href="' . h(lang_url($L === 'zh' ? 'en' : 'zh')) . '">' . h(t('lang_other')) . '</a>';
+    echo '<a class="gh-mini" href="' . h(lang_url($L === 'zh' ? 'en' : 'zh')) . '">' .
+         h(t('lang_other')) . '</a>';
     echo '<a class="gh-mini" href="' . h(theme_url()) . '">' .
          h($THEME === 'dark' ? t('theme_light') : t('theme_dark')) . '</a>';
     if ($ME !== null) {
         echo '<a class="gh-mini gh-bell" href="/notices">' . h(t('notices')) .
              ($unread > 0 ? '<span class="gh-dot">' . $unread . '</span>' : '') . '</a>';
-        echo '<a class="gh-mini" href="/u/' . rawurlencode($ME) . '">' . h($ME) . '</a>';
+        /* 仅超管可见：控制台入口。非超管连这个链接都不输出，路径仍 404 不暴露 */
+        if (is_admin()) {
+            echo '<a class="gh-btn ghost gh-console-link" href="' . h(sys_path()) . '">' .
+                 h(t('sys_title')) . '</a>';
+        }
+        echo '<a class="gh-me' . (is_admin() ? ' is-admin' : '') . '" href="/u/' .
+             rawurlencode($ME) . '">' . ui_avatar($ME, 24) . h($ME) .
+             (is_admin() ? '<span class="gh-admin">ADMIN</span>' : '') . '</a>';
         echo '<a class="gh-mini" href="/logout">' . h(t('logout')) . '</a>';
     } else {
         echo '<a class="gh-mini" href="/login">' . h(t('login')) . '</a>';
@@ -55,23 +65,25 @@ function theme_url(): string {
 function ui_foot(): void {
     echo '</main><footer class="gh-wrap gh-foot">' . h(t('home')) .
          ' · <a href="/weekly">' . h(t('weekly')) . '</a> · ' .
-         '<a href="/search">' . h(t('search')) . '</a></footer></body></html>';
+         '<a href="/search">' . h(t('search')) . '</a> · ' .
+         '<a href="' . h(lang_url($GLOBALS['L'] === 'zh' ? 'en' : 'zh')) . '">' .
+         h(t('lang_other')) . '</a></footer></body></html>';
 }
 
 function ui_avatar(string $name, int $size = 32): string {
-    return '<span class="gh-ava" style="background:' . h(avatar($name)) . ';width:' . $size .
-           'px;height:' . $size . 'px;line-height:' . $size . 'px;font-size:' .
-           max(11, (int)($size * 0.45)) . 'px">' . h(strtoupper(substr($name, 0, 1))) . '</span>';
+    $ring = is_admin($name) ? ' ring' : '';
+    return '<span class="gh-ava' . $ring . '" style="background:' . h(avatar($name)) .
+           ';width:' . $size . 'px;height:' . $size . 'px;line-height:' . $size .
+           'px;font-size:' . max(11, (int)($size * 0.44)) . 'px">' .
+           h(strtoupper(substr($name, 0, 1))) . '</span>';
 }
 
 function ui_user(string $name, int $size = 20): string {
     global $USERS_F;
     $u = D($USERS_F);
     $tag = '';
-    if (($u[$name]['role'] ?? '') === 'superadmin' && (D($GLOBALS['ADMINS_F'])[$name] ?? 0) === 1) {
-        $m = meta_get('badge_text', t('official'));
-        $tag = '<span class="gh-badge" title="本社区运营方发布，非 Linux / 发行版官方">' . h($m) . '</span>';
-    }
+    /* 超管身份标（与文章「官方」徽章彻底分开） */
+    if (is_admin($name)) $tag .= '<span class="gh-admin">ADMIN</span>';
     if ($u[$name]['banned'] ?? false) {
         $tag .= '<span class="gh-badge grey">' . h(t('banned')) . '</span>';
     }
@@ -82,33 +94,33 @@ function ui_user(string $name, int $size = 20): string {
 function ui_tabs(array $tabs, string $cur): void {
     echo '<div class="gh-tabs">';
     foreach ($tabs as $k => $v) {
-        echo '<a class="gh-tab' . ($cur === $k ? ' on' : '') . '" href="' . h($v) . '">' .
-             h(t($k)) . '</a>';
+        echo '<a class="gh-tab' . ($cur === $k ? ' on' : '') .
+             '" href="' . h($v) . '">' . h(t($k)) . '</a>';
     }
     echo '</div>';
 }
 
 function ui_card(array $o): void {
-    /* $o: title, link, by, at, kind, excerpt, star, like, views, replies, badge, pinned, featured, deleted */
-    echo '<article class="gh-card' . (!empty($o['deleted']) ? ' dim' : '') . '">';
-    echo '<div class="gh-card-main">';
+    $pinned = !empty($o['pinned']) ? ' pinned' : '';
+    echo '<article class="gh-card' . (!empty($o['deleted']) ? ' dim' : '') . $pinned . '">';
     echo '<a class="gh-card-title" href="' . h($o['link']) . '">' . h($o['title']) . '</a>';
-    if (!empty($o['pinned']))  echo '<span class="gh-badge">' . h(t('pin')) . '</span>';
+    if (!empty($o['pinned']))  echo '<span class="gh-badge gold">' . h(t('pin')) . '</span>';
     if (!empty($o['featured'])) echo '<span class="gh-badge">' . h(t('featured')) . '</span>';
-    if (!empty($o['badge']))   echo '<span class="gh-badge">' . h($o['badge']) . '</span>';
+    if (!empty($o['badge']))   echo '<span class="gh-badge gold">' . h($o['badge']) . '</span>';
     if (!empty($o['state']))   echo '<span class="gh-badge grey">' . h($o['state']) . '</span>';
     if (!empty($o['deleted'])) echo '<span class="gh-badge grey">' . h(t('soft_deleted')) . '</span>';
     if (!empty($o['excerpt'])) echo '<p class="gh-excerpt">' . h($o['excerpt']) . '</p>';
     echo '<div class="gh-meta">' . ui_user((string)$o['by'], 18) . ' · ' . h((string)$o['at']);
-    if (!empty($o['board'])) echo ' · ' . h((string)$o['board']);
+    if (!empty($o['board'])) echo ' · <span class="gh-badge grey">' . h((string)$o['board']) . '</span>';
     if (!empty($o['tags'])) {
         foreach ($o['tags'] as $tg) echo ' <span class="gh-tag">' . h($tg) . '</span>';
     }
-    echo '</div></div><div class="gh-stats">';
-    echo '<span>' . h(t('star')) . ' ' . (int)($o['star'] ?? 0) . '</span>';
-    echo '<span>' . h(t('like')) . ' ' . (int)($o['like'] ?? 0) . '</span>';
-    echo '<span>' . h(t('views')) . ' ' . (int)($o['views'] ?? 0) . '</span>';
-    echo '<span>' . h(t('replies')) . ' ' . (int)($o['replies'] ?? 0) . '</span>';
+    echo '</div>';
+    echo '<div class="gh-stats">';
+    echo '<span class="st star"><b>' . (int)($o['star'] ?? 0) . '</b> ' . h(t('star')) . '</span>';
+    echo '<span class="st like"><b>' . (int)($o['like'] ?? 0) . '</b> ' . h(t('like')) . '</span>';
+    echo '<span class="st view"><b>' . (int)($o['views'] ?? 0) . '</b> ' . h(t('views')) . '</span>';
+    echo '<span class="st"><b>' . (int)($o['replies'] ?? 0) . '</b> ' . h(t('replies')) . '</span>';
     echo '</div></article>';
 }
 
@@ -138,4 +150,52 @@ function ui_honeypot(): string {
 function ui_form_open(string $action): string {
     return '<form method="post" action="' . h($action) . '">' .
            ui_hidden('tk', form_token());
+}
+
+/* ── ADMIN 控制台框架 ───────────────────────────────────────── */
+function adm_head(string $title): void {
+    global $ME;
+    ui_head($title);
+    echo '<div class="adm-head"><h1>' . h($title) . '</h1>' .
+         '<span class="gh-admin">ADMIN</span>' .
+         '<span class="gh-hint">' . h(t('hi')) . ' ' . h($ME) . ' · ' .
+         h(t('sys_title')) . '</span></div>';
+}
+function adm_shell_open(string $cur): void {
+    $nav = [
+        'overview' => t('all'), 'boards' => t('boards_manage'),
+        'users'    => t('ban'), 'reports' => t('report'),
+        'audit'    => t('audit_log'), 'site' => t('settings'),
+        'export'   => t('export'),
+    ];
+    echo '<div class="adm-shell"><aside class="adm-side">';
+    echo '<div class="adm-side-brand"><b>' . h(t('sys_title')) .
+         '</b><span>ADMIN CONSOLE</span></div>';
+    echo '<nav class="adm-nav">';
+    foreach ($nav as $k => $label) {
+        echo '<a class="' . ($cur === $k ? 'on' : '') . '" href="#' . h($k) . '">' .
+             h($label) . '</a>';
+    }
+    echo '</nav><div class="adm-side-foot">' . h(t('audit_log')) . '<br>' .
+         h(sys_path()) . '</div></aside><div class="adm-body">';
+}
+function adm_shell_close(): void { echo '</div></div>'; }
+function adm_kpis(array $k): void {
+    echo '<div class="adm-kpis" id="overview">';
+    foreach ($k as $x) {
+        echo '<div class="adm-kpi ' . h($x[2] ?? '') . '"><span>' . h($x[0]) .
+             '</span><b>' . (int)$x[1] . '</b></div>';
+    }
+    echo '</div>';
+}
+function adm_panel(string $id, string $title, string $hint = ''): void {
+    echo '<section class="adm-panel" id="' . h($id) . '"><h2>' . h($title) . '</h2>';
+    if ($hint !== '') echo '<p class="gh-hint">' . h($hint) . '</p>';
+}
+function adm_panel_end(): void { echo '</section>'; }
+function adm_form_start(string $action): void {
+    echo ui_form_open($action);
+}
+function adm_form_end(string $btn): void {
+    echo ui_honeypot() . '<button class="gh-btn">' . h($btn) . '</button></form>';
 }
