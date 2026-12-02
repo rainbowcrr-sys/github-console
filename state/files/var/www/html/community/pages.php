@@ -471,6 +471,7 @@ function editor(string $action, string $title, string $body, array $extra): void
     echo '<div class="md-ribbon">';
     $groups = [
         ['md_group_text', [
+            ['md_edit','edit','ABC'],
             ['md_bold','md_bold','<b>B</b>'], ['md_italic','md_italic','<i>I</i>'],
             ['md_strike','md_strike','<s>S</s>'], ['md_code','md_code','&lt;/&gt;'],
             ['md_h1','md_h1','H1'], ['md_h2','md_h2','H2'], ['md_h3','md_h3','H3'],
