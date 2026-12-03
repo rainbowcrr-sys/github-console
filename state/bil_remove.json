@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-03T14:15:53Z",
+  "steps": [
+    {
+      "name": "del_route",
+      "http": 200,
+      "success": true
+    },
+    {
+      "name": "del_dns",
+      "http": 200,
+      "success": true
+    },
+    {
+      "name": "del_script_bil-edge",
+      "http": 200,
+      "success": true
+    }
+  ],
+  "zone_id": "a982eb1e2711eac5e01dbad248abaf9e",
+  "remaining_domains": [],
+  "remaining_scripts": [],
+  "workers_now": [
+    "community-weekly",
+    "panel-edge",
+    "rainbowcrr-badge-studio",
+    "rb-desktop-proxy",
+    "site-edge"
+  ]
+}
