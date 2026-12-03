@@ -1,0 +1,23 @@
+name: 下线入口清理（一次性）
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - name: 取清理脚本
+        run: |
+          curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+               -H "Accept: application/vnd.github.raw" \
+               "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/scripts/cf_bil_remove.py?ref=main" \
+               -o /tmp/cf_bil_remove.py
+      - name: 删除 Worker / 域名绑定 / 路由 / DNS
+        run: python3 /tmp/cf_bil_remove.py
