@@ -126,8 +126,12 @@ async function handle(request) {
 
   let url = 'https://' + t.host + PREFIX + (u.pathname || '/') + (u.search || '');
   let resp = null;
-  // 内部跟随最多 5 跳（B 站首页会 302 到 /zh-Hans）
-  for (let i = 0; i < 5; i++) {
+  const seen = new Set();
+  let looped = false;
+  // 内部跟随最多 6 跳（B 站首页会 302 到 /zh-Hans），重复 URL 立即停
+  for (let i = 0; i < 6; i++) {
+    if (seen.has(url)) { looped = true; break; }
+    seen.add(url);
     try { resp = await fetch(new Request(url, init)); }
     catch (e) { return busy('上游暂时不可用，请稍后刷新'); }
     if (resp.status >= 300 && resp.status < 400) {
@@ -140,6 +144,7 @@ async function handle(request) {
     break;
   }
   if (!resp) return busy();
+  if (looped) return busy('上游重定向循环，请稍后刷新');
 
   // 仍然 3xx（跳到站外等）：改写 Location 到本域，别把隐藏入口露出去
   if (resp.status >= 300 && resp.status < 400) {
