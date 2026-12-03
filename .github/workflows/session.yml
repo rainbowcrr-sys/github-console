@@ -19,6 +19,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: 复用本地大模型缓存（换 VM 免重下）
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/ollama-models
+          key: ollama-qwen3-8b-v1-${{ runner.os }}
+          restore-keys: |
+            ollama-
+
+
       - name: 继承上一个会话的文件
         run: |
           echo "== 从仓库继承到的产物 =="
@@ -33,6 +42,8 @@ jobs:
           BRANCH: ${{ github.ref_name }}
           PANEL_KEY: ${{ secrets.PANEL_KEY }}
           DATA_ENC_KEY: ${{ secrets.DATA_ENC_KEY }}
+          OPENCLAW_USER: ${{ secrets.OPENCLAW_USER }}
+          OPENCLAW_PASSWORD: ${{ secrets.OPENCLAW_PASSWORD }}
         run: bash state/restore.sh
 
       - name: 启动交互式 Ubuntu PTY（随机 1~3h，段内留 15 分钟给影子机预热）
