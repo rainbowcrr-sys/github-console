@@ -176,10 +176,11 @@ def main():
                       if '<title>' in b else ''),
             'has_bilibili': b.lower().count('bilibili'),
             'has_state': sum(b.count(k) for k in
-                             ['__INITIAL_STATE__', '__NUXT__', '干杯', 'bili-header']),
+                             ['__INITIAL_STATE__', '__NUXT__', '干杯', 'bili-header',
+                              'bili-feed-card', 'bili-layout']),
             'has_self_host': b.count(HOST),
             'is_waf': sum(b.lower().count(k) for k in
-                          ['precondition failed', '风控', '访问被拒绝', '412']),
+                          ['precondition failed', '风控', '访问被拒绝', '出错啦']),
             'head': b[:180].replace('\n', ' ')
         }
         print('  第 %d 次 -> HTTP %s bytes=%d bilibili=%d waf=%d'
