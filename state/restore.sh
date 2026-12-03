@@ -356,6 +356,32 @@ if [ -s /tmp/persist.py ]; then
     python3 /tmp/persist.py /tmp/restore_verify.log state/restore_verify.log 2>/dev/null || true
 fi
 
+
+# ---------- 4.8 已下线私有入口的残留清理（幂等，每次新 VM 都跑） ----------
+echo "[4.8] 清理 bil 残留"
+sudo -n rm -f /var/www/html/community/bil_gateway.php \
+     /var/www/html/community/bil-80-location.conf \
+     /var/www/html/community/bil-proxy.conf \
+     /etc/nginx/sites-available/bil-proxy.conf \
+     /etc/nginx/sites-enabled/bil-proxy.conf 2>/dev/null || true
+sudo -n rm -rf /var/www/community-data/bil_cookies 2>/dev/null || true
+sudo -n python3 - <<'PYBIL' 2>/dev/null || true
+import re
+p = '/etc/nginx/sites-enabled/default'
+s = open(p).read()
+s2 = re.sub(r'(?ms)^[ \t]*#[^\n]*__(bil|__bil__)__[^\n]*\n', '', s)
+s2 = re.sub(r'(?ms)^[ \t]*location\s+\^~\s+/__bil__/\s*\{.*?^\}', '', s2)
+# 去掉只剩的空注释行
+s2 = re.sub(r'(?m)^[ \t]*# Worker 借主站隧道[^\n]*\n', '', s2)
+if s2 != s:
+    open(p, 'w').write(s2)
+    print('BIL_NGINX=cleaned')
+else:
+    print('BIL_NGINX=already_clean')
+PYBIL
+sudo -n nginx -t 2>/dev/null && sudo -n nginx -s reload 2>/dev/null || true
+echo "[4.8] bil_files=$(find /var/www/html /etc/nginx -iname '*bil*' 2>/dev/null | wc -l) nginx_refs=$(grep -ci '__bil__\|bil_gateway' /etc/nginx/sites-enabled/default 2>/dev/null || echo 0)"
+
 # ---------- 5. 报告 ----------
 export R_HTTP="$HTTP" R_SRV="$SRV"
 python3 - <<'PY' > state/last_restore.json
