@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261203T222937Z",
+  "updated_at": "20261203T223209Z",
   "count": 400,
   "files": [
     {
@@ -384,7 +384,7 @@
     },
     {
       "name": "var/www/html/guide/index.html",
-      "size": 39332
+      "size": 45968
     },
     {
       "name": "var/www/html/index.html",
@@ -592,7 +592,7 @@
     },
     {
       "name": "var/www/openref/dist/docs/sitemap.xml",
-      "size": 2758
+      "size": 2845
     },
     {
       "name": "var/www/openref/dist/docs/t/commonjs/index.html",
@@ -647,332 +647,16 @@
       "size": 2755
     },
     {
+      "name": "var/www/openref/dist/guide/index.html",
+      "size": 45968
+    },
+    {
       "name": "var/www/openref/dist/privacy/index.html",
       "size": 3557
     },
     {
       "name": "var/www/openref/dist/sw.js",
       "size": 1208
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/404.html",
-      "size": 2778
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/assets/app.js",
-      "size": 4475
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/assets/cache.js",
-      "size": 727
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/assets/global.css",
-      "size": 17330
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/assets/search.js",
-      "size": 1747
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/assets/version.js",
-      "size": 310
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/c/dev/index.html",
-      "size": 4156
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/c/dev/nginx/index.html",
-      "size": 3752
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/c/dev/node/index.html",
-      "size": 3929
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/c/ops/github-actions/index.html",
-      "size": 3788
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/c/ops/index.html",
-      "size": 3792
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/categories/index.html",
-      "size": 3802
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/dev/nginx/reverse-proxy/index.html",
-      "size": 8529
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/dev/node/node-require-esm/index.html",
-      "size": 8432
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/dev/node/zero-dep-build/index.html",
-      "size": 8722
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/index.html",
-      "size": 7483
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/latest/index.html",
-      "size": 4346
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/llms-full.txt",
-      "size": 10498
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/llms.txt",
-      "size": 948
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/opml.xml",
-      "size": 2340
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/ops/github-actions/persistent-runner/index.html",
-      "size": 7948
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/robots.txt",
-      "size": 79
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss.xml",
-      "size": 2464
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/dev-nginx-reverse-proxy.xml",
-      "size": 1091
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/dev-nginx.xml",
-      "size": 976
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/dev-node-node-require-esm.xml",
-      "size": 1001
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/dev-node-zero-dep-build.xml",
-      "size": 1048
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/dev-node.xml",
-      "size": 1416
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/dev.xml",
-      "size": 1896
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/group-dev-node-node-require-esm.xml",
-      "size": 973
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/index.html",
-      "size": 5256
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/ops-github-actions-persistent-runner.xml",
-      "size": 1135
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/ops-github-actions.xml",
-      "size": 1018
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/ops.xml",
-      "size": 983
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-commonjs.xml",
-      "size": 947
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-esm.xml",
-      "size": 942
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-github-actions.xml",
-      "size": 1031
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-nginx.xml",
-      "size": 989
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-nodejs.xml",
-      "size": 1429
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-php.xml",
-      "size": 987
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-u52a0-u5bc6.xml",
-      "size": 1023
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-u53cd-u5411-u4ee3-u7406.xml",
-      "size": 996
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-u6301-u4e45-u5316.xml",
-      "size": 1026
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-u6784-u5efa.xml",
-      "size": 971
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/rss/tag-u9759-u6001-u7ad9-u70b9.xml",
-      "size": 977
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/search-index.json",
-      "size": 10355
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/search/index.html",
-      "size": 3703
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/sitemap.xml",
-      "size": 2845
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/commonjs/index.html",
-      "size": 3738
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/esm/index.html",
-      "size": 3728
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/github-actions/index.html",
-      "size": 3772
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/nginx/index.html",
-      "size": 3745
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/nodejs/index.html",
-      "size": 3920
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/php/index.html",
-      "size": 3741
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/u52a0-u5bc6/index.html",
-      "size": 3756
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/u53cd-u5411-u4ee3-u7406/index.html",
-      "size": 3759
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/u6301-u4e45-u5316/index.html",
-      "size": 3762
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/u6784-u5efa/index.html",
-      "size": 3735
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/t/u9759-u6001-u7ad9-u70b9/index.html",
-      "size": 3747
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/tags/index.html",
-      "size": 4065
-    },
-    {
-      "name": "var/www/openref/openref/dist/docs/theme.html",
-      "size": 2755
-    },
-    {
-      "name": "var/www/openref/openref/dist/guide/index.html",
-      "size": 39332
-    },
-    {
-      "name": "var/www/openref/openref/dist/privacy/index.html",
-      "size": 3557
-    },
-    {
-      "name": "var/www/openref/openref/dist/sw.js",
-      "size": 1208
-    },
-    {
-      "name": "var/www/openref/openref/public/robots.txt",
-      "size": 79
-    },
-    {
-      "name": "var/www/openref/openref/public/sw.js",
-      "size": 1208
-    },
-    {
-      "name": "var/www/openref/openref/src/assets/app.js",
-      "size": 4475
-    },
-    {
-      "name": "var/www/openref/openref/src/assets/cache.js",
-      "size": 727
-    },
-    {
-      "name": "var/www/openref/openref/src/assets/search.js",
-      "size": 1747
-    },
-    {
-      "name": "var/www/openref/openref/src/assets/version.js",
-      "size": 310
-    },
-    {
-      "name": "var/www/openref/openref/src/content/docs/dev/nginx/reverse-proxy.md",
-      "size": 2439
-    },
-    {
-      "name": "var/www/openref/openref/src/content/docs/dev/node/node-require-esm/meta.json",
-      "size": 90
-    },
-    {
-      "name": "var/www/openref/openref/src/content/docs/dev/node/node-require-esm/node20.md",
-      "size": 932
-    },
-    {
-      "name": "var/www/openref/openref/src/content/docs/dev/node/node-require-esm/node22.md",
-      "size": 1131
-    },
-    {
-      "name": "var/www/openref/openref/src/content/docs/dev/node/zero-dep-build.md",
-      "size": 2375
-    },
-    {
-      "name": "var/www/openref/openref/src/content/docs/ops/github-actions/persistent-runner.md",
-      "size": 2057
-    },
-    {
-      "name": "var/www/openref/openref/src/content/pages/使用教程/index.md",
-      "size": 24481
-    },
-    {
-      "name": "var/www/openref/openref/src/content/pages/隐私/index.md",
-      "size": 643
-    },
-    {
-      "name": "var/www/openref/openref/src/data/taxonomy.json",
-      "size": 468
-    },
-    {
-      "name": "var/www/openref/openref/src/styles/global.css",
-      "size": 17330
     },
     {
       "name": "var/www/openref/public/robots.txt",
@@ -1021,6 +705,10 @@
     {
       "name": "var/www/openref/src/content/docs/ops/github-actions/persistent-runner.md",
       "size": 2057
+    },
+    {
+      "name": "var/www/openref/src/content/pages/使用教程/index.md",
+      "size": 29049
     },
     {
       "name": "var/www/openref/src/content/pages/隐私/index.md",
@@ -1601,6 +1289,318 @@
     {
       "name": "etc/php/8.5/cli/conf.d/25-memcached.ini",
       "size": 6765
+    },
+    {
+      "name": "etc/php/8.5/cli/conf.d/25-redis.ini",
+      "size": 33
+    },
+    {
+      "name": "etc/php/8.5/cli/php.ini",
+      "size": 70624
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/10-mysqlnd.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/10-pdo.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/15-xml.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-amqp.ini",
+      "size": 54
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-apcu.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-bcmath.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-bz2.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-calendar.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-ctype.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-curl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-dba.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-dom.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-enchant.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-exif.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-ffi.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-fileinfo.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-ftp.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-gd.ini",
+      "size": 64
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-gettext.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-gmp.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-iconv.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-igbinary.ini",
+      "size": 364
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-imagick.ini",
+      "size": 60
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-intl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-ldap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-mbstring.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-memcache.ini",
+      "size": 1909
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-mongodb.ini",
+      "size": 21
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-msgpack.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-mysqli.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-odbc.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_dblib.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_firebird.ini",
+      "size": 81
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_mysql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_odbc.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_pgsql.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pdo_sqlite.ini",
+      "size": 77
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pgsql.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-phar.ini",
+      "size": 70
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-posix.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-pspell.ini",
+      "size": 20
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-readline.ini",
+      "size": 76
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-shmop.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-simplexml.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-snmp.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-soap.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-sockets.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-sqlite3.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-sysvmsg.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-sysvsem.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-sysvshm.ini",
+      "size": 73
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-tidy.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-tokenizer.ini",
+      "size": 75
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-xdebug.ini",
+      "size": 25
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-xmlreader.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-xmlwriter.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-xsl.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-yaml.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-zip.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/20-zmq.ini",
+      "size": 17
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/25-memcached.ini",
+      "size": 6765
+    },
+    {
+      "name": "etc/php/8.5/fpm/conf.d/25-redis.ini",
+      "size": 33
+    },
+    {
+      "name": "etc/php/8.5/fpm/php-fpm.conf",
+      "size": 5427
+    },
+    {
+      "name": "etc/php/8.5/fpm/php.ini",
+      "size": 70632
+    },
+    {
+      "name": "etc/php/8.5/fpm/pool.d/www.conf",
+      "size": 22110
+    },
+    {
+      "name": "etc/php/8.5/mods-available/amqp.ini",
+      "size": 54
+    },
+    {
+      "name": "etc/php/8.5/mods-available/apcu.ini",
+      "size": 18
+    },
+    {
+      "name": "etc/php/8.5/mods-available/bcmath.ini",
+      "size": 72
+    },
+    {
+      "name": "etc/php/8.5/mods-available/bz2.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/calendar.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/mods-available/ctype.ini",
+      "size": 71
+    },
+    {
+      "name": "etc/php/8.5/mods-available/curl.ini",
+      "size": 68
+    },
+    {
+      "name": "etc/php/8.5/mods-available/dba.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/dom.ini",
+      "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/enchant.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/mods-available/exif.ini",
+      "size": 70
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>保姆级原理与写作教程 · Linux社区</title>
-<meta name="description" content="从一次点击到数据持久化，完整讲清技术链、md 写法与换机不丢数据的原因。">
+<meta name="description" content="从一次点击到数据持久化，完整讲清技术链、md 写法、编辑器草稿与换机不丢数据的原因。">
 <link rel="canonical" href="https://rainbowcrrsys.de5.net">
 <link rel="stylesheet" href="/docs/assets/global.css?v=v7">
 <link rel="icon" href="/docs/favicon.svg" type="image/svg+xml">
@@ -250,6 +250,35 @@ curl -s https://rainbowcrrsys.de5.net/docs/sitemap.xml | grep my-first-post</cod
 <ol class="md-list"><li>登录（<code>/login</code>），没账号先 <code>/register</code>（用户名只允许 <code>a-z 0-9 - _</code>）；</li><li>点顶栏或页脚「写文章」→ <code>/a/new</code>；</li><li>用自带 Markdown 编辑器写，填标题、标签，提交；</li><li>文章出现在 <code>/articles</code>，<strong>不会</strong>出现在 <code>/docs/</code>；</li><li>讨论在 <code>/discuss</code> → 「发讨论」，可选板块。</li></ol>
 <p>社区文章支持完整的评论、点赞、Star、收藏、回复；官方文章只读，这是两套系统刻意分开的。</p>
 <p>账号能力还包括：个人页 <code>/u/你的名字</code>（简介、注册时间、关注/好友数、贡献格）、改名（<strong>注册后只能改一次，旧名保留 45 天</strong>）、我的文章 / 我的讨论 / 我的 Star / 最近获赞、通知、搜索、深浅色、中英文切换。</p>
+<hr class="md-hr">
+<h3 id="h-8-1-编辑器-手机-电脑都好用-写一半跑了也不丢" class="md-h">8.1 编辑器：手机 / 电脑都好用，写一半跑了也不丢<a class="md-anchor" href="#h-8-1-编辑器-手机-电脑都好用-写一半跑了也不丢" aria-label="锚点">#</a></h3>
+<p>写社区文章、发讨论、编辑旧稿，用的是同一个 Markdown 编辑器：</p>
+<div class="md-table-wrap"><table><thead><tr><th>地址</th><th>用途</th></tr></thead><tbody><tr><td><code>/a/new</code></td><td>写新文章</td></tr><tr><td><code>/a/&lt;id&gt;/edit</code></td><td>编辑自己的文章</td></tr><tr><td><code>/t/new</code></td><td>发新讨论</td></tr><tr><td><code>/t/&lt;id&gt;/edit</code></td><td>编辑自己的讨论</td></tr></tbody></table></div>
+<h4 id="h-长什么样" class="md-h">长什么样<a class="md-anchor" href="#h-长什么样" aria-label="锚点">#</a></h4>
+<ul class="md-list"><li><strong>电脑</strong>：顶栏（返回 / 存草稿 / 重新写 / 预览 / 发布）→ 分组工具栏 → 左侧大纲 + 中间 A4 纸张 → 底部状态栏（字数、行数、字符数、草稿状态）。大纲点标题可跳转，工具栏能插入标题、粗体、代码块、引用、列表、任务、表格、链接、图片、@提及。</li><li><strong>手机</strong>：自动变单栏，大纲收起，工具栏横向滑动且每个按钮 ≥40px，顶部多出「编辑 / 预览」切换，输入框字号 16px（防 iOS 自动缩放），退出确认框从屏幕底部弹起、按钮 46px 高。</li><li>深浅色跟随全站，点顶栏 ◐ 切换。</li></ul>
+<h4 id="h-自动保存-六道兜底-断电前也尽量落盘" class="md-h">自动保存：六道兜底，断电前也尽量落盘<a class="md-anchor" href="#h-自动保存-六道兜底-断电前也尽量落盘" aria-label="锚点">#</a></h4>
+<p>每敲一个字，<strong>200 毫秒后</strong>就把整份内容写进浏览器的 <code>localStorage</code>。除此之外还有六道保险：</p>
+<ol class="md-list"><li>切到后台 / 锁屏 → <code>visibilitychange</code> 立刻写</li><li>页面被隐藏 → <code>pagehide</code> 立刻写</li><li>窗口失焦 → <code>blur</code> 立刻写</li><li>关闭标签页 / 刷新 → <code>beforeunload</code> 立刻写，并弹浏览器原生提示</li><li>每 <strong>5 秒</strong>定时兜底写一次</li><li><code>Ctrl/⌘ + S</code> 手动「存草稿」</li></ol>
+<p>存进去的不只是正文，还有<strong>标题、标签、板块下拉、勾选框</strong>和时间戳。草稿键按「表单地址 + 文档 id」隔离，<code>/a/new</code> 和 <code>/a/xxx/edit</code> 互不串稿，编辑不同文章也不会互相覆盖。</p>
+<h4 id="h-意外退出-下次打开自动恢复" class="md-h">意外退出：下次打开自动恢复<a class="md-anchor" href="#h-意外退出-下次打开自动恢复" aria-label="锚点">#</a></h4>
+<p>浏览器崩了、系统蓝屏、停电、强杀进程、断网、误点关闭——只要浏览器配置文件还在，重开<strong>同一个浏览器、同一个域名、同一个编辑器地址</strong>，上次写的标题、正文、标签会全部自动填回去，顶部出现一条蓝色提示：</p>
+<blockquote class="md-quote">已恢复上次没发布的内容 · 保存于 14:32 · 不想用了就点「重新写一个」</blockquote>
+<ul class="md-list"><li><strong>不想要了</strong>：点恢复条上的「重新写一个」，或顶栏「重新写」→ 草稿清空并刷新，回到干净页面；编辑旧稿时是回到服务端原文，不会把文章清空。</li><li><strong>知道了</strong>：点一下把提示条收起，内容照常留着。</li></ul>
+<blockquote class="md-quote">如果上一次是点了「发布」但没成功（token 过期、断网、校验没过），提示会变成「上次提交没完成，内容已帮你找回」——内容一样找得回来。</blockquote>
+<h4 id="h-正常退出-会先问你" class="md-h">正常退出：会先问你<a class="md-anchor" href="#h-正常退出-会先问你" aria-label="锚点">#</a></h4>
+<p>主动离开时不会闷头就走：</p>
+<div class="md-table-wrap"><table><thead><tr><th>动作</th><th>发生什么</th></tr></thead><tbody><tr><td>点站内链接 / 点「返回」/ 按安卓返回键</td><td>弹自定义确认框，三个选项</td></tr><tr><td>直接关标签页 / 关浏览器</td><td>浏览器原生「离开网站？」提示，同时立刻落盘</td></tr></tbody></table></div>
+<p>自定义确认框的三个选项：</p>
+<ul class="md-list"><li><strong>保留草稿并离开</strong>（默认推荐）→ 草稿留着，下次自动恢复</li><li><strong>不保留，直接离开</strong> → 清掉草稿，下次是干净页面</li><li><strong>继续编辑</strong> → 关掉弹框，回到编辑器</li></ul>
+<p>只有明确选了「不保留」才会真删。这一点和「自动落盘」不冲突：自动落盘是防意外，问你是给你反悔的机会。</p>
+<h4 id="h-点-发布-之后" class="md-h">点「发布」之后<a class="md-anchor" href="#h-点-发布-之后" aria-label="锚点">#</a></h4>
+<ul class="md-list"><li>提交时<strong>不删草稿</strong>，只把它标记成「提交中」；</li><li>服务端保存成功 → 跳转文章页时下发一个一次性标记 → 前端把这份草稿清掉；</li><li>如果保存失败（断网、token 过期、标题为空被拦），没有这个标记，草稿原样留着，下次打开自动找回。</li></ul>
+<p>这样就不会出现「提交失败、内容却没了」这种最气人的情况。</p>
+<h4 id="h-边界-必须说实话" class="md-h">边界：必须说实话<a class="md-anchor" href="#h-边界-必须说实话" aria-label="锚点">#</a></h4>
+<p>草稿<strong>只在本机这个浏览器里</strong>，不上传服务器、不进加密保险箱。所以：</p>
+<ul class="md-list"><li>换手机、换电脑、换浏览器 → 草稿不跟过去</li><li>无痕 / 隐私模式、清浏览器数据、卸载浏览器 → 草稿会没</li><li>只有点「发布」<strong>成功</strong>之后，内容才写进服务器、才会在换 VM 接力后完整保留</li></ul>
+<p>一句话：<strong>草稿是防「写一半出事」，发布才是真保存</strong>。写长文随手按一下 <code>Ctrl/⌘ + S</code>，重要内容别只靠草稿。</p>
+<p>这也回答了上一节那个问题：编辑器里没保存的内容属于「只在浏览器内存/本地存储里」的那一类，机器换不换跟它无关；发布成功后的内容属于加密保险箱那一类，换几次 VM 都在。</p>
 <hr class="md-hr">
 <h2 id="h-9-改站名-改域名-改样式" class="md-h">9. 改站名 / 改域名 / 改样式<a class="md-anchor" href="#h-9-改站名-改域名-改样式" aria-label="锚点">#</a></h2>
 <div class="md-table-wrap"><table><thead><tr><th>想改什么</th><th>改哪里</th><th>还要做什么</th></tr></thead><tbody><tr><td>站名「Linux社区」</td><td><code>openref/src/config/site.mjs</code> 的 <code>SITE_NAME</code>，以及 PHP 的 <code>lib.php</code> 里 <code>home</code> 词条</td><td>重新 <code>node build.mjs</code>；PHP 立即生效</td></tr><tr><td>域名</td><td><code>site.mjs</code> 的 <code>SITE</code>（唯一信息源）</td><td>重新构建；<code>sitemap.xml</code> / <code>robots.txt</code> / canonical / RSS 链接全跟着变</td></tr><tr><td>官方文档样式</td><td><code>openref/src/styles/global.css</code></td><td><strong>递增 <code>ASSET_V</code> 与 <code>sw.js</code> 的 <code>CACHE</code></strong></td></tr><tr><td>主站样式</td><td><code>assets/app.css</code></td><td>强刷一次浏览器</td></tr><tr><td>深浅色</td><td>顶栏 ◐</td><td>存在本机 <code>localStorage</code>，无需服务端</td></tr></tbody></table></div>
