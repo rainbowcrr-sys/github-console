@@ -1,4 +1,4 @@
-=== DEPLOY V8 2026-12-03T13:32:57Z ===
+=== DEPLOY V8 2026-12-03T13:32:56Z ===
 --- [1/8] 下载整包 ---
 META_RC=0
 BUNDLE_BYTES 77320
@@ -52,7 +52,7 @@ nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 NGINX_T_RC=0
 ROLLBACK=no
-2026/12/03 13:33:01 [notice] 22143#22143: signal process started
+2026/12/03 13:33:01 [notice] 20495#20495: signal process started
 NGINX_RELOAD_RC=0
 --- [6/8] 状态码实测 ---
 PUB / -> 302
@@ -121,8 +121,8 @@ API_FAV={"ok":true,"on":false,"user":null}
 --- [8/8] 零残留 + 强制同步 ---
 CHK users=1 articles=0 threads=0 boards=4 sessions=1 admin_role=superadmin hash_kept=yes
 autosave: packing 713 files -> 3.1 MB / 1 parts
-vault: packed 1 dirs / 4524 bytes plain -> 4544 bytes cipher
-AUTOSAVE OK snap_20261203T133317Z_783858 files=713 bytes=3265401 parts=1 commit=265bd21
+vault: packed 1 dirs / 3548 bytes plain -> 3568 bytes cipher
+AUTOSAVE OK snap_20261203T133317Z_904397 files=713 bytes=3265400 parts=1 commit=f3a49cc
 SYNC_RC=0
 VAULT_DIRS=1
 === DEPLOY_V8_DONE ===
