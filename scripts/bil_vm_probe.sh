@@ -19,7 +19,11 @@ sudo -n ln -sf /etc/nginx/sites-available/bil-proxy.conf \
 echo "--- [2/7] 往 80 的 default 插入 /__bil__/ location（幂等、失败回滚） ---" >> "$LOG" 2>&1
 curl -fsS "${A[@]}" "$BASE/community/bil-80-location.conf?ref=main&t=$(date +%s)" \
      -o /tmp/bil-loc.conf >> "$LOG" 2>&1
-sudo -n cp /etc/nginx/sites-enabled/default /etc/nginx/sites-enabled/default.bak.bil >> "$LOG" 2>&1
+# 备份绝不能放在 sites-enabled/ 里：nginx 会 include sites-enabled/*，
+# 多出一份含 default_server 的文件就会报 duplicate default server。
+sudo -n rm -f /etc/nginx/sites-enabled/default.bak.bil >> "$LOG" 2>&1
+sudo -n cp /etc/nginx/sites-enabled/default \
+     /etc/nginx/sites-available/default.bak.bil >> "$LOG" 2>&1
 sudo -n python3 - <<'PY' >> "$LOG" 2>&1
 p = '/etc/nginx/sites-enabled/default'
 loc = open('/tmp/bil-loc.conf').read().strip()
@@ -39,7 +43,8 @@ sudo -n nginx -t >> "$LOG" 2>&1
 T=$?
 echo "NGINX_T_RC=$T" >> "$LOG" 2>&1
 if [ "$T" != "0" ]; then
-  sudo -n cp /etc/nginx/sites-enabled/default.bak.bil /etc/nginx/sites-enabled/default >> "$LOG" 2>&1
+  sudo -n cp /etc/nginx/sites-available/default.bak.bil \
+       /etc/nginx/sites-enabled/default >> "$LOG" 2>&1
   sudo -n nginx -t >> "$LOG" 2>&1
   echo "ROLLBACK=yes" >> "$LOG" 2>&1
 else
