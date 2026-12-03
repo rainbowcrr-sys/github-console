@@ -1,21 +1,10 @@
-[oc 2026-12-03T23:18:33Z] boot start run=47224765616 model=qwen3:8b ctx=32768
-[oc 2026-12-03T23:18:33Z] 安装 Ollama
-[oc 2026-12-03T23:19:20Z] Ollama 安装完成
-[oc 2026-12-03T23:19:20Z] 拉起 ollama serve
-[oc 2026-12-03T23:19:24Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
-[oc 2026-12-03T23:19:24Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
-[oc 2026-12-03T23:19:55Z] OpenClaw CLI 安装完成
-[oc 2026-12-03T23:19:55Z] 已写网关配置（密码只在本机，随加密保险箱持久化）
-[oc 2026-12-03T23:19:55Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:20:01Z] 拉起 OpenClaw 专用隧道
-[oc 2026-12-03T23:20:06Z] 写状态 status=switching url=[oc 2026-12-03T23:20:01Z] 拉起 OpenClaw 专用隧道
-https://bills-installed-mia-famous.trycloudflare.com model=0 gw=0
-[oc 2026-12-03T23:20:38Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:20:46Z] 写状态 status=switching url=https://bills-installed-mia-famous.trycloudflare.com model=1 gw=0
-[oc 2026-12-03T23:21:16Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:21:52Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:22:28Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:23:04Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:23:42Z] 写状态 status=ready url=https://bills-installed-mia-famous.trycloudflare.com model=1 gw=1
-[oc 2026-12-03T23:25:14Z] 写状态 status=ready url=https://bills-installed-mia-famous.trycloudflare.com model=1 gw=1
-[oc 2026-12-03T23:30:18Z] 写状态 status=ready url=https://bills-installed-mia-famous.trycloudflare.com model=1 gw=1
+[oc 2026-12-03T23:37:11Z] boot start run=47228531818 model=qwen3:8b ctx=32768
+[oc 2026-12-03T23:37:12Z] 安装 Ollama
+[oc 2026-12-03T23:37:55Z] Ollama 安装完成
+[oc 2026-12-03T23:37:55Z] 拉起 ollama serve
+[oc 2026-12-03T23:37:59Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
+[oc 2026-12-03T23:37:59Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
+[oc 2026-12-03T23:37:59Z] npm 安装未完成，下轮重试: npm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator. npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-03T23_37_59_266Z-debug-0.log 
+[oc 2026-12-03T23:37:59Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-03T23:38:05Z] 拉起 OpenClaw 专用隧道
+[oc 2026-12-03T23:38:11Z] 写状态 status=switching url=https://conversations-things-indicator-explicitly.trycloudflare.com model=0 gw=0
