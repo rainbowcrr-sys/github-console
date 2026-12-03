@@ -5,15 +5,7 @@
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796296905182,
+  "version": 1796299825956,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-03T11:21:45Z",
-  "ssh": {
-    "host": "vjkgs-13-66-225-97.run.pinggy-free.link",
-    "port": 36123,
-    "user": "runner",
-    "note": "真 SSH · 密码=你的访问口令 · 免费隧道约 60 分钟换一次地址",
-    "expires_min": 60,
-    "updated_at": "2026-12-03T11:20:24Z"
-  }
+  "updated_at": "2026-12-03T11:21:45Z"
 }
