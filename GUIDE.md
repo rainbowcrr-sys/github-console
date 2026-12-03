@@ -636,6 +636,94 @@ find dist -type f | wc -l
 
 ---
 
+## 13. OpenClaw 私人助手（本地大模型）
+
+这一节讲 `openclaw.rainbowcrrsys.de5.net`：一个只有你能打开的网页版 AI 助手，模型跑在 VM 本机，聊天内容不出这台机器。
+
+### 13.1 怎么用
+
+1. 打开 `https://openclaw.rainbowcrrsys.de5.net`
+2. 浏览器弹账号口令框：用户名 `rainbowcrrsys`，口令是你设定的那组。**明文口令不写进任何文档、不进仓库、不出现在链接里**，只存在平台 Secret、Cloudflare Worker 和 VM 的加密保险箱里。
+3. 进入后，OpenClaw 控制台还会要一次网关口令（同一组）。浏览器会记住，以后打开就是直接进聊天页。
+
+之后发消息就行，回答由本机模型生成。
+
+### 13.2 一次点击走了哪些路
+
+```
+浏览器
+  ↓ https://openclaw.rainbowcrrsys.de5.net
+Cloudflare 边缘 Worker（openclaw-edge）
+  ├─ 校验账号口令：不对直接 401
+  └─ 读 state/openclaw_services.json（三源并发，取 version 最大）
+  ↓ 回源到状态里的专用隧道
+cloudflared 隧道（每次换 VM 会换地址，域名不变）
+  ↓ 127.0.0.1:18789
+OpenClaw Gateway
+  ├─ bind: loopback，只听本机
+  ├─ auth.mode: password（不生成任何 token）
+  ├─ controlUi.allowedOrigins: 固定域名
+  └─ trustedProxies: 本机回环 + 由边缘重建的客户端归属头
+  ↓ 127.0.0.1:11434
+Ollama → qwen3:8b（约 5.2 GB，上下文 32768 tokens）
+```
+
+Worker 转发时会**先剥掉**客户端带的所有转发头，只用 Cloudflare 边缘注入、客户端伪造不了的那个客户端地址重建 `X-Forwarded-For`，网关才认这个代理。这也是前几次部署踩过的坑：不这么做，网关会回 `Proxy client attribution is required`。
+
+### 13.3 别人为什么用不了
+
+两道都是账号口令：
+
+- 边缘层：用户名 + 口令，校验用的是口令的加盐摘要，摘要只存在于 Cloudflare 上运行的 Worker 脚本里，仓库里只有占位符模板。
+- 网关层：OpenClaw 官方的 `password` 模式，控制台登录框自己再验一次。
+
+**全程没有生成 token**，链接里也不带任何凭据。就算有人猜到那条随机隧道地址直接连，网关仍要口令。
+
+### 13.4 数据存在哪，换 VM 怎么回来
+
+| 东西 | 位置 | 怎么持久化 |
+| --- | --- | --- |
+| 配置、会话 sqlite、长期记忆、workspace（AGENTS/SOUL/MEMORY.md） | `/var/lib/openclaw/state` | 加密保险箱：AES-256-CBC + PBKDF2(20 万轮) + HMAC 验签，仓库里只有密文，钥匙在平台 Secret |
+| 模型权重（5.2 GB） | `/home/runner/ollama-models` | GitHub Actions 缓存；没命中就自动 `ollama pull` |
+| 源码、守护脚本、Worker 模板、workflow | 仓库 | 明文 + 版本回溯 |
+
+**每次开新 VM 全自动发生的事**（`state/restore.sh` → `scripts/openclaw_boot.sh` 常驻守护）：
+
+1. 保险箱解密，`/var/lib/openclaw/state` 按原路径解回，交还属主；
+2. 装好 Ollama 与 OpenClaw CLI（Node 24 已满足官方要求）；
+3. 起 `ollama serve`，确认 `qwen3:8b` 在（缓存命中就秒好，否则后台拉）；
+4. 首次写 `openclaw.json`（本地模式、口令、32K 上下文、可信代理、允许的来源），之后你在控制台里改的都保留；
+5. 起 Gateway，起**专用** cloudflared 隧道指向 18789；
+6. 只有「当前主 VM」才写 `state/openclaw_services.json`，边缘 Worker 看到新 version 自动把域名切到新隧道。
+
+判定「当前主 VM」的办法很朴素：拿本机主站隧道地址跟 `services.json` 里的 `site` 比，一样就说明主站流量在这台机上，OpenClaw 跟着同一台机走。预热机只做本地准备、不抢写状态，所以不会出现两台机互相覆盖、域名来回跳。
+
+### 13.5 换 VM 后还能看什么
+
+对话历史、长期记忆、工作区文件、模型配置、账号口令全部在保险箱里。登录控制台，历史会话照常列出来，`MEMORY.md` 里写过的事实也还在。
+
+不跟着走的只有进程内存（网关、Ollama 的运行时状态）和没提交的表单草稿——这些本来就是可重建的。模型权重由缓存或自动重拉补上，不影响「还能用」。
+
+### 13.6 出问题先看这几个文件
+
+| 文件 | 看什么 |
+| --- | --- |
+| `state/openclaw_services.json` | `status` / `url` / `vm_id` / `model_ready` / `version` |
+| `state/openclaw_boot.log` | 守护每步日志（装包、拉模型、起网关、写状态） |
+| `state/openclaw_gateway.log` | 网关启动日志，配置写错时这里最清楚 |
+| `state/openclaw_pull.log` | 模型下载进度 |
+| `state/vault/meta.json` | 加密包里含哪些目录、打包时间 |
+
+| 症状 | 原因 | 处理 |
+| --- | --- | --- |
+| 「正在切换机器，请 10 秒后刷新」 | 新 VM 预热中 | 等自动刷新，旧机还活着 |
+| 401 | 账号口令没输 / 输错 | 重新输入 |
+| 控制台登不进 | 网关口令没输 | 输同一组口令 |
+| 消息不回 | 模型还没加载完 | 看 `openclaw_pull.log`、磁盘余量 |
+| 网关起不来 | 配置缺 `gateway.mode` 或 `trustedProxies` | 看 `openclaw_gateway.log`，守护会重写 |
+
+---
+
 ## 12. 已下线的内容
 
 `bil.rainbowcrrsys.de5.net` 这个私有转发入口已经**完全删除**：
