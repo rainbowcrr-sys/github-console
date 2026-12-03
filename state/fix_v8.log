@@ -1,0 +1,48 @@
+=== FIX V8 2026-12-03T13:36:55Z ===
+--- [1/5] 403 现场 ---
+ART_BODY_HEAD=<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>nginx/1.28.3 (Ubuntu)</center> </body> </html> 
+ART_HEAD=HTTP/2 403  date: Thu, 03 Dec 2026 13:36:55 GMT content-type: text/html cf-ray: a642f689eda16da6-ATL cf-cache-status: DYNAMIC server: cloudflare vary: accept-encoding x-robots-tag: none x-robots-tag: none report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=sv4s5R68ILLLXkXzaophOg0R5ggUnpHeQbbI4yWpHRuvm67SpkPumomP4aEo3kkCFGlom7uz0L8bPGQ8dURJdkoK5jmkzmJQf%2BOieZ6WYWNUy6wdTToswhYYBmn%2FDGOaml9ac5RQNSA%3D"}]} nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800} alt-svc: h3=":443"; ma=86400 
+ART_LOCAL=403
+--- [2/5] nginx 里所有 location ---
+12:    location = /community/register.php { return 301 /register; }
+13:    location = /community/login.php    { return 301 /login; }
+14:    location = /community/logout.php   { return 301 /logout; }
+15:    location = /community/index.php    { return 301 /; }
+17:    location /assets/ { try_files $uri =404; }
+18:    location ~ ^/(community-data|articles|\.git) { deny all; }
+20:    location = /api/weekly.json { try_files $uri /index.php?$query_string; }
+21:# 只新增这一段，不改动主站原有的 location / 与 PHP 解析块。
+23:location ^~ /__bil__/ {
+42:location / { try_files $uri $uri/ /index.php?$query_string; }
+43:    location ~ \.php$ {
+55:    location ~ /\. { deny all; }
+CONF_D:
+--- [3/5] 查 PHP 是否收到 /articles ---
+ROUTE_LINE=
+ROUTE_ORDER=
+PHP_CLI=<!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>文章 · Linux社区</title><link rel="stylesheet" href="/assets/app.css"></head><body><header cl
+--- [4/5] 补 /docs/ 专用块（用真实锚点） ---
+DOCS=inserted
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+NGINX_T_RC=0
+ROLLBACK=no
+2026/12/03 13:36:56 [notice] 22587#22587: signal process started
+RELOAD_RC=0
+--- [5/5] 复测 ---
+PUB / -> 200
+PUB /docs/ -> 200
+PUB /docs/dev/nginx/reverse-proxy/ -> 200
+PUB /docs/assets/global.css -> 200
+PUB /articles -> 403
+PUB /discuss -> 200
+PUB /u/admin -> 200
+PUB /privacy/ -> 200
+PUB /sw.js -> 200
+ART_HAS_BOX=0
+ART_HEAD=<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>nginx/1.28.3 (Ubuntu)</center> </body> </html>
+autosave: packing 714 files -> 3.1 MB / 1 parts
+vault: packed 1 dirs / 4524 bytes plain -> 4544 bytes cipher
+AUTOSAVE OK snap_20261203T133701Z_783858 files=714 bytes=3264237 parts=1 commit=fc626e4
+SYNC_RC=0
+=== FIX_V8_DONE ===
