@@ -1,0 +1,28 @@
+=== SYNC GUIDE 2026-12-03T14:26:06Z ===
+BUNDLE_BYTES 79653
+UNTAR_RC=0
+GUIDE_INDEX=yes
+DOCS_FILES=63
+BUILD_SRC=yes
+--- bil 残留定位 ---
+/etc/nginx/sites-available/default.bak.bil
+BIL_LEFT=0
+NGINX_BIL_REFS=0
+0
+--- 本机复测 ---
+LOCAL / -> 302
+LOCAL /docs/ -> 200
+LOCAL /docs/dev/nginx/reverse-proxy/ -> 200
+LOCAL /guide/ -> 200
+LOCAL /articles -> 200
+LOCAL /discuss -> 200
+LOCAL /u/admin -> 200
+LOCAL /api/whoami -> 200
+LOCAL /privacy/ -> 200
+LOCAL /sw.js -> 200
+GUIDE_TITLE=<title>保姆级原理与写作教程 · Linux社区</title>
+autosave: packing 802 files -> 3.2 MB / 1 parts
+vault: packed 1 dirs / 1963 bytes plain -> 1984 bytes cipher
+AUTOSAVE OK snap_20261203T142608Z_783858 files=802 bytes=3351576 parts=1 commit=eed5c94
+SYNC_RC=0
+=== SYNC_GUIDE_DONE ===
