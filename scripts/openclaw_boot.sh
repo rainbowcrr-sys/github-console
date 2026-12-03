@@ -114,6 +114,7 @@ cfg = {
     "mode": "local",
     "port": 18789,
     "bind": "loopback",
+    "trustedProxies": ["127.0.0.1", "::1"],
     "auth": {
       "mode": "password",
       "password": pw,
