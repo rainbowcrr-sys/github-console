@@ -20,37 +20,21 @@ server {
     location = /api/weekly.json { try_files $uri /index.php?$query_string; }
 # 只新增这一段，不改动主站原有的 location / 与 PHP 解析块。
 # Worker 借主站隧道把请求送到 /__bil__/<B站路径>，这里剥掉前缀转给本机 8089。
-# Insert this block before the main site location in /etc/nginx/sites-enabled/default.
-# It only adds one new block; the main site and PHP handling stay untouched.
-# The edge Worker sends /__bil__/<bilibili path> here; the prefix is stripped.
-# Headers mimic a real desktop browser to reduce upstream risk checks.
 location ^~ /__bil__/ {
-    proxy_pass https://www.bilibili.com/;
-    proxy_ssl_server_name on;
-    proxy_ssl_name www.bilibili.com;
-    proxy_http_version 1.1;
-    proxy_set_header Host www.bilibili.com;
-    proxy_set_header User-Agent "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-    proxy_set_header Accept "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8";
-    proxy_set_header Accept-Language "zh-CN,zh;q=0.9,en;q=0.8";
-    proxy_set_header Accept-Encoding "";
-    proxy_set_header Referer "https://www.bilibili.com/";
-    proxy_set_header Upgrade-Insecure-Requests "1";
-    proxy_set_header Sec-Fetch-Dest "document";
-    proxy_set_header Sec-Fetch-Mode "navigate";
-    proxy_set_header Sec-Fetch-Site "none";
-    proxy_set_header Sec-Fetch-User "?1";
-    proxy_set_header sec-ch-ua '"Chromium";v="131", "Not_A Brand";v="24", "Google Chrome";v="131"';
-    proxy_set_header sec-ch-ua-mobile "?0";
-    proxy_set_header sec-ch-ua-platform '"Windows"';
-    proxy_buffering off;
-    proxy_hide_header Content-Security-Policy;
-    proxy_hide_header Content-Security-Policy-Report-Only;
-    proxy_hide_header X-Frame-Options;
-    proxy_hide_header Strict-Transport-Security;
-    proxy_hide_header Set-Cookie;
-    proxy_intercept_errors off;
+    fastcgi_param SCRIPT_FILENAME /var/www/html/community/bil_gateway.php;
+    fastcgi_param REQUEST_METHOD $request_method;
+    fastcgi_param REQUEST_URI $request_uri;
+    fastcgi_param QUERY_STRING $query_string;
+    fastcgi_param SERVER_PROTOCOL $server_protocol;
+    fastcgi_param GATEWAY_INTERFACE CGI/1.1;
+    fastcgi_param SERVER_SOFTWARE nginx;
+    fastcgi_param REMOTE_ADDR $remote_addr;
+    fastcgi_param SERVER_NAME $server_name;
+    fastcgi_param HTTPS on;
+    fastcgi_pass unix:/run/php/php-fpm.sock;
 }
+
+
 
 
 
