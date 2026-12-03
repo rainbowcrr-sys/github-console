@@ -412,6 +412,37 @@ done
 sudo -n chown -R www-data:www-data /var/www/html 2>/dev/null || true
 echo "[4.9] 同步完成"
 
+# [4.9b] 静态站同样以仓库为准：docs / guide / privacy / sw.js / 构建源码
+# 教程、文档、独立页改了之后，下一次接力自动带上，不依赖旧快照。
+echo "[4.9b] 同步静态站"
+curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+     -H "Accept: application/vnd.github+json" \
+     "https://api.github.com/repos/$REPO/contents/openref/full.tar.gz?ref=main" \
+     -o /tmp/rs_meta.json 2>/dev/null || true
+python3 - <<'PYRS' 2>/dev/null || true
+import json, base64
+try:
+    j = json.load(open('/tmp/rs_meta.json'))
+    open('/tmp/rs_full.tgz', 'wb').write(base64.b64decode(j['content']))
+except Exception:
+    pass
+PYRS
+if [ -s /tmp/rs_full.tgz ]; then
+  sudo -n rm -rf /tmp/rs_src
+  sudo -n mkdir -p /tmp/rs_src
+  sudo -n tar xzf /tmp/rs_full.tgz -C /tmp/rs_src 2>/dev/null || true
+  sudo -n rm -rf /var/www/html/docs /var/www/html/guide /var/www/html/privacy 2>/dev/null || true
+  sudo -n cp -r /tmp/rs_src/openref/dist/docs /var/www/html/docs 2>/dev/null || true
+  sudo -n cp -r /tmp/rs_src/openref/dist/guide /var/www/html/guide 2>/dev/null || true
+  sudo -n cp -r /tmp/rs_src/openref/dist/privacy /var/www/html/privacy 2>/dev/null || true
+  sudo -n cp /tmp/rs_src/openref/dist/sw.js /var/www/html/sw.js 2>/dev/null || true
+  sudo -n rm -rf /var/www/openref 2>/dev/null || true
+  sudo -n cp -r /tmp/rs_src/openref /var/www/openref 2>/dev/null || true
+  sudo -n chown -R www-data:www-data /var/www/html 2>/dev/null || true
+fi
+echo "[4.9b] guide_index=$([ -f /var/www/html/guide/index.html ] && echo yes || echo no)"
+
+
 # [4.9] 验证编辑器 v2 已落地，并把结果写回仓库（接力后可核对）
 {
   echo "=== EDITOR VERIFY $(date -u +%FT%TZ) run=${GITHUB_RUN_ID:-local} ==="
@@ -426,6 +457,7 @@ echo "[4.9] 同步完成"
   echo "ACT_COOKIE=$(grep -c 'lc_draft_flush' /var/www/html/community/actions.php 2>/dev/null || echo 0)"
   echo "JS_DRAFT=$(grep -c 'lc-draft-v2:' /var/www/html/assets/md-editor.js 2>/dev/null || echo 0)"
   echo "CSS_MODAL=$(grep -c 'draft-modal' /var/www/html/assets/app.css 2>/dev/null || echo 0)"
+  echo "GUIDE_81=$(grep -c '8.1 编辑器' /var/www/html/guide/index.html 2>/dev/null || echo 0)"
   BAD=0
   for f in /var/www/html/index.php /var/www/html/community/*.php; do
     sudo -n php -l "$f" >/dev/null 2>&1 || BAD=1
