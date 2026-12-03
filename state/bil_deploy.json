@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T12:45:34Z",
+  "at": "2026-12-03T12:52:38Z",
   "steps": [
     {
       "name": "upload_bil-edge",
@@ -32,15 +32,15 @@
   ],
   "auth_used": "bearer_raw",
   "zone_id": "a982eb1e2711eac5e01dbad248abaf9e",
-  "script_bytes": 6740,
+  "script_bytes": 6969,
   "uploaded": true,
   "public": {
     "http": 200,
-    "bytes": 128003,
+    "bytes": 130325,
     "title": "bilibili",
-    "has_bilibili": 149,
+    "has_bilibili": 145,
     "has_state": 16,
-    "has_self_host": 35,
+    "has_self_host": 79,
     "is_waf": 0,
     "head": "<!DOCTYPE html> <html  lang=\"zh-CN\">   <head>     <meta charset=\"UTF-8\" />     <title>bilibili</title>     <meta       name=\"description\"       content=\"哔哩哔哩（bilibili.com)是国内知名的视频弹"
   },
