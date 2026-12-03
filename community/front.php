@@ -36,8 +36,8 @@ handle_post();
 
 /* ---------- GET ---------- */
 if ($uri === '/') {
-    $tab   = (string)($_GET['tab'] ?? 'official');
-    if (!in_array($tab, ['official','members','discuss','feed'], true)) $tab = 'official';
+    $tab   = (string)($_GET['tab'] ?? 'github');
+    if (!in_array($tab, ['github','official','members','discuss','feed'], true)) $tab = 'github';
     $sort  = (string)($_GET['sort'] ?? 'latest');
     if (!in_array($sort, ['latest','hot'], true)) $sort = 'latest';
     $page  = max(1, (int)($_GET['page'] ?? 1));
