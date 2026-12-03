@@ -107,7 +107,7 @@ function h(string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUB
 /* ---------- 语言：一次切换全站有效 ---------- */
 $T = [
  'zh' => [
-  'home'=>'社区','reg'=>'注册','login'=>'登录','logout'=>'退出','name'=>'用户名',
+  'home'=>'Linux社区','reg'=>'注册','login'=>'登录','logout'=>'退出','name'=>'用户名',
   'pass'=>'密码','reg_btn'=>'注册','login_btn'=>'登录','to_login'=>'已有账号？去登录',
   'to_reg'=>'没账号？去注册','hi'=>'你好','hp'=>'这一栏请留空',
   'err_name'=>'用户名只允许 a-z 0-9 - _','err_name_len'=>'用户名过长',
@@ -163,12 +163,12 @@ $T = [
   'ref_items'=>'条目','ref_groups'=>'大类','ref_subgroups'=>'子类','ref_tags'=>'标签',
   'ref_words'=>'字','ref_updated'=>'最后更新',
   'ref_official'=>'官方文章','ref_members'=>'成员文章','ref_contribute'=>'投稿',
-  'ref_latest'=>'最新条目','ref_total_fmt'=>'共 %d 篇，按发布时间排列。',
+  'ref_latest'=>'最新条目','ref_total_fmt'=>'%d 篇',
   'ref_empty_official'=>'官方类目与教程会从这里开始。',
   'ref_empty_members'=>'成员还没有发布文章。','ref_categories'=>'分类目录',
  ],
  'en' => [
-  'home'=>'Community','reg'=>'Register','login'=>'Log in','logout'=>'Log out',
+  'home'=>'Linux Community','reg'=>'Register','login'=>'Log in','logout'=>'Log out',
   'name'=>'Username','pass'=>'Password','reg_btn'=>'Register','login_btn'=>'Log in',
   'to_login'=>'Have an account? Log in','to_reg'=>'No account? Register','hi'=>'Hi',
   'hp'=>'Leave this blank','err_name'=>'Only a-z 0-9 - _ are allowed',
@@ -230,7 +230,7 @@ $T = [
   'ref_items'=>'entries','ref_groups'=>'categories','ref_subgroups'=>'subcategories',
   'ref_tags'=>'tags','ref_words'=>'chars','ref_updated'=>'Last updated',
   'ref_official'=>'Official','ref_members'=>'Members','ref_contribute'=>'Write',
-  'ref_latest'=>'Latest entries','ref_total_fmt'=>'%d entries, newest first.',
+  'ref_latest'=>'Latest entries','ref_total_fmt'=>'%d entries',
   'ref_empty_official'=>'Official categories and guides will appear here.',
   'ref_empty_members'=>'No member articles yet.','ref_categories'=>'Categories',
  ],

@@ -37,9 +37,78 @@ function sort_items(array $items, string $sort): array {
     return $items;
 }
 
+
+function page_github_home(): void {
+    global $ME, $CATS_F;
+    init_store();
+    ui_head(t('home'), 'home');
+    $arts = art_index(); $cats = D($CATS_F);
+    $official = [];
+    foreach ($arts as $a) {
+        if (($a['deleted'] ?? 0) && !(is_admin() || ($a['by'] ?? '') === $ME)) continue;
+        if (($a['root'] ?? '') !== 'official') continue;
+        $official[] = $a;
+    }
+    usort($official, fn($a, $b) => ((int)($b['at'] ?? 0)) <=> ((int)($a['at'] ?? 0)));
+    $official = array_slice($official, 0, 20);
+
+    echo '<div class="gh-layout"><div class="gh-col-main">';
+    echo '<div class="Box"><div class="Box-header"><h2>' . h(t('ref_official')) .
+         '</h2><a class="Box-more" href="/?tab=official">' . h(t('all')) . '</a></div>';
+    if (!$official) {
+        echo '<div class="Box-empty">' . h(t('empty')) . '</div>';
+    } else {
+        echo '<ul class="Box-list">';
+        foreach ($official as $a) {
+            $path = cat_path_ids((string)($a['cat'] ?? ''));
+            $cn = $path ? (string)($cats[end($path)]['name'] ?? '') : '';
+            echo '<li class="Box-row"><a class="row-title" href="/a/' . h($a['id']) . '">' .
+                 h((string)$a['title']) . '</a>';
+            if ($a['badge'] ?? 0) echo '<span class="Label">OFFICIAL</span>';
+            if ($cn !== '') echo '<span class="row-meta">' . h($cn) . '</span>';
+            echo '<span class="row-meta">' . h(fmt_date($a['at'] ?? 0)) . '</span></li>';
+        }
+        echo '</ul>';
+    }
+    echo '</div></div><aside class="gh-col-side">';
+
+    echo '<div class="Box"><div class="Box-header"><h2>' . h(t('ref_categories')) .
+         '</h2></div><div class="Box-body">';
+    foreach ($cats as $cid => $c) {
+        if (($c['root'] ?? '') === 'official' && !($c['deleted'] ?? 0)
+            && ($c['parent'] ?? '') === '')
+            echo '<a href="/?tab=official&amp;cat=' . rawurlencode($cid) . '">' .
+                 h((string)$c['name']) . '</a>';
+    }
+    echo '<a href="/?tab=official">' . h(t('all')) . '</a></div></div>';
+
+    $scores = weekly_scores();
+    foreach (['article'=>'articles', 'thread'=>'discuss'] as $k => $label) {
+        $cards = weekly_cards($scores, $k, 3);
+        echo '<div class="Box"><div class="Box-header"><h2>' . h(t('last_week')) .
+             ' · ' . h(t($label)) . '</h2><a class="Box-more" href="/weekly">' .
+             h(t('all')) . '</a></div><div class="Box-body">';
+        if (!$cards) echo '<span class="row-meta">' . h(t('empty')) . '</span>';
+        else {
+            echo '<ol class="gh-rank">'; $i = 1;
+            foreach ($cards as $c) {
+                echo '<li><span class="gh-rank-n">' . $i . '</span>' .
+                     '<a href="' . h($c['link']) . '">' . h($c['title']) . '</a>' .
+                     '<span class="row-meta">' . (int)$c['score'] . '</span></li>';
+                $i++;
+            }
+            echo '</ol>';
+        }
+        echo '</div></div>';
+    }
+    echo '</aside></div>';
+    ui_foot();
+}
+
 function page_home(string $tab, string $sort, int $page, string $cat): void {
     global $CFG, $ME, $USERS_F, $CATS_F;
     init_store();
+    if ($tab === 'github') { page_github_home(); return; }
     ui_head(t('home'), $tab === 'feed' ? 'feed' : ($tab === 'discuss' ? 'discuss' : 'articles'));
 
     $arts = art_index(); $ths = th_index(); $cats = D($CATS_F);
@@ -70,7 +139,6 @@ function page_home(string $tab, string $sort, int $page, string $cat): void {
 
     /* ── 站头：标题 + 一句副标题 + 一行小统计（参考 OpenRef） ── */
     echo '<section class="ref-head"><h1>' . h(t('home')) . '</h1>' .
-         '<p class="ref-sub">' . h(t('ref_sub')) . '</p>' .
          '<div class="ref-stats">';
     foreach ([
         [count($vis), t('ref_items')], [count($topCats), t('ref_groups')],
@@ -130,8 +198,7 @@ function page_home(string $tab, string $sort, int $page, string $cat): void {
              '<span class="ref-count">' . (int)$total . ' ' . h(t('ref_items')) . '</span>' .
              ref_sort_links($qs, $sort) . '</div>';
         $items = array_slice($items, ($page - 1) * $CFG['page_size'], $CFG['page_size']);
-        if (!$items) echo '<div class="gh-empty"><b>' . h(t('empty')) . '</b>' .
-                          h(t('anonymous_tip')) . '</div>';
+        if (!$items) echo '<div class="gh-empty"><b>' . h(t('empty')) . '</b></div>';
         foreach ($items as $o) ui_card($o);
         ui_pager($page, $total, $qs);
     } else {
@@ -155,8 +222,7 @@ function page_home(string $tab, string $sort, int $page, string $cat): void {
 
         $slice = array_slice($list, ($page - 1) * $CFG['page_size'], $CFG['page_size']);
         if (!$slice) {
-            echo '<div class="gh-empty"><b>' . h(t('empty')) . '</b>' .
-                 h(t($tab === 'official' ? 'ref_empty_official' : 'ref_empty_members')) . '</div>';
+            echo '<div class="gh-empty"><b>' . h(t('empty')) . '</b></div>';
         }
         foreach ($slice as $a) ref_item($a, $cats);
         ui_pager($page, $total, $qs);
@@ -190,15 +256,14 @@ function page_home(string $tab, string $sort, int $page, string $cat): void {
 
     echo '</div><aside class="gh-col-side ref-side">';
     /* 官方公告位 */
-    echo '<section class="gh-side official"><h3>' . h(t('official')) . '</h3>' .
-         '<p class="gh-hint">' . h(meta_get('badge_text', t('official'))) . '</p></section>';
+    echo '<section class="gh-side official"><h3>' . h(t('official')) . '</h3></section>';
     /* 周榜双榜 Top3 */
     $scores = weekly_scores();
     foreach (['article'=>'articles', 'thread'=>'discuss'] as $k => $label) {
         $cards = weekly_cards($scores, $k, 3);
         echo '<section class="gh-side weekly"><h3>' . h(t('last_week')) . ' · ' .
              h(t($label)) . '<a class="side-more" href="/weekly">' . h(t('all_time')) . '</a></h3>';
-        if (!$cards) echo '<p class="gh-hint">' . h(t('weekly_note')) . '</p>';
+        if (!$cards) echo '<span class="row-meta">' . h(t('empty')) . '</span>';
         else { echo '<ol class="gh-rank">'; $i = 1;
             foreach ($cards as $c) {
                 echo '<li><span class="gh-rank-n">' . $i . '</span>' .
@@ -311,18 +376,12 @@ function page_profile(string $name): void {
     /* GitHub 式个人头：纯白卡、无渐变、按钮不换行，彻底消掉穿模 */
     echo '<div class="gh-hero"><div class="gh-hero-in">' . ui_avatar($name, 64) .
          '<div class="gh-hero-txt"><h1>' . h($name);
-    if ($isAdm) echo '<span class="gh-admin">ADMIN</span>';
     if ($rec['banned'] ?? false) echo '<span class="gh-badge red">' . h(t('banned')) . '</span>';
     echo '</h1>';
     echo '<p class="gh-hint">' . h((string)($rec['bio'] ?? '')) . '</p>';
     /* 时间缺失显示 —，绝不出现 1970-01-01 */
     echo '<p class="gh-hint">' . h(t('joined')) . ' ' . h(fmt_date($rec['at'] ?? 0)) . '</p>';
-    echo '<div class="gh-badges">';
-    echo '<span class="gh-badge grey">' . h(t('followers')) . ' ' . $followers . '</span>';
-    echo '<span class="gh-badge grey">' . h(t('following')) . ' ' . $following . '</span>';
-    echo '<span class="gh-badge grey">' . h(t('friends')) . ' ' . $friends . '</span>';
-    if ($isAdm) echo '<span class="gh-badge">' . h(meta_get('badge_text', t('official'))) . '</span>';
-    echo '</div></div>';
+    echo '</div>';
     echo '<div class="gh-hero-actions">';
     /* 个人页不给任何后台入口、不写后台路径；管理员前台与普通用户完全一致 */
     if ($ME !== null && $ME !== $name) {

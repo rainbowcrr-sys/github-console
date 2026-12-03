@@ -25,12 +25,12 @@ function ui_head(string $title, string $active = ''): void {
          '<meta name="viewport" content="width=device-width,initial-scale=1">' .
          '<meta name="color-scheme" content="light dark">' .
          '<title>' . h($title) . ' · ' . h(t('home')) . '</title>' .
-         '<link rel="stylesheet" href="/assets/style.css"></head><body>';
+         '<link rel="stylesheet" href="/assets/site.css"></head><body>';
     echo '<header class="gh-head"><div class="gh-wrap">';
-    echo '<a class="gh-brand" href="/"><span class="gh-logo">C</span>' . h(t('home')) . '</a>';
+    echo '<a class="gh-brand" href="/">' . h(t('home')) . '</a>';
     /* 主导航：只留三个高频入口 */
     echo '<nav class="gh-nav">';
-    foreach ([['/', 'articles'], ['/?tab=discuss', 'discuss'], ['/weekly', 'weekly']] as $x) {
+    foreach ([['/?tab=official', 'articles'], ['/?tab=discuss', 'discuss'], ['/weekly', 'weekly']] as $x) {
         echo '<a class="gh-navlink' . ($active === $x[1] ? ' on' : '') .
              '" href="' . h($x[0]) . '">' . h(t($x[1])) . '</a>';
     }
@@ -69,9 +69,8 @@ function ui_head(string $title, string $active = ''): void {
     echo '<div class="gh-right">';
     if ($ME !== null) {
         /* 通知已收进「更多」；后台入口一律不出现在顶栏 */
-        echo '<a class="gh-me' . (is_admin() ? ' is-admin' : '') . '" href="/u/' .
-             rawurlencode($ME) . '">' . ui_avatar($ME, 22) . h($ME) .
-             (is_admin() ? '<span class="gh-admin">ADMIN</span>' : '') . '</a>';
+        echo '<a class="gh-me" href="/u/' .
+             rawurlencode($ME) . '">' . ui_avatar($ME, 22) . h($ME) . '</a>';
     } else {
         echo '<a class="gh-mini" href="/login">' . h(t('login')) . '</a>';
         echo '<a class="gh-btn" href="/register">' . h(t('reg')) . '</a>';
@@ -92,9 +91,10 @@ function theme_url(): string {
 
 function ui_foot(): void {
     echo '</main><footer class="gh-foot"><div class="gh-foot-in">';
-    echo '<div><div class="brand">' . h(t('home')) . '</div>' .
-         '<p class="gh-hint">' . h(t('footer_desc')) . '</p>' .
-         '<p class="gh-hint">Nginx · PHP · Markdown</p></div>';
+    echo '<div><h4>' . h(t('articles')) . '</h4>' .
+         '<a href="/?tab=official">' . h(t('ref_official')) . '</a>' .
+         '<a href="/?tab=members">' . h(t('ref_members')) . '</a>' .
+         '<a href="/a/new">' . h(t('new_article')) . '</a></div>';
     echo '<div><h4>' . h(t('browse')) . '</h4>' .
          '<a href="/">' . h(t('articles')) . '</a>' .
          '<a href="/?tab=discuss">' . h(t('discuss')) . '</a>' .
@@ -105,14 +105,13 @@ function ui_foot(): void {
          '<a href="/notices">' . h(t('notices')) . '</a>' .
          '<a href="/star">' . h(t('my_star')) . '</a>' .
          '<a href="/a/new">' . h(t('new_article')) . '</a></div>';
-    echo '<div><h4>' . h(t('dark_css')) . '</h4>' .
+    echo '<div><h4>' . h($GLOBALS['L'] === 'zh' ? '外观' : 'Appearance') . '</h4>' .
          '<a href="' . h(lang_url($GLOBALS['L'] === 'zh' ? 'en' : 'zh')) . '">' .
          h(t('lang_other')) . '</a>' .
          '<a href="' . h(theme_url()) . '">' . h(t('theme_dark')) . ' / ' .
          h(t('theme_light')) . '</a>' .
          '<a href="/weekly">' . h(t('weekly')) . '</a></div>';
-    echo '</div><div class="copy">© ' . gmdate('Y') . ' ' . h(t('home')) .
-         ' · ' . h(t('footer_note')) . '</div></footer></body></html>';
+    echo '</div></footer></body></html>';
 }
 
 function ui_avatar(string $name, int $size = 32): string {
@@ -127,7 +126,7 @@ function ui_user(string $name, int $size = 20): string {
     global $USERS_F;
     $u = D($USERS_F);
     $tag = '';
-    if (is_admin($name)) $tag .= '<span class="gh-admin">ADMIN</span>';
+    /* 前台不再输出任何 ADMIN 身份标 */
     if ($u[$name]['banned'] ?? false) {
         $tag .= '<span class="gh-badge grey">' . h(t('banned')) . '</span>';
     }
@@ -204,10 +203,7 @@ function ui_form_open(string $action): string {
 function adm_head(string $title): void {
     global $ME;
     ui_head($title);
-    echo '<div class="adm-head"><h1>' . h($title) . '</h1>' .
-         '<span class="gh-admin">ADMIN</span>' .
-         '<span class="gh-hint">' . h(t('hi')) . ' ' . h($ME) . ' · ' .
-         h(sys_path()) . '</span></div>';
+    echo '<div class="adm-head"><h1>' . h($title) . '</h1></div>';
 }
 function adm_shell_open(string $cur): void {
     $nav = [
