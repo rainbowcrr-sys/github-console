@@ -274,7 +274,7 @@ write('/docs/404.html', layout({
     box('返回', `<div class="box-row"><a class="t" href="/docs/">文档首页</a></div>`),
 }));
 const pageFiles = walk(PAGES_SRC);
-const pageUrlMap = { '隐私': '/privacy/' };
+const pageUrlMap = { '隐私': '/privacy/', '使用教程': '/guide/' };
 for (const f of pageFiles) {
   const rel = relative(PAGES_SRC, f).replace(/\\/g, '/');
   const seg = dirname(rel) === '.' ? basename(f, '.md') : dirname(rel).split('/')[0];
@@ -288,7 +288,7 @@ for (const f of pageFiles) {
 }
 
 /* ───────── 6. sitemap / robots / llms ───────── */
-const allUrls = ['/docs/', '/docs/latest/', '/docs/categories/', '/docs/tags/', '/docs/search/', '/privacy/',
+const allUrls = ['/docs/', '/docs/latest/', '/docs/categories/', '/docs/tags/', '/docs/search/', '/privacy/', '/guide/',
   ...mainDocs.map(d => d.url),
   ...categories.map(c => `/docs/c/${c.id}/`),
   ...categories.flatMap(c => (c.subcategories || []).map(s => `/docs/c/${c.id}/${s.id}/`)),
