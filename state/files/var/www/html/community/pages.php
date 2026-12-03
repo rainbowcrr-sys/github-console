@@ -38,134 +38,164 @@ function sort_items(array $items, string $sort): array {
 }
 
 function page_home(string $tab, string $sort, int $page, string $cat): void {
-    global $CFG, $ME, $USERS_F;
+    global $CFG, $ME, $USERS_F, $CATS_F;
     init_store();
     ui_head(t('home'), $tab === 'feed' ? 'feed' : ($tab === 'discuss' ? 'discuss' : 'articles'));
 
-    $arts = art_index(); $ths = th_index(); $users = D($USERS_F);
-    $today = gmdate('Y-m-d');
-    $newToday = 0;
-    foreach (array_merge($arts, $ths) as $x) {
-        if (gmdate('Y-m-d', (int)($x['at'] ?? 0)) === $today) $newToday++;
+    $arts = art_index(); $ths = th_index(); $cats = D($CATS_F);
+    /* 软删内容只对作者/超管自己可见 */
+    $vis = [];
+    foreach ($arts as $id => $a) {
+        if (($a['deleted'] ?? 0) && !(is_admin() || ($a['by'] ?? '') === $ME)) continue;
+        $vis[$id] = $a;
     }
-    $tagCount = []; $authorCount = [];
-    foreach (array_merge($arts, $ths) as $x) {
-        foreach (($x['tags'] ?? []) as $tg) $tagCount[$tg] = ($tagCount[$tg] ?? 0) + 1;
-        $authorCount[(string)($x['by'] ?? '')] = ($authorCount[(string)($x['by'] ?? '')] ?? 0) + 1;
-    }
-    arsort($tagCount); arsort($authorCount);
+    $official = array_filter($vis, fn($a) => ($a['root'] ?? '') === 'official');
+    $members  = array_filter($vis, fn($a) => ($a['root'] ?? '') !== 'official');
+    $liveCats = array_filter($cats, fn($c) => !($c['deleted'] ?? 0)
+                             && ($c['root'] ?? '') === 'official');
+    $topCats  = array_filter($liveCats, fn($c) => ($c['parent'] ?? '') === '');
+    $subCats  = array_filter($liveCats, fn($c) => ($c['parent'] ?? '') !== '');
 
-    /* 欢迎条 + 站点统计 */
-    echo '<section class="gh-welcome"><div class="gh-welcome-top"><div>' .
-         '<h1>' . h(t('home')) . '</h1><p>' . h(t('footer_desc')) . '</p></div>' .
-         '<div class="gh-actions">';
-    if ($ME !== null && can_interact()) {
-        echo '<a class="gh-btn" href="/a/new">' . h(t('new_article')) . '</a>';
-        echo '<a class="gh-btn ghost" href="/t/new">' . h(t('new_thread')) . '</a>';
-    } else {
-        echo '<a class="gh-btn ghost" href="/login">' . h(t('login')) . '</a>';
+    /* 统计：条目 / 大类 / 子类 / 标签 / 总字数 / 最后更新 */
+    $words = 0; $last = 0; $tagSet = [];
+    foreach ($vis as $a) {
+        $raw = art_read($a);
+        $words += mb_strlen(preg_replace('/\s+/u', '', strip_tags($raw)));
+        $last = max($last, (int)($a['at'] ?? 0));
+        foreach (($a['tags'] ?? []) as $tg) $tagSet[(string)$tg] = true;
+        foreach (cat_path_ids((string)($a['cat'] ?? '')) as $cid)
+            $tagSet[(string)($cats[$cid]['name'] ?? '')] = true;
     }
-    echo '</div></div><div class="gh-kpis">';
+    $tagSet = array_filter(array_keys($tagSet), fn($x) => $x !== '');
+
+    /* ── 站头：标题 + 一句副标题 + 一行小统计（参考 OpenRef） ── */
+    echo '<section class="ref-head"><h1>' . h(t('home')) . '</h1>' .
+         '<p class="ref-sub">' . h(t('ref_sub')) . '</p>' .
+         '<div class="ref-stats">';
     foreach ([
-        [t('articles'), count($arts)], [t('discuss'), count($ths)],
-        [t('stats_members'), count($users)], [t('stats_today'), $newToday],
-    ] as $k) echo '<div><span>' . h($k[0]) . '</span><b>' . (int)$k[1] . '</b></div>';
+        [count($vis), t('ref_items')], [count($topCats), t('ref_groups')],
+        [count($subCats), t('ref_subgroups')], [count($tagSet), t('ref_tags')],
+        [number_format($words), t('ref_words')],
+    ] as $s) echo '<span><b>' . h((string)$s[0]) . '</b> ' . h($s[1]) . '</span>';
+    echo '<span>' . h(t('ref_updated')) . ' <b>' .
+         ($last > 0 ? h(fmt_date($last)) : '—') . '</b></span>';
     echo '</div></section>';
 
-    echo '<div class="gh-layout"><div class="gh-col-main">';
-    ui_tabs(['articles'=>'/?tab=articles', 'discuss'=>'/?tab=discuss', 'feed'=>'/?tab=feed'],
-            $tab === 'feed' ? 'feed' : ($tab === 'discuss' ? 'discuss' : 'articles'));
+    echo '<div class="gh-layout ref-layout"><div class="gh-col-main ref-col-main">';
 
-    $tag  = (string)($_GET['tag'] ?? '');
-    $state = (string)($_GET['state'] ?? '');
-    $base = '/?tab=' . rawurlencode($tab);
-    $qs = $base . '&sort=' . rawurlencode($sort);
-    if ($cat !== '') $qs .= '&cat=' . rawurlencode($cat);
-    if ($tag !== '') $qs .= '&tag=' . rawurlencode($tag);
-    if ($state !== '') $qs .= '&state=' . rawurlencode($state);
-
-    echo '<div class="gh-bar"><div class="gh-actions">';
+    /* ── Tab：默认官方文章；其余按需切换，首页不再摆发布大按钮 ── */
+    $tabs = [
+        'official' => ['/?tab=official', t('ref_official')],
+        'members'  => ['/?tab=members',  t('ref_members')],
+        'feed'     => ['/?tab=feed',     t('feed')],
+        'discuss'  => ['/?tab=discuss',  t('discuss')],
+    ];
+    echo '<nav class="ref-tabs">';
+    foreach ($tabs as $k => $x) {
+        echo '<a class="ref-tab' . ($tab === $k ? ' on' : '') . '" href="' .
+             h($x[0]) . '">' . h($x[1]) . '</a>';
+    }
     if ($ME !== null && can_interact()) {
-        echo '<a class="gh-btn" href="/a/new">' . h(t('new_article')) . '</a>';
-        echo '<a class="gh-btn ghost" href="/t/new">' . h(t('new_thread')) . '</a>';
+        echo '<a class="ref-contribute" href="/a/new">' . h(t('ref_contribute')) . '</a>';
     } else {
-        echo '<span class="gh-hint">' . h(t('anonymous_tip')) . '</span>';
+        echo '<a class="ref-contribute" href="/login">' . h(t('login')) . '</a>';
     }
-    echo '</div><div class="gh-sort">';
-    echo '<a class="gh-tab' . ($sort === 'latest' ? ' on' : '') . '" href="' .
-         h($qs . '&sort=latest') . '">' . h(t('latest')) . '</a>';
-    echo '<a class="gh-tab' . ($sort === 'hot' ? ' on' : '') . '" href="' .
-         h($qs . '&sort=hot') . '">' . h(t('hot')) . '</a>';
-    echo '</div></div>';
+    echo '</nav>';
 
-    /* 筛选器 */
-    echo '<form class="gh-filters" method="get" action="/">' .
-         ui_hidden('tab', $tab) . ui_hidden('sort', $sort);
-    echo '<span class="lab">' . h(t('board')) . '</span><select name="cat">';
-    echo '<option value="">' . h(t('all')) . '</option>';
-    foreach (boards() as $bid => $b) {
-        echo '<option value="' . h((string)$bid) . '"' . ($cat === (string)$bid ? ' selected' : '') .
-             '>' . h((string)$b['name']) . '</option>';
-    }
-    echo '</select><span class="lab">' . h(t('tags')) . '</span><select name="tag">';
-    echo '<option value="">' . h(t('all')) . '</option>';
-    foreach (array_slice($tagCount, 0, 18, true) as $tn => $n) {
-        echo '<option value="' . h((string)$tn) . '"' . ($tag === (string)$tn ? ' selected' : '') .
-             '>' . h((string)$tn) . ' (' . (int)$n . ')</option>';
-    }
-    echo '</select><span class="lab">' . h(t('state')) . '</span><select name="state">';
-    foreach ([''=>'all','solved'=>'solved','closed'=>'closed','open'=>'open'] as $v => $l) {
-        echo '<option value="' . h($v) . '"' . ($state === $v ? ' selected' : '') . '>' .
-             h($v === '' ? t('all') : t($l)) . '</option>';
-    }
-    echo '</select><button class="gh-btn ghost" type="submit">' . h(t('search')) . '</button></form>';
+    $base = '/?tab=' . rawurlencode($tab);
+    $qs   = $base . '&sort=' . rawurlencode($sort);
+    if ($cat !== '') $qs .= '&cat=' . rawurlencode($cat);
 
-    $items = []; $total = 0;
-    if ($tab === 'feed') {
-        if ($ME === null) { echo '<div class="gh-empty">' . h(t('login_required')) . '</div>'; }
-        else {
-            foreach (feed_items(60) as $f) {
-                $items[] = ['title'=>$f['title'], 'link'=>($f['kind']==='article'?'/a/':'/t/').$f['id'],
-                            'by'=>$f['by'], 'at'=>fmt_time($f['at']),
-                            'excerpt'=>'', 'star'=>0,'like'=>0,'views'=>0,'replies'=>0];
+    if ($tab === 'feed' || $tab === 'discuss') {
+        /* 讨论 / 动态：轻量列表，不占首页主视觉 */
+        $items = []; $total = 0;
+        if ($tab === 'feed') {
+            if ($ME === null) echo '<div class="gh-empty">' . h(t('login_required')) . '</div>';
+            else foreach (feed_items(60) as $f) {
+                $items[] = ['title'=>$f['title'],
+                            'link'=>($f['kind']==='article'?'/a/':'/t/').$f['id'],
+                            'by'=>$f['by'], 'at'=>fmt_time($f['at']), 'excerpt'=>'',
+                            'star'=>0,'like'=>0,'views'=>0,'replies'=>0];
+                $total = count($items);
             }
-            $total = count($items);
+        } else {
+            foreach ($ths as $x) {
+                if (($x['deleted'] ?? 0) && !(is_admin() || ($x['by'] ?? '') === $ME)) continue;
+                if ($cat !== '' && ($x['board'] ?? '') !== $cat) continue;
+                $items[] = thread_card($x);
+            }
+            $total = count($items); $items = sort_items($items, $sort);
         }
-    } elseif ($tab === 'discuss') {
-        foreach ($ths as $x) {
-            if (($x['deleted'] ?? 0) && !(is_admin() || $x['by'] === $ME)) continue;
-            if ($cat !== '' && ($x['board'] ?? '') !== $cat) continue;
-            if ($tag !== '' && !in_array($tag, $x['tags'] ?? [], true)) continue;
-            if ($state !== '' && ($x['state'] ?? 'open') !== $state) continue;
-            $items[] = thread_card($x);
-        }
-        $total = count($items); $items = sort_items($items, $sort);
+        echo '<div class="ref-section-head"><h2>' . h(t($tab)) . '</h2>' .
+             '<span class="ref-count">' . (int)$total . ' ' . h(t('ref_items')) . '</span>' .
+             ref_sort_links($qs, $sort) . '</div>';
+        $items = array_slice($items, ($page - 1) * $CFG['page_size'], $CFG['page_size']);
+        if (!$items) echo '<div class="gh-empty"><b>' . h(t('empty')) . '</b>' .
+                          h(t('anonymous_tip')) . '</div>';
+        foreach ($items as $o) ui_card($o);
+        ui_pager($page, $total, $qs);
     } else {
-        foreach ($arts as $a) {
-            if (($a['deleted'] ?? 0) && !(is_admin() || $a['by'] === $ME)) continue;
-            if ($cat !== '' && ($a['cat'] ?? '') !== $cat) continue;
-            if ($tag !== '' && !in_array($tag, $a['tags'] ?? [], true)) continue;
-            $items[] = article_card($a);
+        /* ── 文章流：默认官方，切到 members 才看成员文章 ── */
+        $pool = $tab === 'official' ? $official : $members;
+        if ($cat !== '') $pool = array_filter($pool, function ($a) use ($cat) {
+            return in_array($cat, cat_path_ids((string)($a['cat'] ?? '')), true);
+        });
+        $list = array_values($pool);
+        usort($list, function ($a, $b) use ($sort) {
+            if ($sort === 'hot') {
+                return ((int)($b['star']??0)*3 + (int)($b['like']??0)*2 + (int)($b['views']??0))
+                    <=> ((int)($a['star']??0)*3 + (int)($a['like']??0)*2 + (int)($a['views']??0));
+            }
+            return ((int)($b['at']??0)) <=> ((int)($a['at']??0));
+        });
+        $total = count($list);
+        echo '<div class="ref-section-head"><h2>' . h(t('ref_latest')) . '</h2>' .
+             '<span class="ref-count">' . h(sprintf(t('ref_total_fmt'), $total)) . '</span>' .
+             ref_sort_links($qs, $sort) . '</div>';
+
+        $slice = array_slice($list, ($page - 1) * $CFG['page_size'], $CFG['page_size']);
+        if (!$slice) {
+            echo '<div class="gh-empty"><b>' . h(t('empty')) . '</b>' .
+                 h(t($tab === 'official' ? 'ref_empty_official' : 'ref_empty_members')) . '</div>';
         }
-        $total = count($items); $items = sort_items($items, $sort);
-    }
-    $items = array_slice($items, ($page - 1) * $CFG['page_size'], $CFG['page_size']);
-    if (!$items) {
-        echo '<div class="gh-empty"><b>' . h(t('empty')) . '</b>' .
-             h(t('anonymous_tip'));
-        if ($ME !== null && can_interact()) {
-            echo '<br><a class="gh-btn ghost" href="' .
-                 h($tab === 'discuss' ? '/t/new' : '/a/new') . '">' .
-                 h($tab === 'discuss' ? t('new_thread') : t('new_article')) . '</a>';
+        foreach ($slice as $a) ref_item($a, $cats);
+        ui_pager($page, $total, $qs);
+
+        /* ── 按类目分组索引（只在官方文章页出现） ── */
+        if ($tab === 'official' && $topCats) {
+            echo '<section class="ref-groups"><h2>' . h(t('ref_categories')) . '</h2>';
+            foreach ($topCats as $cid => $c) {
+                $kids = array_filter($liveCats, fn($x) => ($x['parent'] ?? '') === $cid);
+                $in = array_filter($official, function ($a) use ($cid) {
+                    return in_array($cid, cat_path_ids((string)($a['cat'] ?? '')), true);
+                });
+                if (!$in) continue;
+                echo '<div class="ref-group"><h3>' . h((string)$c['name']) . '</h3>';
+                if ($kids) {
+                    echo '<p class="ref-group-sub">';
+                    $nn = [];
+                    foreach ($kids as $kid => $kc) $nn[] = h((string)$kc['name']);
+                    echo implode(' · ', $nn) . '</p>';
+                }
+                echo '<ul class="ref-group-list">';
+                foreach ($in as $a) {
+                    echo '<li><a href="/a/' . h($a['id']) . '">' . h((string)$a['title']) . '</a>' .
+                         '<span>' . h(fmt_date($a['at'] ?? 0)) . '</span></li>';
+                }
+                echo '</ul></div>';
+            }
+            echo '</section>';
         }
-        echo '</div>';
     }
-    foreach ($items as $o) ui_card($o);
-    ui_pager($page, $total, $qs);
-    echo '</div><aside class="gh-col-side">';
+
+    echo '</div><aside class="gh-col-side ref-side">';
+    /* 官方公告位 */
+    echo '<section class="gh-side official"><h3>' . h(t('official')) . '</h3>' .
+         '<p class="gh-hint">' . h(meta_get('badge_text', t('official'))) . '</p></section>';
+    /* 周榜双榜 Top3 */
     $scores = weekly_scores();
     foreach (['article'=>'articles', 'thread'=>'discuss'] as $k => $label) {
-        $cards = weekly_cards($scores, $k, 5);
+        $cards = weekly_cards($scores, $k, 3);
         echo '<section class="gh-side weekly"><h3>' . h(t('last_week')) . ' · ' .
              h(t($label)) . '<a class="side-more" href="/weekly">' . h(t('all_time')) . '</a></h3>';
         if (!$cards) echo '<p class="gh-hint">' . h(t('weekly_note')) . '</p>';
@@ -179,31 +209,50 @@ function page_home(string $tab, string $sort, int $page, string $cat): void {
         }
         echo '</section>';
     }
-    echo '<section class="gh-side"><h3>' . h(t('hot_tags')) . '</h3><div class="gh-cloud">';
-    if (!$tagCount) echo '<span class="gh-hint">' . h(t('empty')) . '</span>';
-    foreach (array_slice($tagCount, 0, 14, true) as $tn => $n) {
-        echo '<a class="gh-tag" href="/?tag=' . rawurlencode((string)$tn) . '">' .
-             h((string)$tn) . ' · ' . (int)$n . '</a>';
-    }
-    echo '</div></section>';
-    echo '<section class="gh-side"><h3>' . h(t('active_users')) . '</h3><div class="gh-mini-list">';
-    if (!$authorCount) echo '<span class="gh-hint">' . h(t('empty')) . '</span>';
-    foreach (array_slice($authorCount, 0, 5, true) as $un => $n) {
-        echo '<div class="gh-mini-row">' . ui_avatar((string)$un, 20) .
-             '<a class="grow" href="/u/' . rawurlencode((string)$un) . '">' .
-             h((string)$un) . '</a><span>' . (int)$n . '</span></div>';
-    }
-    echo '</div></section>';
-    echo '<section class="gh-side official"><h3>' . h(t('official')) . '</h3>';
-    echo '<p class="gh-hint">' . h(meta_get('badge_text', t('official'))) . '</p></section>';
-    echo '<section class="gh-side"><h3>' . h(t('quick')) . '</h3><div class="gh-quick">';
-    foreach ([['/a/new','new_article'],['/t/new','new_thread'],
-             ['/weekly','weekly'],['/search','search']] as $q) {
+    /* 快捷文字入口，不是大按钮 */
+    echo '<section class="gh-side"><h3>' . h(t('quick')) . '</h3><div class="ref-links">';
+    foreach ([['/weekly','weekly'],['/search','search'],
+             ['/?tab=members','ref_members'],['/?tab=discuss','discuss']] as $q) {
         echo '<a href="' . h($q[0]) . '">' . h(t($q[1])) . '</a>';
     }
     echo '</div></section>';
     echo '</aside></div>';
     ui_foot();
+}
+
+/** 最新 / 最热 两个小文字切换 */
+function ref_sort_links(string $qs, string $sort): string {
+    $s = '<span class="ref-sort">';
+    foreach (['latest'=>t('latest'), 'hot'=>t('hot')] as $k => $label) {
+        $s .= '<a class="' . ($sort === $k ? 'on' : '') . '" href="' .
+              h(preg_replace('/&sort=[a-z]+/', '&sort=' . $k, $qs)) . '">' .
+              h($label) . '</a>';
+    }
+    return $s . '</span>';
+}
+
+/** OpenRef 式条目：类目路径 → 标题 + OFFICIAL → 摘要 → 日期与标签 */
+function ref_item(array $a, array $cats): void {
+    $path = cat_path_ids((string)($a['cat'] ?? ''));
+    echo '<article class="ref-item"><div class="ref-item-cat">';
+    echo '<a href="/?tab=' . h(($a['root'] ?? '') === 'official' ? 'official' : 'members') .
+         '">' . h(($a['root'] ?? '') === 'official' ? t('official_root') : t('user_root')) . '</a>';
+    foreach ($path as $cid) {
+        echo '<span class="ref-sep">/</span><a href="/?cat=' . rawurlencode($cid) . '">' .
+             h((string)($cats[$cid]['name'] ?? '?')) . '</a>';
+    }
+    echo '</div><h3><a href="/a/' . h($a['id']) . '">' . h((string)$a['title']) . '</a>';
+    if ($a['badge'] ?? 0) echo ' <span class="ref-official">OFFICIAL</span>';
+    echo '</h3>';
+    $sum = md_excerpt(art_read($a), 190);
+    if ($sum !== '') echo '<p class="ref-item-sum">' . h($sum) . '</p>';
+    echo '<div class="ref-item-meta"><time>' . h(fmt_date($a['at'] ?? 0)) . '</time>';
+    $tags = [];
+    foreach ($path as $cid) $tags[] = (string)($cats[$cid]['name'] ?? '');
+    foreach (($a['tags'] ?? []) as $tg) $tags[] = (string)$tg;
+    foreach (array_slice(array_unique(array_filter($tags)), 0, 4) as $tg)
+        echo '<span class="ref-tag">#' . h($tg) . '</span>';
+    echo '</div></article>';
 }
 
 function page_login(): void {
@@ -275,12 +324,7 @@ function page_profile(string $name): void {
     if ($isAdm) echo '<span class="gh-badge">' . h(meta_get('badge_text', t('official'))) . '</span>';
     echo '</div></div>';
     echo '<div class="gh-hero-actions">';
-    if ($isAdm && $ME === $name) {
-        echo '<a class="gh-btn ghost gh-console-link" href="' . h(sys_path()) . '">' .
-             h(t('sys_title')) . '</a>';
-        echo '<a class="gh-btn ghost" href="/a/new?root=official">' .
-             h(t('new_article')) . '</a>';
-    }
+    /* 个人页不给任何后台入口、不写后台路径；管理员前台与普通用户完全一致 */
     if ($ME !== null && $ME !== $name) {
         $fs = is_following($name) ? 'off' : 'on';
         echo '<form method="post" action="/act/follow">' . ui_hidden('tk', form_token()) .
@@ -296,19 +340,10 @@ function page_profile(string $name): void {
         if (is_mutual($ME, $name)) echo '<span class="gh-badge">' . h(t('mutual')) . '</span>';
     }
     echo '</div></div><div class="gh-stats-row">';
-    if ($isAdm) {
-        $reports = 0;
-        foreach (D($GLOBALS['REPORTS_F']) as $e) if (($e['state'] ?? '') === 'open') $reports++;
-        echo '<span>' . h(t('all')) . ' <b>' . count($u) . '</b></span>';
-        echo '<span>' . h(t('articles')) . ' <b>' . count(art_index()) . '</b></span>';
-        echo '<span>' . h(t('discuss')) . ' <b>' . count(th_index()) . '</b></span>';
-        echo '<span>' . h(t('report')) . ' <b>' . $reports . '</b></span>';
-    } else {
-        echo '<span>' . h(t('articles')) . ' <b>' . count(art_index()) . '</b></span>';
-        echo '<span>' . h(t('discuss')) . ' <b>' . count(th_index()) . '</b></span>';
-        echo '<span>' . h(t('followers')) . ' <b>' . $followers . '</b></span>';
-        echo '<span>' . h(t('friends')) . ' <b>' . $friends . '</b></span>';
-    }
+    echo '<span>' . h(t('articles')) . ' <b>' . count(art_index()) . '</b></span>';
+    echo '<span>' . h(t('discuss')) . ' <b>' . count(th_index()) . '</b></span>';
+    echo '<span>' . h(t('followers')) . ' <b>' . $followers . '</b></span>';
+    echo '<span>' . h(t('friends')) . ' <b>' . $friends . '</b></span>';
     echo '</div></div>';
     /* 贡献格（纯 CSS，按内容日期确定性点亮，不伪造数据） */
     $acts = [];
@@ -331,10 +366,6 @@ function page_profile(string $name): void {
         echo '<i class="' . $lv . '" title="' . h($k) . '"></i>';
     }
     echo '</div>';
-    if ($isAdm && $ME === $name) {
-        echo '<div class="adm-note">' . h(t('sys_title')) . ' · ' . h(sys_path()) .
-             ' · ' . h(t('audit_log')) . '</div>';
-    }
     echo '<div class="gh-two"><section><h2>' . h(t('my_articles')) . '</h2>';
     $n = 0;
     foreach (art_index() as $a) if ($a['by'] === $name && (!($a['deleted']??0) || $ME === $name || is_admin())) {

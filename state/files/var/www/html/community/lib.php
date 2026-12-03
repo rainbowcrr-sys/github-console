@@ -159,6 +159,13 @@ $T = [
   'stats_members'=>'成员','stats_today'=>'今日新增','hot_tags'=>'热门标签',
   'active_users'=>'活跃作者','quick'=>'快捷入口','pinned_area'=>'置顶',
   'state'=>'状态','open'=>'开放中',
+  'ref_sub'=>'以 Markdown 写作、按类目编排的技术参考与教程。',
+  'ref_items'=>'条目','ref_groups'=>'大类','ref_subgroups'=>'子类','ref_tags'=>'标签',
+  'ref_words'=>'字','ref_updated'=>'最后更新',
+  'ref_official'=>'官方文章','ref_members'=>'成员文章','ref_contribute'=>'投稿',
+  'ref_latest'=>'最新条目','ref_total_fmt'=>'共 %d 篇，按发布时间排列。',
+  'ref_empty_official'=>'官方类目与教程会从这里开始。',
+  'ref_empty_members'=>'成员还没有发布文章。','ref_categories'=>'分类目录',
  ],
  'en' => [
   'home'=>'Community','reg'=>'Register','login'=>'Log in','logout'=>'Log out',
@@ -219,6 +226,13 @@ $T = [
   'stats_members'=>'Members','stats_today'=>'New today','hot_tags'=>'Hot tags',
   'active_users'=>'Active authors','quick'=>'Shortcuts','pinned_area'=>'Pinned',
   'state'=>'State','open'=>'Open',
+  'ref_sub'=>'A technical reference written in Markdown and organized by category.',
+  'ref_items'=>'entries','ref_groups'=>'categories','ref_subgroups'=>'subcategories',
+  'ref_tags'=>'tags','ref_words'=>'chars','ref_updated'=>'Last updated',
+  'ref_official'=>'Official','ref_members'=>'Members','ref_contribute'=>'Write',
+  'ref_latest'=>'Latest entries','ref_total_fmt'=>'%d entries, newest first.',
+  'ref_empty_official'=>'Official categories and guides will appear here.',
+  'ref_empty_members'=>'No member articles yet.','ref_categories'=>'Categories',
  ],
 ];
 $L = 'zh';

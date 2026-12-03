@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261203T113200Z",
+  "updated_at": "20261203T115818Z",
   "count": 400,
   "files": [
     {
@@ -96,7 +96,7 @@
     },
     {
       "name": "var/www/html/assets/style.css",
-      "size": 35716
+      "size": 43381
     },
     {
       "name": "var/www/html/community/actions.php",
@@ -104,11 +104,11 @@
     },
     {
       "name": "var/www/html/community/bil_gateway.php",
-      "size": 2856
+      "size": 6277
     },
     {
       "name": "var/www/html/community/lib.php",
-      "size": 20507
+      "size": 21636
     },
     {
       "name": "var/www/html/community/md.php",
@@ -116,15 +116,15 @@
     },
     {
       "name": "var/www/html/community/pages.php",
-      "size": 27806
+      "size": 29266
     },
     {
       "name": "var/www/html/community/store.php",
-      "size": 18435
+      "size": 19175
     },
     {
       "name": "var/www/html/community/ui.php",
-      "size": 12205
+      "size": 11903
     },
     {
       "name": "var/www/html/index.html",
@@ -132,7 +132,7 @@
     },
     {
       "name": "var/www/html/index.php",
-      "size": 23187
+      "size": 23294
     },
     {
       "name": "etc/cron.d/e2scrub_all",
@@ -192,7 +192,7 @@
     },
     {
       "name": "etc/nginx/sites-enabled/default",
-      "size": 2349
+      "size": 2393
     },
     {
       "name": "etc/nginx/snippets/fastcgi-php.conf",

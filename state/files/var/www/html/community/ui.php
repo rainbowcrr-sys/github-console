@@ -48,12 +48,8 @@ function ui_head(string $title, string $active = ''): void {
              ($unread > 0 ? ' <span class="gh-dot">' . $unread . '</span>' : '') . '</a>';
         echo '<a href="/u/' . rawurlencode($ME) . '">' . h(t('profile')) . '</a>';
         echo '<a href="/star">' . h(t('my_star')) . '</a>';
-        if (is_admin()) {
-            echo '<a href="' . h(sys_path()) . '#reports">' . h(t('report')) . '</a>';
-            echo '<a href="' . h(sys_path()) . '">' . h(t('sys_title')) . '</a>';
-        } else {
-            echo '<a href="/notices?tab=reports">' . h(t('report')) . '</a>';
-        }
+        echo '<a href="/notices?tab=reports">' . h(t('report')) . '</a>';
+        /* 后台入口不进任何菜单、不给任何链接：只靠本人手输隐藏路径 */
         echo '<div class="sep"></div>';
         echo '<a href="' . h(lang_url($L === 'zh' ? 'en' : 'zh')) . '">' . h(t('lang_other')) . '</a>';
         echo '<a href="' . h(theme_url()) . '">' .
@@ -72,11 +68,7 @@ function ui_head(string $title, string $active = ''): void {
          h(t('search_ph')) . '" value="' . h((string)($_GET['q'] ?? '')) . '"></form>';
     echo '<div class="gh-right">';
     if ($ME !== null) {
-        /* 通知已收进「更多」，这里不重复直显 */
-        if (is_admin()) {
-            echo '<a class="gh-btn ghost gh-console-link" href="' . h(sys_path()) . '">' .
-                 h(t('sys_title')) . '</a>';
-        }
+        /* 通知已收进「更多」；后台入口一律不出现在顶栏 */
         echo '<a class="gh-me' . (is_admin() ? ' is-admin' : '') . '" href="/u/' .
              rawurlencode($ME) . '">' . ui_avatar($ME, 22) . h($ME) .
              (is_admin() ? '<span class="gh-admin">ADMIN</span>' : '') . '</a>';
@@ -113,12 +105,12 @@ function ui_foot(): void {
          '<a href="/notices">' . h(t('notices')) . '</a>' .
          '<a href="/star">' . h(t('my_star')) . '</a>' .
          '<a href="/a/new">' . h(t('new_article')) . '</a></div>';
-    echo '<div><h4>' . h(t('sys_title')) . '</h4>' .
-         '<a href="' . h(sys_path()) . '">' . h(t('sys_title')) . '</a>' .
+    echo '<div><h4>' . h(t('dark_css')) . '</h4>' .
          '<a href="' . h(lang_url($GLOBALS['L'] === 'zh' ? 'en' : 'zh')) . '">' .
          h(t('lang_other')) . '</a>' .
          '<a href="' . h(theme_url()) . '">' . h(t('theme_dark')) . ' / ' .
-         h(t('theme_light')) . '</a></div>';
+         h(t('theme_light')) . '</a>' .
+         '<a href="/weekly">' . h(t('weekly')) . '</a></div>';
     echo '</div><div class="copy">© ' . gmdate('Y') . ' ' . h(t('home')) .
          ' · ' . h(t('footer_note')) . '</div></footer></body></html>';
 }
