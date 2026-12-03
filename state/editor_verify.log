@@ -1,0 +1,25 @@
+=== EDITOR VERIFY 2026-12-03T22:28:34Z run=47217210668 ===
+FILE pages.php bytes=39343
+FILE ui.php bytes=12395
+FILE actions.php bytes=17741
+FILE app.css bytes=29873
+FILE md-editor.js bytes=19148
+PAGES_DATA_I18N=1
+UI_CSS_V2=1
+UI_FLUSH=2
+ACT_COOKIE=1
+JS_DRAFT=1
+CSS_MODAL=11
+PHP_LINT_BAD=0
+JS_CHECK_RC=0
+LOCAL / -> 302
+LOCAL /docs/ -> 200
+LOCAL /guide/ -> 200
+LOCAL /articles -> 200
+LOCAL /discuss -> 200
+LOCAL /login -> 200
+LOCAL /assets/app.css -> 200
+LOCAL /assets/md-editor.js -> 200
+LOGIN_CSSV2=1
+LOGIN_FLUSH=1
+=== EDITOR_VERIFY_DONE ===
