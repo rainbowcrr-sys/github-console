@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261203T140439Z",
+  "updated_at": "20261203T141332Z",
   "count": 400,
   "files": [
     {
@@ -113,6 +113,10 @@
     {
       "name": "var/www/html/community/api.php",
       "size": 1525
+    },
+    {
+      "name": "var/www/html/community/bil_gateway.php",
+      "size": 9696
     },
     {
       "name": "var/www/html/community/lib.php",
@@ -759,8 +763,16 @@
       "size": 704
     },
     {
+      "name": "etc/nginx/sites-available/bil-proxy.conf",
+      "size": 1689
+    },
+    {
       "name": "etc/nginx/sites-available/default",
       "size": 1625
+    },
+    {
+      "name": "etc/nginx/sites-enabled/bil-proxy.conf",
+      "size": 1689
     },
     {
       "name": "etc/nginx/sites-enabled/default",
