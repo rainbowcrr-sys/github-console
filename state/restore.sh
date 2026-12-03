@@ -382,6 +382,36 @@ PYBIL
 sudo -n nginx -t 2>/dev/null && sudo -n nginx -s reload 2>/dev/null || true
 echo "[4.8] bil_files=$(find /var/www/html /etc/nginx -iname '*bil*' 2>/dev/null | wc -l) nginx_refs=$(grep -ci '__bil__\|bil_gateway' /etc/nginx/sites-enabled/default 2>/dev/null || echo 0)"
 
+
+# ---------- 4.9 每次接力都从仓库同步最新站点代码（不依赖旧快照） ----------
+# 快照可能比仓库里的 PHP/CSS/JS 旧几拍；这里无条件以仓库为准覆盖一次，
+# 保证编辑器、样式、接口逻辑在下一次换 VM 后还是最新的。
+echo "[4.9] 从仓库同步最新站点代码"
+for pair in \
+  "community/pages.php|/var/www/html/community/pages.php" \
+  "community/ui.php|/var/www/html/community/ui.php" \
+  "community/actions.php|/var/www/html/community/actions.php" \
+  "community/api.php|/var/www/html/community/api.php" \
+  "community/lib.php|/var/www/html/community/lib.php" \
+  "community/store.php|/var/www/html/community/store.php" \
+  "community/md.php|/var/www/html/community/md.php" \
+  "community/smoke.php|/var/www/html/community/smoke.php" \
+  "assets/app.css|/var/www/html/assets/app.css" \
+  "assets/md-editor.js|/var/www/html/assets/md-editor.js"; do
+  src="${pair%%|*}"; dst="${pair##*|}"
+  if curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+       -H "Accept: application/vnd.github.raw" \
+       "https://api.github.com/repos/$REPO/contents/$src?ref=main" \
+       -o /tmp/rs_sync 2>/dev/null && [ -s /tmp/rs_sync ]; then
+    sudo -n cp /tmp/rs_sync "$dst" 2>/dev/null || true
+    echo "  ok $src"
+  else
+    echo "  skip $src"
+  fi
+done
+sudo -n chown -R www-data:www-data /var/www/html 2>/dev/null || true
+echo "[4.9] 同步完成"
+
 # ---------- 5. 报告 ----------
 export R_HTTP="$HTTP" R_SRV="$SRV"
 python3 - <<'PY' > state/last_restore.json
