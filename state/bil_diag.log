@@ -1,0 +1,25 @@
+=== BIL DIAG 2026-12-03T11:00:29Z ===
+--- 8089 响应头（不加 -L，避免重定向环） ---
+8089_LOCATION=Location: /zh-Hans 
+8089_HEAD=HTTP/1.1 302 Found Server: nginx/1.28.3 (Ubuntu) Date: Thu, 03 Dec 2026 11:00:29 GMT Content-Type: text/html; charset=utf-8 Content-Length: 572 Connection: keep-alive support: nantianmen Location: /zh-Hans server-timing: total;dur=77 Vary: Origin,Accept-Encoding Expires: Thu, 03 Dec 2026 11:00:28 GMT Cache-Control: no-cache 
+--- VM 出口直连 B 站（桌面 UA） ---
+DIRECT_CODE=302
+DIRECT_BYTES=572
+DIRECT_TITLE=
+DIRECT_BILI=0
+DIRECT_STATE=0
+DIRECT_WAF=0
+DIRECT_HEAD=Error: Site Redirect     at Module.render (home:208398:24)     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)     at async module.exports (/data/app/homerendersvr/svr/homerender.js:40:73)  
+--- 带 buvid3 cookie 再试一次 ---
+COOKIE_CODE=302
+COOKIE_BYTES=572
+COOKIE_TITLE=
+COOKIE_STATE=0
+COOKIE_WAF=0
+--- 当前隧道 host ---
+TUNNEL=https://dot-gas-inherited-peter.trycloudflare.com
+--- 通过隧道传自定义 Host，看 nginx 是否认 ---
+HOST_CODE=403
+HOST_BYTES=151
+HOST_HEAD=<html> <head><title>403 Forbidden</title></head> <body> <center><h1>403 Forbidden</h1></center> <hr><center>cloudflare</center> </body> </html> 
+=== BIL_DIAG_DONE ===
