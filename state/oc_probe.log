@@ -1,0 +1,14 @@
+=== OC PROBE 2026-12-03T23:02:58Z ===
+CPU=4
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi       1.1Gi       9.9Gi        50Mi       5.1Gi        14Gi
+/dev/root       145G   61G   84G  43% /
+NODE=v24.22.3 NPM=11.19.1
+NODE24=/opt/hostedtoolcache/node/24.22.3/x64/bin
+NODE26=/opt/hostedtoolcache/node/26.13.1/x64/bin
+OLLAMA=no CF=/usr/local/bin/cloudflared
+OPENCLAW=no
+DNS=none
+PUBLIC_OC=000
+PUBLIC_OC=err
+=== OC_PROBE_DONE ===
