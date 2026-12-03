@@ -124,7 +124,11 @@ async function handle(request) {
   };
   if (request.method !== 'GET' && request.method !== 'HEAD') init.body = request.body;
 
-  let url = 'https://' + t.host + PREFIX + (u.pathname || '/') + (u.search || '');
+  // B 站对 VM 出口请求 "/" 回 302 且反代链路易触发 412 风控；
+  // "/zh-Hans" 是 B 站自己的简体中文首页，实测直出 200 真实页面。
+  const p0 = u.pathname || '/';
+  const p = p0 === '/' ? '/zh-Hans' : p0;
+  let url = 'https://' + t.host + PREFIX + p + (u.search || '');
   let resp = null;
   const seen = new Set();
   let looped = false;
