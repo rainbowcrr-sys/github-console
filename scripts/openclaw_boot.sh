@@ -46,6 +46,9 @@ alive() { pgrep -f "$1" >/dev/null 2>&1; }
 # ---------- 0. 目录与属主（保险箱按 root 解回，必须交还给运行用户） ----------
 sudo -n mkdir -p "$STATE_DIR" "$STATE_DIR/workspace" "$MODELS_DIR" 2>/dev/null || true
 sudo -n chown -R "$USER_NAME":"$(id -gn)" /var/lib/openclaw "$MODELS_DIR" 2>/dev/null || true
+# 明文快照以 --owner=0 打包、由 root 解回，/home/runner 会整片变成 root；
+# 不修回来的话 npm 全局装 OpenClaw 会报 permissions，模型目录也写不进。
+sudo -n chown -R "$USER_NAME":"$(id -gn)" /home/runner 2>/dev/null || true
 chmod 700 "$STATE_DIR" 2>/dev/null || true
 
 # ---------- 1. persist.py 备用（写状态文件用） ----------
