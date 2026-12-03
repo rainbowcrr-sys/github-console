@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T10:55:20Z",
+  "at": "2026-12-03T11:03:47Z",
   "steps": [
     {
       "name": "upload_bil-edge",
@@ -19,28 +19,30 @@
       "name": "route_bil.rainbowcrrsys.de5.net",
       "http": 200,
       "success": true,
-      "errors": []
+      "errors": [],
+      "note": "已存在"
     },
     {
       "name": "dns_bil.rainbowcrrsys.de5.net",
       "http": 200,
       "success": true,
-      "errors": []
+      "errors": [],
+      "note": "已存在"
     }
   ],
   "auth_used": "bearer_raw",
   "zone_id": "a982eb1e2711eac5e01dbad248abaf9e",
-  "script_bytes": 5858,
+  "script_bytes": 6979,
   "uploaded": true,
   "public": {
-    "http": 412,
-    "bytes": 2886,
-    "title": "出错啦! - bilibili.com",
-    "has_bilibili": 2,
+    "http": 404,
+    "bytes": 2298,
+    "title": "404 · 社区",
+    "has_bilibili": 0,
     "has_state": 0,
     "has_self_host": 0,
-    "is_waf": 4,
-    "head": "<!DOCTYPE html> <html lang=\"zh-cn\">  <head>     <meta http-equiv=\"Access-Control-Allow-Origin\" content=\"*\" />     <meta http-equiv=\"Page-Enter\" content=\"blendTrans(Duration=0.5)\"> "
+    "is_waf": 0,
+    "head": "<!doctype html><html lang=\"zh-CN\" data-theme=\"light\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" conten"
   },
   "main_link_counts": {
     "/": 0,
