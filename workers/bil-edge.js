@@ -107,8 +107,11 @@ async function handle(request) {
   };
   if (request.method !== 'GET' && request.method !== 'HEAD') init.body = request.body;
 
-  const p0 = u.pathname || '/';
-  const p = p0 === '/' ? '/zh-Hans' : p0;
+  let p = u.pathname || '/';
+  // 兼容页面里残留的旧链接（已带 /__bil__/ 前缀），避免拼成双前缀 404
+  if (p.startsWith(PREFIX + '/')) p = p.slice(PREFIX.length);
+  else if (p === PREFIX) p = '/';
+  if (p === '' || p === '/') p = '/zh-Hans';   // B 站直出 200 的真实首页
   let url = 'https://' + t.host + PREFIX + p + (u.search || '');
   let resp = null, looped = false;
   const seen = new Set();
