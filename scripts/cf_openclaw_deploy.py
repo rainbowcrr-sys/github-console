@@ -190,7 +190,7 @@ def main():
     out['placeholders_left'] = js.count('__OC_')
     print('  上传脚本 %d B，残留占位符 %d' % (len(js), out['placeholders_left']), flush=True)
 
-    st, j = q('PUT', '/accounts/%s/workers/scripts/%s' % (ACC, SCRIPT), body=js)
+    st, j = q('PUT', '/accounts/%s/workers/scripts/%s' % (ACC, SCRIPT), body=js.encode('utf-8'))
     step('upload_' + SCRIPT, st, j)
     out['uploaded'] = j.get('success') is True
     bind(zid)
