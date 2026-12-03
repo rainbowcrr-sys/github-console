@@ -1,13 +1,13 @@
 {
-  "status": "ready",
+  "status": "switching",
   "site": "https://yrs-xml-action-delicious.trycloudflare.com",
   "io": "https://arrangements-queue-camping-affair.trycloudflare.com",
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796336929015,
+  "version": 1796336932229,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-03T22:28:49Z",
+  "updated_at": "2026-12-03T22:28:52Z",
   "ssh": {
     "host": "vstzr-13-71-237-163.run.pinggy-free.link",
     "port": 46403,
