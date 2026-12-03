@@ -76,7 +76,8 @@ ensure_ollama() {
   v=$(curl -sS --max-time 6 http://127.0.0.1:11434/api/version 2>/dev/null || echo '')
   if [ -n "$v" ]; then return 0; fi
   log "拉起 ollama serve"
-  nohup setsid ollama serve </dev/null >"$OLLAMA_LOG" 2>&1 & disown 2>/dev/null || true
+  nohup setsid env OLLAMA_MODELS="$MODELS_DIR" OLLAMA_HOST=127.0.0.1:11434 \
+    OLLAMA_KEEP_ALIVE=30m ollama serve </dev/null >"$OLLAMA_LOG" 2>&1 & disown 2>/dev/null || true
   sleep 4
 }
 ensure_model() {
@@ -110,6 +111,7 @@ p, model, ctx, host = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
 pw = os.environ.get('OPENCLAW_PASSWORD', '')
 cfg = {
   "gateway": {
+    "mode": "local",
     "port": 18789,
     "bind": "loopback",
     "auth": {
