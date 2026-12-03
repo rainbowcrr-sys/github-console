@@ -29,6 +29,7 @@ $CATS_F     = $C_DATA . '/cats.d';
 $THREADS_F  = $C_DATA . '/threads.d';
 $REPLIES_F  = $C_DATA . '/replies.d';
 $ARTICLES_F = $C_DATA . '/articles.d';
+$FAV_F      = $C_DATA . '/favorites.d';
 $STARS_F    = $C_DATA . '/stars.d';
 $LIKES_F    = $C_DATA . '/likes.d';
 $VIEWS_F    = $C_DATA . '/views.d';
