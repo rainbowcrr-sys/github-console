@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261203T233033Z",
+  "updated_at": "20261203T233804Z",
   "count": 400,
   "files": [
     {
@@ -17,10 +17,6 @@
     {
       "name": "home/runner/.ollama/id_ed25519",
       "size": 387
-    },
-    {
-      "name": "home/runner/.openclaw-cli/bin/openclaw",
-      "size": 24880
     },
     {
       "name": "home/runner/.profile",
@@ -392,7 +388,7 @@
     },
     {
       "name": "var/www/html/guide/index.html",
-      "size": 45968
+      "size": 53388
     },
     {
       "name": "var/www/html/index.html",
@@ -656,7 +652,7 @@
     },
     {
       "name": "var/www/openref/dist/guide/index.html",
-      "size": 45968
+      "size": 53388
     },
     {
       "name": "var/www/openref/dist/privacy/index.html",
@@ -716,7 +712,7 @@
     },
     {
       "name": "var/www/openref/src/content/pages/使用教程/index.md",
-      "size": 29049
+      "size": 34239
     },
     {
       "name": "var/www/openref/src/content/pages/隐私/index.md",
@@ -1601,6 +1597,10 @@
     {
       "name": "etc/php/8.5/mods-available/dom.ini",
       "size": 66
+    },
+    {
+      "name": "etc/php/8.5/mods-available/enchant.ini",
+      "size": 74
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"

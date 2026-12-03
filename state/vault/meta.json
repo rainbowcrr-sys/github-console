@@ -1,13 +1,13 @@
 {
   "v": 1,
   "alg": "AES-256-CBC + PBKDF2-SHA256(200000) + random salt + HMAC-SHA256",
-  "created_at": "2026-12-03T23:33:20Z",
-  "session_id": "47224765616",
+  "created_at": "2026-12-03T23:41:11Z",
+  "session_id": "47228531818",
   "dirs": [
     "/var/www/community-data",
     "/var/lib/openclaw/state"
   ],
-  "plain_bytes": 214808,
+  "plain_bytes": 214809,
   "enc_bytes": 214832,
   "key_source": "GitHub Actions Secret DATA_ENC_KEY",
   "note": "本目录下只有密文；明文只存在于 VM 的 /run/community/key 与内存里"
