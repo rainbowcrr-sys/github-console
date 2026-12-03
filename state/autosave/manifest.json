@@ -1,14 +1,14 @@
 {
-  "id": "snap_20261202T235032Z_446769",
+  "id": "snap_20261203T003527Z_446769",
   "session_id": "46990446769",
-  "created_at": "20261202T235032Z",
+  "created_at": "20261203T003527Z",
   "vault": "ok",
   "interval_sec": "random:180-600",
   "fingerprint": "0ec947076c582f41615f0f417c321382ae55e1ec4cb477665333dd34de3586a5|117300937186713e",
   "bytes": 3151415,
   "parts": 1,
   "chunk": 4194304,
-  "part_prefix": "state/autosave/snap_20261202T235032Z_446769/part_",
+  "part_prefix": "state/autosave/snap_20261203T003527Z_446769/part_",
   "file_count": 546,
   "total_bytes": 35622728,
   "small_files": [
