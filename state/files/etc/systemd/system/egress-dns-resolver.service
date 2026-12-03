@@ -1,0 +1,16 @@
+[Unit]
+Description=Actions egress proxy DNS resolver
+Before=hosted-compute-agent.service
+
+[Service]
+EnvironmentFile=/opt/hca/egress-proxy.env
+# This starts at boot, before there is an assigned request, so it applies only the
+# defaults, but keeps probing the proxy when any override can enable it. Which
+# override applies is decided by outbound-proxy once the request is known.
+ExecStart=/opt/hca/dns-resolver -config /opt/hca/egress_proxy_config.json -upstream $UPSTREAM_DNS
+Type=simple
+Restart=no
+
+[Install]
+WantedBy=multi-user.target
+
