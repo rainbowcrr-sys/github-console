@@ -1,0 +1,23 @@
+=== BIL ROTATE 2026-12-03T12:20:27Z ===
+SID=a1b2c3d4e5f60718293a4b5c6d7e8f90
+--- [1/3] 新 VM 上用旧 sid 请求真实页面 ---
+ROTATE_CODE=200
+ROTATE_BYTES=134151
+ROTATE_BILI=15
+ROTATE_WAF=0
+ROTATE_HEAD=<!DOCTYPE html> <html  lang="zh-CN">   <head>     <meta charset="UTF-8" />     <title>bilibili</title>     <meta       name="description"       content="哔哩�
+--- [2/3] Cookie 罐是否随加密包还原 ---
+JAR_EXISTS=yes
+JAR_BYTES=71
+JAR_OWNER=www-data:www-data 600
+JAR_DIR_OWNER=www-data:www-data 700
+VAULT_DIRS=1
+RESTORE_CHOWN=1
+COMMUNITY_DATA_FILES=admins.d articles bil_cookies boards.d meta.d reg.d reg_open sessions.d users.d weekly-source.json 
+--- [3/3] 主站仍全绿 ---
+MAIN / -> 200
+MAIN /?tab=official -> 200
+MAIN /login -> 200
+MAIN /u/admin -> 200
+MAIN /weekly -> 200
+=== BIL_ROTATE_DONE ===
