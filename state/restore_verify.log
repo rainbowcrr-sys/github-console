@@ -1,4 +1,4 @@
-=== RESTORE VERIFY 2026-12-03T15:48:00Z run=47136084982 ===
+=== RESTORE VERIFY 2026-12-03T22:28:28Z run=47217210668 ===
 LOCAL / -> 302
 LOCAL /docs/ -> 200
 LOCAL /docs/dev/nginx/reverse-proxy/ -> 200
