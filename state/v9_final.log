@@ -1,4 +1,4 @@
-=== V9 FINAL 2026-12-03T14:16:47Z ===
+=== V9 FINAL 2026-12-03T14:16:48Z ===
 --- [1/6] nginx 幂等修复 ---
 NGINX_CHANGES=bil_block_removed
 NGINX_BIL_REFS=0
@@ -8,7 +8,7 @@ nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
 nginx: configuration file /etc/nginx/nginx.conf test is successful
 NGINX_T_RC=0
 ROLLBACK=no
-2026/12/03 14:16:47 [notice] 23870#23870: signal process started
+2026/12/03 14:16:48 [notice] 22174#22174: signal process started
 RELOAD_RC=0
 --- [2/6] 删除 VM 上 bil 文件 ---
 BIL_FILES_LEFT=1
@@ -728,8 +728,8 @@ def main():
 if __name__ == '__main__':
     sys.exit(main())
 autosave: packing 713 files -> 3.1 MB / 1 parts
-vault: packed 1 dirs / 1963 bytes plain -> 1984 bytes cipher
-AUTOSAVE OK snap_20261203T141649Z_783858 files=713 bytes=3261988 parts=1 commit=c994d25
+vault: packed 1 dirs / 1962 bytes plain -> 1984 bytes cipher
+AUTOSAVE OK snap_20261203T141651Z_904397 files=713 bytes=3261988 parts=1 commit=4d1ec72
 SYNC_RC=0
 === V9_FINAL_DONE ===
 curl: (3) URL rejected: Malformed input to a URL function
