@@ -1,0 +1,23 @@
+=== BIL IMG CHECK 2026-12-03T12:50:27Z ===
+HTML_BYTES=134593
+ASSET_TOKENS=44
+ASSET_SAMPLE_LINE=touch-icon" href="https://bil.rainbowcrrsys.de5.net/__bil__/asset?u=aHR0cHM6Ly9pMC5oZHNsYi5jb20vYmZzL3N0YXRp 
+UNIQUE_TOKENS=6
+IMG1 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG1 ORIG=https://i0.hdslb.com/bfs/static/jinkela/long/images/512.png
+IMG2 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG2 ORIG=https://i0.hdslb.com/bfs/static/jinkela/long/images/favicon.ico
+IMG3 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG3 ORIG=https://s1.hdslb.com/bfs/seed/jinkela/short/bmg/register/fallback.js
+IMG4 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG4 ORIG=https://s1.hdslb.com/bfs/seed/log/report/log-reporter.js
+IMG5 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG5 ORIG=https://s1.hdslb.com/bfs/seed/jinkela/short/b-mirror/biliMirror.umd.mini.js
+IMG6 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG6 ORIG=https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-3819d1dc.css
+IMG_TOTAL=6
+IMG_OK_COUNT=0
+IMG_HEAD_SAMPLE= 3c 21 44 4f 43 54 59 50 
+HOME_CSS_LINK=1
+HERO_STATIC_RULE=1
+=== BIL_IMG_DONE ===
