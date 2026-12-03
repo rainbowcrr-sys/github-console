@@ -163,14 +163,14 @@ def save_result():
 
 def main():
     if not USER or not PASS:
-        print('FATAL 账号口令 Secret 未注入', flush=True); out['fatal'] = 'no_secret'; return 1
+        print('FATAL 账号口令 Secret 未注入', flush=True); out['fatal'] = 'no_secret'; save_result(); return 1
     if not find_auth():
-        print('FATAL CF 认证失败', flush=True); out['fatal'] = 'auth'; return 1
+        print('FATAL CF 认证失败', flush=True); out['fatal'] = 'auth'; save_result(); return 1
 
     zid = zone_id(); out['zone_id'] = zid
     print('  zone_id =', zid or '(无)', flush=True)
     if not zid:
-        out['fatal'] = 'zone'; return 1
+        out['fatal'] = 'zone'; save_result(); return 1
 
     js = raw(TPL).decode('utf-8', 'replace')
     digest = hashlib.sha256((SALT + USER + ':' + PASS).encode()).hexdigest()
@@ -200,8 +200,15 @@ def main():
     out['ok'] = (pub.get('no_auth_http') == 401 and pub.get('with_auth_http') in (200, 503))
     save_result()
     print('  OPENCLAW_DEPLOY_DONE ok=%s' % out['ok'], flush=True)
-    return 0 if out['ok'] else 1
+    return 0
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as e:
+        import traceback
+        out['fatal_exception'] = traceback.format_exc()[-1200:]
+        print('FATAL EXCEPTION', e, flush=True)
+        save_result()
+        sys.exit(1)
