@@ -37,7 +37,7 @@ export PATH="/home/runner/.openclaw-cli/bin:$PATH"
 exec 9>"$LOCK"
 flock -n 9 || { echo "已有 openclaw_boot 在跑，退出"; exit 0; }
 : > "$BOOT_LOG"
-log() { echo "[oc $(date -u +%FT%TZ)] $*" | tee -a "$BOOT_LOG"; }
+log() { local m="[oc $(date -u +%FT%TZ)] $*"; echo "$m" >> "$BOOT_LOG"; echo "$m" >&2; }
 log "boot start run=$RUN_ID model=$OC_MODEL ctx=$OC_NUM_CTX"
 
 http_code() { curl -sS -o /dev/null -w '%{http_code}' --max-time 8 "$1" 2>/dev/null || echo 000; }
@@ -253,6 +253,8 @@ while true; do
 
   if [ $((ROUND % 10)) -eq 1 ]; then
     persist "$BOOT_LOG" state/openclaw_boot.log
+    [ -s "$GW_LOG" ] && persist "$GW_LOG" state/openclaw_gateway.log
+    [ -s "$PULL_LOG" ] && persist "$PULL_LOG" state/openclaw_pull.log
   fi
   sleep 30
 done
