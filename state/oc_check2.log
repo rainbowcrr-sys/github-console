@@ -1,0 +1,13 @@
+=== OC CHECK2 2026-12-03T23:26:48Z ===
+MODELS_DIR=4.9G
+MODEL_BLOBS=8
+  File "<string>", line 1
+    import json;print(json.load(open(\"/var/lib/openclaw/state/openclaw.json\"))[\"gateway\"].get(\"mode\"))
+                                      ^
+SyntaxError: unexpected character after line continuation character
+CONFIG_MODE=
+OC_STATE_FILES=22
+READYZ=200
+PUB_NOAUTH=000000
+PUB_AUTH=403
+=== OC_CHECK2_DONE ===
