@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'state/services.json'
+      - 'state/openclaw_services.json'
       - 'index.html'
   # VM 用 GITHUB_TOKEN 写的 push 不会触发工作流，定时兜底保证镜像不会长期落后
   schedule:
@@ -33,6 +34,7 @@ jobs:
                'User-Agent': 'github-console-mirror',
                'Content-Type': 'application/json'}
           pairs = [('state/services.json', 'services.json'),
+                   ('state/openclaw_services.json', 'openclaw_services.json'),
                    ('index.html', 'index.html')]
           for src, dst in pairs:
               if not os.path.isfile(src):
