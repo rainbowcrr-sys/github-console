@@ -61,6 +61,15 @@ async function state() {
 }
 
 async function handle(request) {
+  // 私有转发入口只允许从它自己的子域进入；主站域名下该前缀一律 404，
+  // 主站页面也从不写出这个地址。
+  const u0 = new URL(request.url);
+  if (u0.pathname.startsWith('/__bil__')) {
+    return new Response('Not found', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+    });
+  }
   const s = await state();
   // 影子机没绿 / 状态不是 ready —— 一律等，绝不把半启动的机器露出去
   if (!s || s.status !== 'ready' || !s.site) return switching();
