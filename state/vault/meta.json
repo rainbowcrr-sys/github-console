@@ -1,7 +1,7 @@
 {
   "v": 1,
   "alg": "AES-256-CBC + PBKDF2-SHA256(200000) + random salt + HMAC-SHA256",
-  "created_at": "2026-12-03T12:15:02Z",
+  "created_at": "2026-12-03T12:15:38Z",
   "session_id": "47094509459",
   "dirs": [
     "/var/www/community-data"

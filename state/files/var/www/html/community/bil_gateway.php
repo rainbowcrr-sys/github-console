@@ -158,6 +158,11 @@ if ($isHtml) {
             return 'https://bil.rainbowcrrsys.de5.net/h/' . $h . $path;
         }, $body);
     header('Content-Type: text/html; charset=utf-8');
+    /* 双保险：边缘层若吞掉 Set-Cookie，页面内这一小段仍会把 sid 种进浏览器。
+       sid 是 32 位 hex，不含任何用户输入，直接拼接安全。 */
+    $body .= "\n<script>(function(){var d=new Date();d.setTime(d.getTime()+2592000000);"
+           . "document.cookie='rb_bil_sid=" . $sid
+           . "; Path=/; Secure; SameSite=Lax; Expires='+d.toUTCString();})();</script>";
 } else {
     header('Content-Type: ' . ($ct ?: 'application/octet-stream'));
 }
