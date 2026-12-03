@@ -25,12 +25,12 @@ function ui_head(string $title, string $active = ''): void {
          '<meta name="viewport" content="width=device-width,initial-scale=1">' .
          '<meta name="color-scheme" content="light dark">' .
          '<title>' . h($title) . ' · ' . h(t('home')) . '</title>' .
-         '<link rel="stylesheet" href="/assets/site.css"></head><body>';
+         '<link rel="stylesheet" href="/assets/app.css"></head><body>';
     echo '<header class="gh-head"><div class="gh-wrap">';
     echo '<a class="gh-brand" href="/">' . h(t('home')) . '</a>';
     /* 主导航：只留三个高频入口 */
     echo '<nav class="gh-nav">';
-    foreach ([['/?tab=official', 'articles'], ['/?tab=discuss', 'discuss'], ['/weekly', 'weekly']] as $x) {
+    foreach ([['/docs/', 'docs'], ['/articles', 'articles'], ['/discuss', 'discuss'], ['/weekly', 'weekly']] as $x) {
         echo '<a class="gh-navlink' . ($active === $x[1] ? ' on' : '') .
              '" href="' . h($x[0]) . '">' . h(t($x[1])) . '</a>';
     }
@@ -92,13 +92,14 @@ function theme_url(): string {
 function ui_foot(): void {
     echo '</main><footer class="gh-foot"><div class="gh-foot-in">';
     echo '<div><h4>' . h(t('articles')) . '</h4>' .
-         '<a href="/?tab=official">' . h(t('ref_official')) . '</a>' .
-         '<a href="/?tab=members">' . h(t('ref_members')) . '</a>' .
+         '<a href="/docs/latest/">最新</a>' .
+         '<a href="/docs/categories/">分类</a>' .
+         '<a href="/docs/tags/">标签</a>' .
          '<a href="/a/new">' . h(t('new_article')) . '</a></div>';
     echo '<div><h4>' . h(t('browse')) . '</h4>' .
-         '<a href="/">' . h(t('articles')) . '</a>' .
-         '<a href="/?tab=discuss">' . h(t('discuss')) . '</a>' .
-         '<a href="/?tab=feed">' . h(t('feed')) . '</a>' .
+         '<a href="/docs/">' . h(t('official_root')) . '</a>' .
+         '<a href="/articles">' . h(t('articles')) . '</a>' .
+         '<a href="/discuss">' . h(t('discuss')) . '</a>' .
          '<a href="/weekly">' . h(t('weekly')) . '</a></div>';
     echo '<div><h4>' . h(t('me_cap')) . '</h4>' .
          '<a href="/search">' . h(t('search')) . '</a>' .
