@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261203T233804Z",
+  "updated_at": "20261203T234447Z",
   "count": 400,
   "files": [
     {
@@ -17,6 +17,10 @@
     {
       "name": "home/runner/.ollama/id_ed25519",
       "size": 387
+    },
+    {
+      "name": "home/runner/.openclaw-cli/bin/openclaw",
+      "size": 24880
     },
     {
       "name": "home/runner/.profile",
@@ -1597,10 +1601,6 @@
     {
       "name": "etc/php/8.5/mods-available/dom.ini",
       "size": 66
-    },
-    {
-      "name": "etc/php/8.5/mods-available/enchant.ini",
-      "size": 74
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
