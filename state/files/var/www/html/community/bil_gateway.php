@@ -207,7 +207,9 @@ if ($isHtml) {
         function ($m) {
             $u = 'https://' . $m[1] . str_replace('&amp;', '&', $m[2]);
             $enc = rtrim(strtr(base64_encode($u), '+/', '-_'), '=');
-            return 'https://bil.rainbowcrrsys.de5.net/__bil__/asset?u=' . $enc;
+            /* 与 /h/<host>/ 一致：只给子路径，前缀由边缘 Worker 统一补，
+               否则会变成 /__bil__/__bil__/asset 双前缀而 404。 */
+            return 'https://bil.rainbowcrrsys.de5.net/asset?u=' . $enc;
         }, $body) ?? $body;
 
     header('Content-Type: text/html; charset=utf-8');
