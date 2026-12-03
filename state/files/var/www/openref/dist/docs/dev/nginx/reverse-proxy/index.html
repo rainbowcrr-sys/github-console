@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Nginx 反向代理与 PHP-FPM 最小可用配置 · Linux社区</title>
+<meta name="description" content="一份能直接复制运行的 server 块，含前端控制器、真实 IP 透传与静态资源分流。">
+<link rel="canonical" href="https://rainbowcrrsys.de5.net/docs/dev/nginx/reverse-proxy/">
+<link rel="stylesheet" href="/docs/assets/global.css?v=v7">
+<link rel="icon" href="/docs/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Linux社区" href="/docs/rss.xml">
+
+</head>
+<body data-page="doc">
+<header class="site-head"><div class="site-head-in">
+  <a class="site-brand" href="/">Linux社区</a>
+  <nav class="site-nav"><a href="/docs/" class="on">官方文档</a><a href="/articles" class="">社区文章</a><a href="/discuss" class="">讨论</a><a href="/weekly" class="">每周推荐</a></nav>
+  <form class="site-search" action="/docs/search/" method="get">
+    <input type="search" name="q" placeholder="搜索文档" aria-label="搜索文档">
+  </form>
+  <div class="site-right">
+    <a class="site-icon" href="/docs/theme.html" title="外观" aria-label="外观">◐</a>
+    <a class="site-icon" href="https://github.com/rainbowcrr-sys/github-console" target="_blank" rel="noopener" title="仓库" aria-label="仓库">⌘</a>
+    <span id="site-account"><a href="/login">登录</a></span>
+  </div>
+</div></header>
+<div class="site-body ">
+    <aside class="site-side"><div class="site-side-in"><div class="side-cap">目录</div><ul class="side-tree"><li class="side-cat"><a href="/docs/c/dev/">开发</a><ul class="side-sub"><li><span class="side-sub-t">Nginx</span><ul class="side-docs"><li><a href="/docs/dev/nginx/reverse-proxy/" class="on">Nginx 反向代理与 PHP-FPM 最小可用配置</a></li></ul></li><li><span class="side-sub-t">Node.js</span><ul class="side-docs"><li><a href="/docs/dev/node/zero-dep-build/" class="">零依赖 Node 静态站点构建器</a></li></ul></li></ul></li><li class="side-cat"><a href="/docs/c/ops/">运维</a><ul class="side-sub"><li><span class="side-sub-t">GitHub Actions</span><ul class="side-docs"><li><a href="/docs/ops/github-actions/persistent-runner/" class="">临时 Runner 上的数据持久化与接力</a></li></ul></li></ul></li></ul></div></aside>
+    <main class="site-main"><article class="article"><div class="crumbs"><a href="/docs/">官方文档</a><span>/</span><a href="/docs/c/dev/">开发</a><span>/</span><span>Nginx</span></div><h1>Nginx 反向代理与 PHP-FPM 最小可用配置</h1><div class="doc-meta"><span>2026-11-07</span><span>更新于 2026-12-01</span><span>rainbowcrr-sys</span><span class="label official">官方</span></div><div class="md-body"><h2 id="h-为什么需要前端控制器" class="md-h">为什么需要前端控制器<a class="md-anchor" href="#h-为什么需要前端控制器" aria-label="锚点">#</a></h2>
+<p>当一个域名上同时存在<strong>纯静态文档</strong>和<strong>动态 PHP 应用</strong>时，最省心的做法是让 nginx 先找真实文件，找不到再统一交给 <code>index.php</code>。这样 URL 里不出现 <code>.php</code>，静态资源也不会被 PHP 解释器白白过一遍。</p>
+<h2 id="h-完整-server-块" class="md-h">完整 server 块<a class="md-anchor" href="#h-完整-server-块" aria-label="锚点">#</a></h2>
+<pre class="md-pre" data-lang="nginx"><code>server {
+    listen 80;
+    server_name example.com;
+    root /var/www/html;
+    index index.html index.php;
+
+    # 静态文档：命中即返回，不进 PHP
+    location ^~ /docs/ {
+        try_files $uri $uri/index.html /docs/404.html;
+    }
+    location ~* \.(css|js|png|svg|ico|woff2|avif|webp)$ {
+        expires 7d;
+        add_header Cache-Control &quot;public, immutable&quot;;
+    }
+
+    # 真实 IP：前置 CDN 时必须先 trust，否则限次会全站共享一个 IP
+    set_real_ip_from 0.0.0.0/0;
+    real_ip_header CF-Connecting-IP;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php-fpm.sock;
+        fastcgi_param HTTP_COOKIE $http_cookie;
+        fastcgi_param REQUEST_SCHEME https;
+    }
+}</code></pre>
+<div class="md-admonition md-warn"><div class="md-adm-t">改完必须 nginx -t</div><p><code>reload</code> 不会帮你检查语法错误。先 <code>nginx -t</code>，返回 <code>syntax is ok</code> 再 <code>nginx -s reload</code>。写错一个分号，整站会直接 502。</p></div>
+<h2 id="h-三个容易踩的坑" class="md-h">三个容易踩的坑<a class="md-anchor" href="#h-三个容易踩的坑" aria-label="锚点">#</a></h2>
+<div class="md-table-wrap"><table><thead><tr><th>现象</th><th>原因</th><th>处理</th></tr></thead><tbody><tr><td>PHP 文件被当成源码下载</td><td><code>\.php$</code> 块缺失</td><td>补 <code>fastcgi_pass</code> 指向正确 socket</td></tr><tr><td>所有用户被限成同一个 IP</td><td>没 trust CDN 头</td><td><code>real_ip_header</code> 设为边缘透传的头</td></tr><tr><td>Cookie 在 PHP 里读不到</td><td>fastcgi 参数没带</td><td>显式加 <code>fastcgi_param HTTP_COOKIE</code></td></tr></tbody></table></div>
+<div class="md-admonition md-note"><div class="md-adm-t">socket 路径不是固定的</div><p>Debian/Ubuntu 常见 <code>/run/php/php-fpm.sock</code>，但版本号会变。用 <code>ls /run/php/</code> 确认，别照抄。</p></div>
+<h2 id="h-验证" class="md-h">验证<a class="md-anchor" href="#h-验证" aria-label="锚点">#</a></h2>
+<pre class="md-pre" data-lang="bash"><code>curl -I https://example.com/docs/
+curl -H &#39;CF-Connecting-IP: 203.0.113.7&#39; https://example.com/api/whoami</code></pre>
+<p>第一条必须是 <code>200</code> 且返回 HTML；第二条应回显 <code>203.0.113.7</code>。<a class="x-btn" href="/docs/">回到文档首页</a></p></div></article><div class="doc-actions" data-doc-id="doc_dev/nginx/reverse-proxy" data-doc-title="Nginx 反向代理与 PHP-FPM 最小可用配置" data-doc-url="/docs/dev/nginx/reverse-proxy/">
+  <button type="button" class="da-btn" id="fav-btn" aria-pressed="false">
+    <span class="da-ico">☆</span><span id="fav-text">收藏</span>
+  </button>
+  <button type="button" class="da-btn" id="quote-btn">
+    <span class="da-ico">❝</span>引用到讨论
+  </button>
+  <span class="da-note">官方文档为只读参考，不开放评论、点赞与 Star。</span>
+</div>
+<div id="quote-box" class="quote-box" hidden>
+  <div class="quote-box-t">引用片段</div>
+  <textarea id="quote-text" rows="3" readonly></textarea>
+  <div class="quote-box-row"><button type="button" class="da-btn" id="quote-copy">复制</button>
+  <a class="da-btn" href="/discuss">去讨论区</a>
+  <button type="button" class="da-btn ghost" id="quote-close">关闭</button></div>
+</div></main>
+    <aside class="site-toc"><div class="site-toc-in"><div class="toc-cap">本页目录</div><ul class="toc-list"><li class="lv2"><a href="#h-为什么需要前端控制器">为什么需要前端控制器</a></li><li class="lv2"><a href="#h-完整-server-块">完整 server 块</a></li><li class="lv2"><a href="#h-三个容易踩的坑">三个容易踩的坑</a></li><li class="lv2"><a href="#h-验证">验证</a></li></ul></div></aside>
+  </div>
+<footer class="site-foot"><div class="site-foot-in">
+    <div><h4>官方文档</h4>
+      <a href="/docs/">首页</a><a href="/docs/latest/">最新</a>
+      <a href="/docs/categories/">分类</a><a href="/docs/tags/">标签</a></div>
+    <div><h4>社区</h4>
+      <a href="/articles">社区文章</a><a href="/discuss">讨论</a>
+      <a href="/weekly">每周推荐</a><a href="/a/new">写文章</a></div>
+    <div><h4>账号</h4>
+      <a href="/login">登录</a><a href="/register">注册</a>
+      <a href="/u/admin">个人页</a><a href="/star">我的收藏</a></div>
+    <div><h4>订阅</h4>
+      <a href="/docs/rss.xml">RSS</a><a href="/docs/opml.xml">OPML</a>
+      <a href="/docs/llms.txt">llms.txt</a><a href="/docs/sitemap.xml">Sitemap</a></div>
+  </div></footer>
+<script src="/docs/assets/app.js?v=v7" defer></script>
+<script src="/docs/assets/search.js?v=v7" defer></script>
+<script src="/docs/assets/cache.js?v=v7" defer></script>
+<script src="/docs/assets/version.js?v=v7" defer></script>
+</body></html>

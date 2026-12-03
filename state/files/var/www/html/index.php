@@ -7,6 +7,7 @@ require __DIR__ . '/community/md.php';
 require __DIR__ . '/community/store.php';
 require __DIR__ . '/community/actions.php';
 require __DIR__ . '/community/pages.php';
+require __DIR__ . '/community/api.php';
 
 init_store();
 $uri = strtok((string)($_SERVER['REQUEST_URI'] ?? '/'), '?') ?: '/';
@@ -31,10 +32,15 @@ if ($uri === '/api/weekly.json') {
     exit;
 }
 
+/* ---------- JSON API（给纯静态官方文档页用，先于表单校验） ---------- */
+if ($uri === '/api/whoami') { api_whoami(); }
+if ($uri === '/api/fav')    { api_fav(); }
+
 /* ---------- 全部 POST ---------- */
 handle_post();
 
 /* ---------- GET ---------- */
+if ($uri === '/' && count($_GET) === 0) { redirect('/docs/'); }
 if ($uri === '/') {
     $tab   = (string)($_GET['tab'] ?? 'github');
     if (!in_array($tab, ['github','official','members','discuss','feed'], true)) $tab = 'github';
@@ -44,6 +50,17 @@ if ($uri === '/') {
     $cat   = (string)($_GET['cat'] ?? '');
     page_home($tab, $sort, $page, $cat);
     exit;
+}
+/* ---------- 独立页面：社区文章 / 讨论（官方文档只在 /docs/） ---------- */
+if ($uri === '/articles') {
+    $sort = (string)($_GET['sort'] ?? 'latest');
+    if (!in_array($sort, ['latest','hot'], true)) $sort = 'latest';
+    page_articles($sort, max(1, (int)($_GET['page'] ?? 1))); exit;
+}
+if ($uri === '/discuss') {
+    $sort = (string)($_GET['sort'] ?? 'latest');
+    if (!in_array($sort, ['latest','hot'], true)) $sort = 'latest';
+    page_discuss($sort, max(1, (int)($_GET['page'] ?? 1)), (string)($_GET['board'] ?? '')); exit;
 }
 if ($uri === '/login')    { page_login(); exit; }
 if ($uri === '/register') { page_register(); exit; }
@@ -142,12 +159,20 @@ if (preg_match('#^/a/(a_[a-f0-9]+)$#', $uri, $m)) {
     /* 发布 / 编辑时已把 Markdown 预渲染成 .html，这里直接输出生成好的页面正文 */
     echo art_html($a);
     echo '</article>';
-    interact_bar($a['id'], $a, '/a/' . $a['id']);
+    if (($a['root'] ?? '') === 'official') {
+        /* 官方文档只读：只给收藏，不开放评论 / 点赞 / Star */
+        $fav = D($GLOBALS['FAV_F']); $on = $ME !== null && isset($fav[$ME . '|' . $a['id']]);
+        echo '<div class="doc-actions"><a class="gh-btn' . ($on ? ' ghost' : '') .
+             '" href="/docs/">官方文档站</a>' .
+             '<span class="gh-hint">只读参考 · 可收藏、可引用，不开放评论 / 点赞 / Star</span></div>';
+    } else {
+        interact_bar($a['id'], $a, '/a/' . $a['id']);
+    }
     if ($ME === ($a['by'] ?? '') || is_admin()) {
         echo '<p class="gh-hint"><a href="/a/' . h($a['id']) . '/edit">' . h(t('edit')) . '</a> · ' .
              '<a href="/a/' . h($a['id']) . '/history">' . h(t('history')) . '</a></p>';
     }
-    reply_block($a['id'], $a);
+    if (($a['root'] ?? '') !== 'official') reply_block($a['id'], $a);
     ui_foot(); exit;
 }
 
