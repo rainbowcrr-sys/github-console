@@ -270,6 +270,92 @@ for port in 80 22 8088; do
 done
 echo "[4.6] ✓ 全部服务已重新拉起"
 
+# ---------- 4.7 幂等路由修复（每次新 VM 都跑，防止旧快照带回旧规则） ----------
+echo "[4.7] 幂等修 nginx：放行 /articles、静态托管 /docs/、静态站兜底"
+sudo -n python3 - <<'PYFIX' 2>/dev/null || true
+import re, os
+p = '/etc/nginx/sites-enabled/default'
+s = open(p).read()
+changed = False
+# 1) 旧安全规则曾把 articles 一并 deny，会拦住社区文章页面路由
+m = re.search(r'(?m)^.*location\s+~\s+\^/\([^)]*articles[^)]*\).*deny all;.*$', s)
+if m:
+    rep = ('    # 只挡真实私有目录；/articles 是社区文章页面路由\n'
+           '    location ^~ /community-data/ { deny all; }\n'
+           '    location ~ ^/\\.git { deny all; }')
+    s = s[:m.start()] + rep + s[m.end():]
+    changed = True
+# 2) 官方纯静态文档站
+if 'location ^~ /docs/' not in s:
+    block = ('    location ^~ /docs/ {\n'
+             '        root /var/www/html;\n'
+             '        try_files $uri $uri/index.html /docs/404.html;\n'
+             '    }\n'
+             '    location = /sw.js {\n'
+             '        root /var/www/html;\n'
+             '        add_header Cache-Control "no-cache";\n'
+             '    }\n')
+    m2 = re.search(r'(?m)^(\s*)location\s+/\s*\{', s)
+    if m2:
+        s = s[:m2.start()] + block + s[m2.start():]
+        changed = True
+if changed:
+    open(p, 'w').write(s)
+    print('NGINX_FIX=changed')
+else:
+    print('NGINX_FIX=already_ok')
+PYFIX
+sudo -n nginx -t 2>/dev/null && sudo -n nginx -s reload 2>/dev/null || true
+
+# 静态站兜底：快照里若没有 /var/www/html/docs/index.html，从仓库整包解回
+if [ ! -f /var/www/html/docs/index.html ]; then
+  echo "[4.7] 静态站缺失，从仓库整包解回"
+  curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+       -H "Accept: application/vnd.github+json" \
+       "https://api.github.com/repos/$REPO/contents/openref/full.tar.gz?ref=main" \
+       -o /tmp/restore_full_meta.json 2>/dev/null || true
+  python3 - <<'PYFIX2' 2>/dev/null || true
+import json, base64, os
+try:
+    j = json.load(open('/tmp/restore_full_meta.json'))
+    open('/tmp/restore_full.tgz', 'wb').write(base64.b64decode(j['content']))
+except Exception:
+    pass
+PYFIX2
+  if [ -s /tmp/restore_full.tgz ]; then
+    sudo -n rm -rf /tmp/restore_full_src
+    sudo -n mkdir -p /tmp/restore_full_src
+    sudo -n tar xzf /tmp/restore_full.tgz -C /tmp/restore_full_src 2>/dev/null || true
+    sudo -n cp -r /tmp/restore_full_src/openref/dist/docs /var/www/html/docs 2>/dev/null || true
+    sudo -n cp -r /tmp/restore_full_src/openref/dist/privacy /var/www/html/privacy 2>/dev/null || true
+    sudo -n cp /tmp/restore_full_src/openref/dist/sw.js /var/www/html/sw.js 2>/dev/null || true
+    sudo -n chown -R www-data:www-data /var/www/html 2>/dev/null || true
+  fi
+fi
+echo "[4.7] docs_index=$([ -f /var/www/html/docs/index.html ] && echo yes || echo no)"
+
+# 本机验证（不依赖公网出口），结果写进仓库供核对
+{
+  echo "=== RESTORE VERIFY $(date -u +%FT%TZ) run=${GITHUB_RUN_ID:-local} ==="
+  for p in / /docs/ /docs/dev/nginx/reverse-proxy/ /docs/assets/global.css \
+           /articles /discuss /u/admin /api/whoami /privacy/ /sw.js; do
+    c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 12 \
+        -H 'Host: rainbowcrrsys.de5.net' "http://127.0.0.1$p" 2>/dev/null || echo 000)
+    echo "LOCAL $p -> $c"
+  done
+  echo "NGINX_DENY_HAS_ARTICLES=$(grep -c 'articles.*deny all' /etc/nginx/sites-enabled/default 2>/dev/null || echo 0)"
+  echo "NGINX_DOCS_BLOCK=$(grep -c 'location ^~ /docs/' /etc/nginx/sites-enabled/default 2>/dev/null || echo 0)"
+  echo "=== RESTORE_VERIFY_DONE ==="
+} > /tmp/restore_verify.log 2>&1
+cat /tmp/restore_verify.log
+curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
+     "https://api.github.com/repos/$REPO/contents/scripts/persist.py?ref=main" \
+     -o /tmp/persist.py 2>/dev/null || true
+if [ -s /tmp/persist.py ]; then
+  GH_TOKEN="$GH_TOKEN" GITHUB_REPOSITORY="$REPO" BRANCH=main \
+    python3 /tmp/persist.py /tmp/restore_verify.log state/restore_verify.log 2>/dev/null || true
+fi
+
 # ---------- 5. 报告 ----------
 export R_HTTP="$HTTP" R_SRV="$SRV"
 python3 - <<'PY' > state/last_restore.json
