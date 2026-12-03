@@ -1,0 +1,258 @@
+#!/usr/bin/env bash
+# OpenClaw 自动引导 + 常驻守护（每次新 VM 由 restore.sh 拉起，后台运行）
+#
+# 干的事：装 Ollama / OpenClaw → 拉起本地大模型 → 写网关配置 → 起 Gateway
+#        → 开专用隧道 → 只有「当前主 VM」才写状态文件 → 边缘 Worker 自动切流量。
+# 换 VM 后：会话/记忆/配置由加密保险箱解回原路径，模型由 Actions 缓存秒级恢复
+#          （缓存没命中就自动重新拉），服务全部重新拉起，固定域名不变。
+set -u
+REPO="${GITHUB_REPOSITORY:-rainbowcrr-sys/github-console}"
+BRANCH="${BRANCH:-main}"
+RUN_ID="${GITHUB_RUN_ID:-local}"
+USER_NAME="$(id -un)"
+STATE_DIR=/var/lib/openclaw/state
+MODELS_DIR=/home/runner/ollama-models
+OC_MODEL="${OC_MODEL:-qwen3:8b}"
+OC_NUM_CTX="${OC_NUM_CTX:-32768}"
+GW_PORT=18789
+SITE_HOST=openclaw.rainbowcrrsys.de5.net
+CF_LOG=/tmp/cf_openclaw.log
+GW_LOG=/tmp/openclaw_gateway.log
+OLLAMA_LOG=/tmp/ollama_serve.log
+PULL_LOG=/tmp/openclaw_pull.log
+BOOT_LOG=/tmp/openclaw_boot.log
+PERSIST=/tmp/persist_oc.py
+LOCK=/tmp/openclaw_boot.lock
+A=(-H "Authorization: Bearer ${GH_TOKEN:-}" -H "Accept: application/vnd.github.raw")
+BASE="https://api.github.com/repos/$REPO/contents"
+export OLLAMA_MODELS="$MODELS_DIR"
+export OLLAMA_HOST=127.0.0.1:11434
+export OLLAMA_KEEP_ALIVE=30m
+export OLLAMA_MAX_LOADED_MODELS=1
+export OPENCLAW_STATE_DIR="$STATE_DIR"
+export OPENCLAW_CONFIG_PATH="$STATE_DIR/openclaw.json"
+export OPENCLAW_GATEWAY_PASSWORD="${OPENCLAW_PASSWORD:-}"
+export PATH="/home/runner/.openclaw-cli/bin:$PATH"
+
+exec 9>"$LOCK"
+flock -n 9 || { echo "已有 openclaw_boot 在跑，退出"; exit 0; }
+: > "$BOOT_LOG"
+log() { echo "[oc $(date -u +%FT%TZ)] $*" | tee -a "$BOOT_LOG"; }
+log "boot start run=$RUN_ID model=$OC_MODEL ctx=$OC_NUM_CTX"
+
+http_code() { curl -sS -o /dev/null -w '%{http_code}' --max-time 8 "$1" 2>/dev/null || echo 000; }
+alive() { pgrep -f "$1" >/dev/null 2>&1; }
+
+# ---------- 0. 目录与属主（保险箱按 root 解回，必须交还给运行用户） ----------
+sudo -n mkdir -p "$STATE_DIR" "$STATE_DIR/workspace" "$MODELS_DIR" 2>/dev/null || true
+sudo -n chown -R "$USER_NAME":"$(id -gn)" /var/lib/openclaw "$MODELS_DIR" 2>/dev/null || true
+chmod 700 "$STATE_DIR" 2>/dev/null || true
+
+# ---------- 1. persist.py 备用（写状态文件用） ----------
+if [ ! -s "$PERSIST" ]; then
+  curl -fsS "${A[@]}" "$BASE/scripts/persist.py?ref=main" -o "$PERSIST" 2>/dev/null || true
+fi
+persist() {
+  [ -s "$PERSIST" ] || return 0
+  GH_TOKEN="${GH_TOKEN:-}" GITHUB_REPOSITORY="$REPO" BRANCH="$BRANCH" \
+    python3 "$PERSIST" "$1" "$2" 2>/dev/null || true
+}
+
+# ---------- 2. Ollama ----------
+install_ollama() {
+  if command -v ollama >/dev/null 2>&1; then return 0; fi
+  log "安装 Ollama"
+  if curl -fsSL https://ollama.com/install.sh -o /tmp/ollama_install.sh 2>/dev/null; then
+    sudo -n sh /tmp/ollama_install.sh >/tmp/ollama_install.log 2>&1 || true
+  fi
+  if ! command -v ollama >/dev/null 2>&1; then
+    curl -fsSL https://ollama.com/download/ollama-linux-amd64.tgz -o /tmp/ollama.tgz 2>/dev/null || true
+    [ -s /tmp/ollama.tgz ] && sudo -n tar xzf /tmp/ollama.tgz -C /usr/local 2>/dev/null || true
+  fi
+  command -v ollama >/dev/null 2>&1 && log "Ollama 安装完成" || log "Ollama 安装未完成，下轮重试"
+}
+ensure_ollama() {
+  local v
+  v=$(curl -sS --max-time 6 http://127.0.0.1:11434/api/version 2>/dev/null || echo '')
+  if [ -n "$v" ]; then return 0; fi
+  log "拉起 ollama serve"
+  nohup setsid ollama serve </dev/null >"$OLLAMA_LOG" 2>&1 & disown 2>/dev/null || true
+  sleep 4
+}
+ensure_model() {
+  if ollama list 2>/dev/null | grep -q "$OC_MODEL"; then return 0; fi
+  if alive "ollama pull"; then log "模型仍在拉取中"; return 1; fi
+  log "拉取模型 $OC_MODEL（缓存未命中时会自动下载）"
+  nohup setsid bash -c "ollama pull '$OC_MODEL' >>'$PULL_LOG' 2>&1; echo DONE >>'$PULL_LOG'" \
+    </dev/null >/dev/null 2>&1 & disown 2>/dev/null || true
+  return 1
+}
+
+# ---------- 3. OpenClaw CLI ----------
+install_openclaw() {
+  if command -v openclaw >/dev/null 2>&1; then return 0; fi
+  if [ -x /home/runner/.openclaw-cli/bin/openclaw ]; then return 0; fi
+  log "安装 OpenClaw CLI（npm 全局，Node $(node -v 2>/dev/null)）"
+  npm config set prefix /home/runner/.openclaw-cli >/dev/null 2>&1 || true
+  npm i -g openclaw@latest --no-fund --no-audit >/tmp/openclaw_npm.log 2>&1 || \
+    log "npm 安装未完成，下轮重试: $(tail -n 2 /tmp/openclaw_npm.log 2>/dev/null | tr '\n' ' ')"
+  if [ -x /home/runner/.openclaw-cli/bin/openclaw ]; then
+    export PATH="/home/runner/.openclaw-cli/bin:$PATH"; log "OpenClaw CLI 安装完成"
+  fi
+}
+
+# ---------- 4. 网关配置（只写一次，之后用户在 UI 里改的都保留） ----------
+write_config() {
+  if [ -s "$STATE_DIR/openclaw.json" ]; then return 0; fi
+  python3 - "$STATE_DIR/openclaw.json" "$OC_MODEL" "$OC_NUM_CTX" "$SITE_HOST" <<'PY' 2>>"$BOOT_LOG"
+import json, os, sys
+p, model, ctx, host = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4]
+pw = os.environ.get('OPENCLAW_PASSWORD', '')
+cfg = {
+  "gateway": {
+    "port": 18789,
+    "bind": "loopback",
+    "auth": {
+      "mode": "password",
+      "password": pw,
+      "rateLimit": {"maxAttempts": 10, "windowMs": 60000,
+                    "lockoutMs": 300000, "exemptLoopback": True},
+    },
+    "controlUi": {"allowedOrigins": ["https://" + host]},
+  },
+  "models": {
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11434",
+        "apiKey": "ollama-local",
+        "api": "ollama",
+        "timeoutSeconds": 600,
+        "models": [{
+          "id": model, "name": "本地中型模型（大上下文）",
+          "input": ["text"], "contextTokens": ctx, "maxTokens": 4096,
+          "params": {"num_ctx": ctx},
+        }],
+      },
+    },
+  },
+  "agents": {
+    "defaults": {
+      "model": {"primary": "ollama/" + model},
+      "workspace": "/var/lib/openclaw/state/workspace",
+    },
+  },
+}
+os.makedirs(os.path.dirname(p), exist_ok=True)
+open(p, 'w', encoding='utf-8').write(json.dumps(cfg, ensure_ascii=False, indent=2))
+os.chmod(p, 0o600)
+print('config written')
+PY
+  log "已写网关配置（密码只在本机，随加密保险箱持久化）"
+}
+
+ensure_gateway() {
+  local c
+  c=$(http_code "http://127.0.0.1:$GW_PORT/readyz")
+  if [ "$c" = "200" ]; then return 0; fi
+  c=$(http_code "http://127.0.0.1:$GW_PORT/")
+  if [ "$c" = "200" ] || [ "$c" = "401" ]; then return 0; fi
+  log "拉起 OpenClaw Gateway（readyz=$c）"
+  pkill -f "openclaw gateway" 2>/dev/null || true
+  nohup setsid openclaw gateway --port "$GW_PORT" </dev/null >"$GW_LOG" 2>&1 & disown 2>/dev/null || true
+  sleep 6
+}
+
+# ---------- 5. 专用隧道 ----------
+ensure_tunnel() {
+  local url=""
+  if ! alive "cloudflared.*127.0.0.1:$GW_PORT"; then
+    : > "$CF_LOG"
+    nohup setsid cloudflared tunnel --no-autoupdate \
+      --url "http://127.0.0.1:$GW_PORT" --metrics 127.0.0.1:39285 \
+      </dev/null >"$CF_LOG" 2>&1 & disown 2>/dev/null || true
+    log "拉起 OpenClaw 专用隧道"
+  fi
+  for i in $(seq 1 20); do
+    url=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$CF_LOG" 2>/dev/null | head -1)
+    [ -n "$url" ] && break
+    sleep 2
+  done
+  echo "$url"
+}
+
+# ---------- 6. 主 VM 判定：只跟主站当前实际服务的那台机走 ----------
+primary() {
+  local my cur
+  my=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/cf_site.log 2>/dev/null | head -1 || true)
+  cur=$(curl -sS --max-time 12 \
+    "https://raw.githubusercontent.com/$REPO/main/state/services.json?v=$(date +%s)" 2>/dev/null \
+    | python3 -c 'import sys,json;print(json.load(sys.stdin).get("site",""))' 2>/dev/null || true)
+  if [ -n "$my" ] && [ "$my" = "$cur" ]; then echo 1; return; fi
+  if [ -z "$cur" ] && [ -f /tmp/oc_was_primary ]; then echo 1; return; fi
+  echo 0
+}
+
+write_state() {
+  local status="$1" url="$2" model_ok="$3"
+  python3 - "$status" "$url" "$RUN_ID" "$OC_MODEL" "$OC_NUM_CTX" "$model_ok" > /tmp/oc_services.json <<'PY'
+import json, sys, time
+status, url, run, model, ctx, model_ok = sys.argv[1:7]
+print(json.dumps({
+  "status": status,
+  "url": url,
+  "vm_id": run,
+  "model": model,
+  "context_tokens": int(ctx),
+  "model_ready": model_ok == "1",
+  "version": int(time.time() * 1000),
+  "updated_at": time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+  "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道",
+}, ensure_ascii=False, indent=2))
+PY
+  persist /tmp/oc_services.json state/openclaw_services.json
+}
+
+# ---------- 主循环 ----------
+ROUND=0
+LAST_STATE=''
+while true; do
+  ROUND=$((ROUND + 1))
+  install_ollama
+  ensure_ollama
+  MODEL_OK=0
+  if ensure_model; then MODEL_OK=1; fi
+  install_openclaw
+  write_config
+  ensure_gateway
+  GW_OK=0
+  c=$(http_code "http://127.0.0.1:$GW_PORT/readyz")
+  [ "$c" = "200" ] && GW_OK=1
+  if [ "$GW_OK" != "1" ]; then
+    c=$(http_code "http://127.0.0.1:$GW_PORT/")
+    [ "$c" = "200" ] || [ "$c" = "401" ] && GW_OK=1
+  fi
+  URL=$(ensure_tunnel)
+
+  P=$(primary)
+  if [ "$P" = "1" ]; then
+    : > /tmp/oc_was_primary
+    if [ -n "$URL" ] && [ "$GW_OK" = "1" ] && [ "$MODEL_OK" = "1" ]; then
+      ST=ready
+    else
+      ST=switching
+    fi
+    SIG="$ST|$URL|$MODEL_OK|$GW_OK"
+    if [ "$SIG" != "$LAST_STATE" ] || [ $((ROUND % 10)) -eq 0 ]; then
+      write_state "$ST" "$URL" "$MODEL_OK"
+      log "写状态 status=$ST url=${URL:-空} model=$MODEL_OK gw=$GW_OK"
+      LAST_STATE="$SIG"
+    fi
+  else
+    log "本机为预热/旧机，不写状态（等主站切到本台）"
+  fi
+
+  if [ $((ROUND % 10)) -eq 1 ]; then
+    persist "$BOOT_LOG" state/openclaw_boot.log
+  fi
+  sleep 30
+done
