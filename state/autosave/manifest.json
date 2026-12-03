@@ -1,21 +1,22 @@
 {
-  "id": "snap_20261203T231939Z_765616",
+  "id": "snap_20261203T233033Z_765616",
   "session_id": "47224765616",
-  "created_at": "20261203T231939Z",
+  "created_at": "20261203T233033Z",
   "vault": "ok",
   "interval_sec": "random:180-600",
-  "fingerprint": "a372dfdff0796689c8a993fb3b3eab4fd7fcc92eaa09db0b99d758ed416f8d51|499b98cde97bcf7f",
-  "bytes": 3310261,
+  "fingerprint": "3020f15a28475a170de8ae2bb7c9a1392f494efa153fcd201af01cfee4a3c0d3|499b98cde97bcf7f",
+  "bytes": 3310322,
   "parts": 1,
   "chunk": 4194304,
-  "part_prefix": "state/autosave/snap_20261203T231939Z_765616/part_",
-  "file_count": 719,
-  "total_bytes": 36386831,
+  "part_prefix": "state/autosave/snap_20261203T233033Z_765616/part_",
+  "file_count": 720,
+  "total_bytes": 36411711,
   "small_files": [
     "home/runner/.bash_profile",
     "home/runner/.bashrc",
     "home/runner/.docker/config.json",
     "home/runner/.ollama/id_ed25519",
+    "home/runner/.openclaw-cli/bin/openclaw",
     "home/runner/.profile",
     "opt/volume-initializer/initialize-volume.sh",
     "usr/local/bin/LICENSE.txt",
@@ -410,8 +411,7 @@
     "etc/php/8.5/mods-available/ctype.ini",
     "etc/php/8.5/mods-available/curl.ini",
     "etc/php/8.5/mods-available/dba.ini",
-    "etc/php/8.5/mods-available/dom.ini",
-    "etc/php/8.5/mods-available/enchant.ini"
+    "etc/php/8.5/mods-available/dom.ini"
   ],
   "watch_dirs": [
     "/home/runner",
@@ -2121,7 +2121,7 @@
     "docker_images": "ghcr.io/github/gh-aw-mcpg:latest\nghcr.io/dependabot/dependabot-updater-core:latest\nghcr.io/github/gh-aw-firewall/squid:latest\nghcr.io/github/gh-aw-firewall/agent:latest\nghcr.io/github/gh-aw-firewall/api-proxy:latest\nghcr.io/github/github-mcp-server:latest\n",
     "docker_ps": "",
     "crontab": "(Command '['bash', '-c', 'crontab -l 2>/dev/null']' returned )",
-    "ports": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                                                                                              \nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=19417,fd=3),(\"systemd\",pid=1,fd=172))                                                                            \nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=19505,fd=5),(\"nginx\",pid=19503,fd=5),(\"nginx\",pid=19502,fd=5),(\"nginx\",pid=19501,fd=5),(\"nginx\",pid=19388,fd=5))\nLISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=227,fd=19))                                                                                           \nLISTEN 0      4096       127.0.0.1:39281      0.0.0.0:*    users:((\"cloudflared\",pid=19765,fd=10))                                                                                             \nLISTEN 0      4096       127.0.0.1:39283      0.0.0.0:*    users:((\"cloudflared\",pid=19826,fd=11))                                                                                             \nLISTEN 0      4096       127.0.0.1:39285      0.0.0.0:*    users:((\"cloudflared\",pid=20380,fd=11))                                                                                             \nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=227,fd=17))                                                                                           \nLISTEN 0      5          127.0.0.1:8088       0.0.0.0:*    users:((\"python3\",pid=19889,fd=4))                                                                                                  \nLISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*    users:((\"ollama\",pid=20091,fd=4))                                                                                                   \nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=19417,fd=4),(\"systemd\",pid=1,fd=173))                                                                            \nLISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=19505,fd=6),(\"nginx\",pid=19503,fd=6),(\"nginx\",pid=19502,fd=6),(\"nginx\",pid=19501,fd=6),(\"nginx\",pid=19388,fd=6))\n",
+    "ports": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                                                                                              \nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=19417,fd=3),(\"systemd\",pid=1,fd=172))                                                                            \nLISTEN 0      511          0.0.0.0:80         0.0.0.0:*    users:((\"nginx\",pid=19505,fd=5),(\"nginx\",pid=19503,fd=5),(\"nginx\",pid=19502,fd=5),(\"nginx\",pid=19501,fd=5),(\"nginx\",pid=19388,fd=5))\nLISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=227,fd=19))                                                                                           \nLISTEN 0      4096       127.0.0.1:39281      0.0.0.0:*    users:((\"cloudflared\",pid=19765,fd=10))                                                                                             \nLISTEN 0      4096       127.0.0.1:39283      0.0.0.0:*    users:((\"cloudflared\",pid=19826,fd=11))                                                                                             \nLISTEN 0      4096       127.0.0.1:39285      0.0.0.0:*    users:((\"cloudflared\",pid=20380,fd=11))                                                                                             \nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=227,fd=17))                                                                                           \nLISTEN 0      5          127.0.0.1:8088       0.0.0.0:*    users:((\"python3\",pid=19889,fd=4))                                                                                                  \nLISTEN 0      511        127.0.0.1:18789      0.0.0.0:*    users:((\"MainThread\",pid=21645,fd=100))                                                                                             \nLISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*    users:((\"ollama\",pid=20091,fd=4))                                                                                                   \nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=19417,fd=4),(\"systemd\",pid=1,fd=173))                                                                            \nLISTEN 0      511             [::]:80            [::]:*    users:((\"nginx\",pid=19505,fd=6),(\"nginx\",pid=19503,fd=6),(\"nginx\",pid=19502,fd=6),(\"nginx\",pid=19501,fd=6),(\"nginx\",pid=19388,fd=6))\nLISTEN 0      511            [::1]:18789         [::]:*    users:((\"MainThread\",pid=21645,fd=101))                                                                                             \n",
     "kernel": "Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux\n"
   },
   "note": "全自动：内容变化才提交；接力后 restore.sh 自动解回"
