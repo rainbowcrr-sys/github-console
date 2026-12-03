@@ -1,23 +1,52 @@
-=== BIL IMG CHECK 2026-12-03T12:50:28Z ===
-HTML_BYTES=135805
+=== BIL IMG CHECK 2026-12-03T12:53:27Z ===
+HTML_BYTES=134594
 ASSET_TOKENS=44
 ASSET_SAMPLE_LINE=touch-icon" href="https://bil.rainbowcrrsys.de5.net/__bil__/asset?u=aHR0cHM6Ly9pMC5oZHNsYi5jb20vYmZzL3N0YXRp 
-UNIQUE_TOKENS=6
-IMG1 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+TOKENS_TESTED=20
+IMG1 CODE=200 BYTES=40766 CT=content-type: image/png 
 IMG1 ORIG=https://i0.hdslb.com/bfs/static/jinkela/long/images/512.png
-IMG2 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG2 CODE=200 BYTES=4286 CT=content-type: image/vnd.microsoft.icon 
 IMG2 ORIG=https://i0.hdslb.com/bfs/static/jinkela/long/images/favicon.ico
-IMG3 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG3 CODE=200 BYTES=21444 CT=content-type: application/javascript 
 IMG3 ORIG=https://s1.hdslb.com/bfs/seed/jinkela/short/bmg/register/fallback.js
-IMG4 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG4 CODE=200 BYTES=133973 CT=content-type: application/javascript 
 IMG4 ORIG=https://s1.hdslb.com/bfs/seed/log/report/log-reporter.js
-IMG5 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG5 CODE=200 BYTES=127940 CT=content-type: application/javascript 
 IMG5 ORIG=https://s1.hdslb.com/bfs/seed/jinkela/short/b-mirror/biliMirror.umd.mini.js
-IMG6 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8 
+IMG6 CODE=200 BYTES=392993 CT=content-type: text/css; charset=utf-8 
 IMG6 ORIG=https://s1.hdslb.com/bfs/static/shanks/laputa-home/assets/index-3819d1dc.css
-IMG_TOTAL=6
-IMG_OK_COUNT=0
-IMG_HEAD_SAMPLE= 3c 21 44 4f 43 54 59 50 
+IMG7 CODE=200 BYTES=21488 CT=content-type: image/avif 
+IMG7 ORIG=https://i0.hdslb.com/bfs/app/58a4e1f9a4ad2fc524858e317a8b3e0c4c34f512.jpg@3840w_360h_1c.avif
+IMG8 CODE=200 BYTES=30910 CT=content-type: image/webp 
+IMG8 ORIG=https://i0.hdslb.com/bfs/app/58a4e1f9a4ad2fc524858e317a8b3e0c4c34f512.jpg@3840w_360h_1c.webp
+IMG9 CODE=200 BYTES=46693 CT=content-type: image/jpeg 
+IMG9 ORIG=https://i0.hdslb.com/bfs/app/58a4e1f9a4ad2fc524858e317a8b3e0c4c34f512.jpg@3840w_360h_1c
+IMG10 CODE=200 BYTES=17027 CT=content-type: image/avif 
+IMG10 ORIG=https://i2.hdslb.com/bfs/archive/48cf7ac2ea810fa55f8ee27a2c977ad74a4f3f6d.jpg@672w_378h_1c_!web-home-common-cover.avif
+IMG11 CODE=200 BYTES=29692 CT=content-type: image/webp 
+IMG11 ORIG=https://i2.hdslb.com/bfs/archive/48cf7ac2ea810fa55f8ee27a2c977ad74a4f3f6d.jpg@672w_378h_1c_!web-home-common-cover.webp
+IMG12 CODE=200 BYTES=44588 CT=content-type: image/jpeg 
+IMG12 ORIG=https://i2.hdslb.com/bfs/archive/48cf7ac2ea810fa55f8ee27a2c977ad74a4f3f6d.jpg@672w_378h_1c_!web-home-common-cover
+IMG13 CODE=200 BYTES=16143 CT=content-type: image/avif 
+IMG13 ORIG=https://i1.hdslb.com/bfs/archive/fac2483445446dc4296490e8fa52423ad0d86ec5.jpg@672w_378h_1c_!web-home-common-cover.avif
+IMG14 CODE=200 BYTES=28456 CT=content-type: image/webp 
+IMG14 ORIG=https://i1.hdslb.com/bfs/archive/fac2483445446dc4296490e8fa52423ad0d86ec5.jpg@672w_378h_1c_!web-home-common-cover.webp
+IMG15 CODE=200 BYTES=41800 CT=content-type: image/jpeg 
+IMG15 ORIG=https://i1.hdslb.com/bfs/archive/fac2483445446dc4296490e8fa52423ad0d86ec5.jpg@672w_378h_1c_!web-home-common-cover
+IMG16 CODE=200 BYTES=10662 CT=content-type: image/avif 
+IMG16 ORIG=https://i0.hdslb.com/bfs/archive/85d77aaa86e2a7242ed23c21957a359faff87b55.jpg@672w_378h_1c_!web-home-common-cover.avif
+IMG17 CODE=200 BYTES=14486 CT=content-type: image/webp 
+IMG17 ORIG=https://i0.hdslb.com/bfs/archive/85d77aaa86e2a7242ed23c21957a359faff87b55.jpg@672w_378h_1c_!web-home-common-cover.webp
+IMG18 CODE=200 BYTES=26726 CT=content-type: image/jpeg 
+IMG18 ORIG=https://i0.hdslb.com/bfs/archive/85d77aaa86e2a7242ed23c21957a359faff87b55.jpg@672w_378h_1c_!web-home-common-cover
+IMG19 CODE=200 BYTES=15623 CT=content-type: image/avif 
+IMG19 ORIG=https://i1.hdslb.com/bfs/archive/4fb8b3146db5b588f48a3efc947643ec53a7eedc.jpg@672w_378h_1c_!web-home-common-cover.avif
+IMG20 CODE=200 BYTES=23326 CT=content-type: image/webp 
+IMG20 ORIG=https://i1.hdslb.com/bfs/archive/4fb8b3146db5b588f48a3efc947643ec53a7eedc.jpg@672w_378h_1c_!web-home-common-cover.webp
+IMG_TOTAL=20
+IMG_OK_COUNT=16
+IMG_MAGIC= 52 49 46 46 16 5b 00 00 
+ANY_IMAGE_CT=16
 HOME_CSS_LINK=1
 HERO_STATIC_RULE=1
 === BIL_IMG_DONE ===
