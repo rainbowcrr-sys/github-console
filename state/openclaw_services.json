@@ -1,11 +1,11 @@
 {
-  "status": "switching",
+  "status": "ready",
   "url": "https://bills-installed-mia-famous.trycloudflare.com",
   "vm_id": "47224765616",
   "model": "qwen3:8b",
   "context_tokens": 32768,
   "model_ready": true,
-  "version": 1796340044793,
-  "updated_at": "2026-12-03T23:20:44Z",
+  "version": 1796340221299,
+  "updated_at": "2026-12-03T23:23:41Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
