@@ -1,0 +1,25 @@
+=== SYNC STATIC 2026-12-03T22:32:06Z ===
+BUNDLE_BYTES 84268
+UNTAR_RC=0
+DOCS_INDEX=yes
+GUIDE_INDEX=yes
+GUIDE_81=1
+BUILD_SRC=yes
+--- 本机复测 ---
+LOCAL / -> 302
+LOCAL /docs/ -> 200
+LOCAL /guide/ -> 200
+LOCAL /articles -> 200
+LOCAL /discuss -> 200
+LOCAL /login -> 200
+LOCAL /u/admin -> 200
+LOCAL /api/whoami -> 200
+LOCAL /privacy/ -> 200
+LOCAL /sw.js -> 200
+LOGIN_CSSV2=1
+LOGIN_FLUSH=1
+autosave: packing 715 files -> 3.2 MB / 1 parts
+vault: packed 1 dirs / 2056 bytes plain -> 2080 bytes cipher
+AUTOSAVE OK snap_20261203T223209Z_210668 files=715 bytes=3311941 parts=1 commit=fc5ffbd
+SYNC_RC=0
+=== SYNC_STATIC_DONE ===
