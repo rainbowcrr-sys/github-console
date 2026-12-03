@@ -29,8 +29,19 @@ jobs:
       STANDBY_SKIP_RESTORE: '1'
       PANEL_KEY: ${{ secrets.PANEL_KEY }}
       DATA_ENC_KEY: ${{ secrets.DATA_ENC_KEY }}
+      OPENCLAW_USER: ${{ secrets.OPENCLAW_USER }}
+      OPENCLAW_PASSWORD: ${{ secrets.OPENCLAW_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: 复用本地大模型缓存（换 VM 免重下）
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/ollama-models
+          key: ollama-qwen3-8b-v1-${{ runner.os }}
+          restore-keys: |
+            ollama-
+
 
       # 预热全程旧机继续正常服务，不提前显示切换页
       - name: 从仓库解回快照（前台等完成）
