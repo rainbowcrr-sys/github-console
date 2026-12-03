@@ -1,13 +1,13 @@
 {
   "status": "ready",
-  "site": "https://alex-february-davidson-amanda.trycloudflare.com",
-  "io": "https://disclosure-monday-responded-glasses.trycloudflare.com",
+  "site": "https://reveals-roy-convention-ray.trycloudflare.com",
+  "io": "https://mixed-admitted-hence-diagram.trycloudflare.com",
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796259533241,
+  "version": 1796259616591,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-02T23:02:34Z",
+  "updated_at": "2026-12-03T01:00:16Z",
   "ssh": {
     "host": "ujvjp-52-161-59-103.run.pinggy-free.link",
     "port": 42521,
