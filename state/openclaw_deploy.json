@@ -1,13 +1,11 @@
 {
-  "at": "2026-12-03T23:16:28Z",
+  "at": "2026-12-03T23:26:50Z",
   "steps": [
     {
       "name": "upload_openclaw-edge",
-      "http": 400,
-      "success": false,
-      "errors": [
-        "No event handlers were registered. This script does nothing.\n"
-      ]
+      "http": 200,
+      "success": true,
+      "errors": []
     },
     {
       "name": "bind_openclaw.rainbowcrrsys.de5.net",
@@ -19,17 +17,16 @@
     },
     {
       "name": "route_openclaw.rainbowcrrsys.de5.net",
-      "http": 400,
-      "success": false,
-      "errors": [
-        "Cannot configure a route for a Worker which does not exist. Please ensure this Worker exists and try again."
-      ]
+      "http": 200,
+      "success": true,
+      "errors": []
     },
     {
       "name": "dns_openclaw.rainbowcrrsys.de5.net",
       "http": 200,
       "success": true,
-      "errors": []
+      "errors": [],
+      "note": "已存在"
     }
   ],
   "auth_used": "ok",
@@ -50,12 +47,12 @@
   "zone_id": "a982eb1e2711eac5e01dbad248abaf9e",
   "script_bytes": 5021,
   "placeholders_left": 0,
-  "uploaded": false,
+  "uploaded": true,
   "public": {
-    "no_auth_http": 522,
-    "no_auth_body": "error code: 522 ",
-    "with_auth_http": 522,
-    "with_auth_body": "error code: 522 "
+    "no_auth_http": 401,
+    "no_auth_body": "需要账号口令 ",
+    "with_auth_http": 403,
+    "with_auth_body": "{\"error\":{\"message\":\"Proxy client attribution is required. Configure gateway.trustedProxies narrowly and make the proxy overwrite or safely rebuild forwarded client headers.\",\"type\":\"proxy_attribution"
   },
   "ok": false
 }
