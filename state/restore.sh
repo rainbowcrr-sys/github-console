@@ -514,5 +514,27 @@ if [ -s /tmp/expose_panel.sh ]; then
   echo "[6] 已开隧道，入口写入 state/services.json"
 fi
 
+
+# ---------- 7. OpenClaw 自动引导（后台守护，不阻塞主站接力） ----------
+# 换 VM 后：保险箱已把会话/记忆/配置解回原路径，这里把模型、Gateway、
+# 专用隧道重新拉起；只有「当前主 VM」才写状态，边缘 Worker 自动切流量。
+echo "[7] 启动 OpenClaw 守护：模型 / 网关 / 隧道 / 状态"
+sudo -n mkdir -p /var/lib/openclaw/state /home/runner/ollama-models 2>/dev/null || true
+sudo -n chown -R "$(id -un)":"$(id -gn)" /var/lib/openclaw /home/runner/ollama-models 2>/dev/null || true
+curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+     -H "Accept: application/vnd.github.raw" \
+     "https://api.github.com/repos/$REPO/contents/scripts/openclaw_boot.sh?ref=main" \
+     -o /tmp/openclaw_boot.sh 2>/dev/null || true
+if [ -s /tmp/openclaw_boot.sh ]; then
+  setsid env GH_TOKEN="$GH_TOKEN" GITHUB_REPOSITORY="$REPO" BRANCH="${BRANCH:-main}" \
+    GITHUB_RUN_ID="${GITHUB_RUN_ID:-local}" \
+    OPENCLAW_USER="${OPENCLAW_USER:-}" OPENCLAW_PASSWORD="${OPENCLAW_PASSWORD:-}" \
+    OC_MODEL="${OC_MODEL:-qwen3:8b}" OC_NUM_CTX="${OC_NUM_CTX:-32768}" \
+    bash /tmp/openclaw_boot.sh </dev/null >/tmp/openclaw_boot.out 2>&1 & disown 2>/dev/null || true
+  echo "[7] 守护已起（日志 state/openclaw_boot.log）"
+else
+  echo "[7] 守护脚本拉取失败，下次接力自动重试"
+fi
+
 echo "=== restore done $(date -u +%FT%TZ) ==="
 exit 0
