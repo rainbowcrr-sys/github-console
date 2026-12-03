@@ -2,7 +2,20 @@
 declare(strict_types=1);
 /* community/actions.php —— 全部写操作。返回重定向目标或 null。 */
 
-function redirect(string $to): void { header('Location: ' . $to, true, 302); exit; }
+function redirect(string $to): void {
+    /* 文章 / 讨论保存成功：下发一次性标记，让前端清掉「提交中」的草稿。
+       只在详情页匹配时下发；失败路径不会走到这里，草稿得以保留。 */
+    if (preg_match('#^/(a|t)/[A-Za-z0-9_-]+/?$#', $to)) {
+        @setcookie('lc_draft_flush', '1', [
+            'expires'  => time() + 120,
+            'path'     => '/',
+            'secure'   => true,
+            'httponly' => false,
+            'samesite' => 'Lax',
+        ]);
+    }
+    header('Location: ' . $to, true, 302); exit;
+}
 function post_str(string $k, int $max = 0): string {
     $v = trim((string)($_POST[$k] ?? ''));
     if ($max > 0 && mb_strlen($v) > $max) $v = mb_substr($v, 0, $max);
