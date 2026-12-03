@@ -10,3 +10,11 @@
 [oc 2026-12-03T23:20:01Z] 拉起 OpenClaw 专用隧道
 [oc 2026-12-03T23:20:06Z] 写状态 status=switching url=[oc 2026-12-03T23:20:01Z] 拉起 OpenClaw 专用隧道
 https://bills-installed-mia-famous.trycloudflare.com model=0 gw=0
+[oc 2026-12-03T23:20:38Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-03T23:20:46Z] 写状态 status=switching url=https://bills-installed-mia-famous.trycloudflare.com model=1 gw=0
+[oc 2026-12-03T23:21:16Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-03T23:21:52Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-03T23:22:28Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-03T23:23:04Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-03T23:23:42Z] 写状态 status=ready url=https://bills-installed-mia-famous.trycloudflare.com model=1 gw=1
+[oc 2026-12-03T23:25:14Z] 写状态 status=ready url=https://bills-installed-mia-famous.trycloudflare.com model=1 gw=1
