@@ -34,6 +34,15 @@ location ^~ /__bil__/ {
     fastcgi_param HTTP_COOKIE $http_cookie;
     fastcgi_pass unix:/run/php/php-fpm.sock;
 }
+    # v8 官方文档：零依赖 Node 构建器产出的纯静态 dist/
+    location ^~ /docs/ {
+        root /var/www/html;
+        try_files $uri $uri/index.html /docs/404.html;
+    }
+    location = /sw.js {
+        root /var/www/html;
+        add_header Cache-Control "no-cache";
+    }
 
 
 
