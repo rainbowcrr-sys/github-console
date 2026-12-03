@@ -1,0 +1,88 @@
+=== FIX ALL 2026-12-03T12:12:39Z ===
+--- [1/7] 落主站 v4 ---
+  ok community/lib.php (21636 B)
+  ok community/front.php (23294 B)
+  ok community/ui.php (11903 B)
+  ok assets/style.css (43381 B)
+  ok community/store.php (19175 B)
+  ok community/pages.php (29266 B)
+  ok community/bil_gateway.php (6691 B)
+--- [2/7] 语法 ---
+No syntax errors detected in /var/www/html/index.php
+No syntax errors detected in /var/www/html/community/actions.php
+No syntax errors detected in /var/www/html/community/bil_gateway.php
+No syntax errors detected in /var/www/html/community/lib.php
+No syntax errors detected in /var/www/html/community/md.php
+No syntax errors detected in /var/www/html/community/pages.php
+No syntax errors detected in /var/www/html/community/store.php
+No syntax errors detected in /var/www/html/community/ui.php
+PHP_LINT_BAD=0
+GW_LINT=No syntax errors detected in /var/www/html/community/bil_gateway.php
+--- [3/7] md 发布即生成 html（临时文件，测完删） ---
+HTML_GENERATED=yes
+HTML_BYTES=186
+HTML_HAS_H1=yes
+HTML_HAS_STRONG=yes
+HTML_HAS_CODE=yes
+MD_KEPT=yes
+PROBE_CLEANED=yes
+--- [4/7] 登录态链路：页面内种 sid + 请求带 sid ---
+PUB_CODE=200
+PUB_BYTES=133054
+PUB_TITLE=<title>bilibili</title> 
+PUB_BILI=13
+PUB_WAF=0
+PUB_GARBAGE=0
+0
+PUB_SETCOOKIE=set-cookie: rb_bil_sid=1e4ba8acb8f67f89e64350a04dacf3d3; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000 
+PUB_SID_SCRIPT=1
+PUB_SID_EXAMPLE=rb_bil_sid=1e4ba8acb8f67f89e64350a04dacf3d3
+SID_REQ_CODE=200
+SID_JAR_CREATED=yes
+SID_JAR_BYTES=71
+JAR_FILES=17
+JAR_DIR_OWNER=www-data:www-data 700
+--- [5/7] 主站首页 / 个人页 / 零后台链接 ---
+VIS_ref-head=1
+VIS_ref-sub=1
+VIS_ref-stats=1
+VIS_ref-tabs=1
+VIS_ref-tab=1
+VIS_ref-contribute=1
+VIS_ref-section-head=1
+VIS_DEFAULT_OFFICIAL=1
+VIS_NO_WELCOME=0
+VIS_NO_BIG_PUBLISH=0
+VIS_NO_SYS_TEXT=0
+VIS_NO_SYS_TEXT_U=0
+VIS_MORE_SPACING=1
+VIS_MORE_CAP_GAP=1
+VIS_NO_GRADIENT=0
+MAIN_LINK_TOTAL=0
+--- [6/7] 全路径 + 恢复会话 + 零残留 ---
+PUB / -> 200
+PUB /?tab=official -> 200
+PUB /?tab=members -> 200
+PUB /?tab=feed -> 200
+PUB /?tab=discuss -> 200
+PUB /login -> 200
+PUB /register -> 200
+PUB /u/admin -> 200
+PUB /a/new -> 302
+PUB /weekly -> 200
+PUB /search -> 200
+PUB /assets/style.css -> 200
+PUB /assets/md-editor.js -> 200
+PUB /api/weekly.json -> 200
+PUB /_sys/control -> 404
+PUB /community/register.php -> 301
+ADMIN_PANEL=200
+ANON_PANEL=404
+CHK users=1 articles=0 threads=0 boards=4 sessions=0 admin_role=superadmin hash_kept=yes
+--- [7/7] 强制同步 ---
+autosave: packing 556 files -> 3.0 MB / 1 parts
+vault: packed 1 dirs / 4354 bytes plain -> 4384 bytes cipher
+AUTOSAVE OK snap_20261203T121249Z_509459 files=556 bytes=3159925 parts=1 commit=3aebd99
+SYNC_RC=0
+VAULT_DIRS=1
+=== FIX_ALL_DONE ===
