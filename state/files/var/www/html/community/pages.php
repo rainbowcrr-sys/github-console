@@ -600,30 +600,81 @@ function reply_block(string $obj, array $rec): void {
 }
 
 function editor(string $action, string $title, string $body, array $extra): void {
-    /* Rainbowcrr Md Editor —— WPS 文档式版式：产品栏 / ribbon / 大纲 / A4 纸张 / 状态栏 */
+    /* Linux社区 · Markdown 编辑器 v2
+       桌面三栏（大纲 / 纸张 / 工具栏），手机单栏；草稿自动落盘、崩溃可恢复、离开询问。 */
+    $zh = ($GLOBALS['L'] ?? 'zh') === 'zh';
+    $I = $zh ? [
+        'back' => '返回', 'saveDraft' => '存草稿', 'fresh' => '重新写',
+        'restored' => '已恢复上次没发布的内容',
+        'recoverFailed' => '上次提交没完成，内容已帮你找回',
+        'restoredHint' => '不想用了就点「重新写一个」',
+        'saved' => '草稿已保存', 'saving' => '正在保存…',
+        'draftOn' => '草稿保护已开启', 'draftOff' => '尚未输入内容',
+        'discard' => '重新写一个', 'dismiss' => '知道了', 'at' => '保存于',
+        'untitled' => '无标题文档', 'outline' => '大纲', 'empty' => '暂无内容',
+        'leaveTitle' => '要保留这份草稿吗？',
+        'leaveDesc' => '还有内容没发布。保留后，下次打开编辑器会自动恢复；不保留就直接丢弃。',
+        'leaveKeep' => '保留草稿并离开',
+        'leaveDrop' => '不保留，直接离开',
+        'leaveStay' => '继续编辑',
+    ] : [
+        'back' => 'Back', 'saveDraft' => 'Save draft', 'fresh' => 'Start over',
+        'restored' => 'Restored your unpublished draft',
+        'recoverFailed' => 'Last submit did not finish — content recovered',
+        'restoredHint' => 'Use "Start over" if you no longer want it',
+        'saved' => 'Draft saved', 'saving' => 'Saving…',
+        'draftOn' => 'Draft protection on', 'draftOff' => 'Nothing typed yet',
+        'discard' => 'Start over', 'dismiss' => 'Got it', 'at' => 'Saved at',
+        'untitled' => 'Untitled', 'outline' => 'Outline', 'empty' => 'Empty',
+        'leaveTitle' => 'Keep this draft?',
+        'leaveDesc' => 'You have unpublished content. Keep it and it will be restored next time; or discard it.',
+        'leaveKeep' => 'Keep draft & leave',
+        'leaveDrop' => 'Discard & leave',
+        'leaveStay' => 'Keep editing',
+    ];
     $docId = (string)($extra['doc'] ?? 'new');
+    $back  = ($action === '/t/new' || strpos($action, '/t/') === 0) ? '/discuss' : '/articles';
+    $ij = json_encode($I, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
     echo '<div class="md-wrap" id="rme-root" data-doc="' . h($docId) . '"' .
+         ' data-back="' . h($back) . '"' .
          ' data-untitled="' . h(t('md_untitled')) . '"' .
          ' data-outline="' . h(t('md_outline')) . '"' .
          ' data-outline-empty="' . h(t('empty')) . '"' .
-         ' data-saved="' . h(t('md_saved')) . '">';
-    /* 用表单包住全部控件，发布按钮在顶栏也能直接 submit */
+         ' data-i18n="' . h((string)$ij) . '">';
     echo '<form method="post" action="' . h($action) . '" id="rme-form">' .
          ui_hidden('tk', form_token());
 
+    /* ---------- 顶栏 ---------- */
     echo '<div class="md-topbar">';
+    echo '<a class="md-back" href="' . h($back) . '" aria-label="' . h($I['back']) .
+         '">← <span>' . h($I['back']) . '</span></a>';
     echo '<span class="md-product"><i>R</i>' . h(t('md_product')) .
          '<em>Markdown</em></span>';
     echo '<span class="md-topname" id="rme-docname">' .
          h((string)($extra['title'] ?? t('md_untitled'))) . '</span>';
-    echo '<span class="md-topactions"><span class="md-save" id="rme-save">' .
-         h(t('md_saved')) . '</span>';
-    echo '<button type="button" class="gh-btn ghost" data-md="preview">' .
+    echo '<span class="md-save" id="rme-save">' . h($I['draftOff']) . '</span>';
+    echo '<span class="md-topactions">';
+    echo '<button type="button" class="md-btn ghost" data-md="save-draft" title="Ctrl/⌘ + S">' .
+         h($I['saveDraft']) . '</button>';
+    echo '<button type="button" class="md-btn ghost" data-md="fresh">' .
+         h($I['fresh']) . '</button>';
+    echo '<button type="button" class="md-btn ghost" data-md="preview">' .
          h(t('md_preview')) . '</button>';
-    echo '<button type="submit" class="gh-btn" data-md="publish">' .
+    echo '<button type="submit" class="md-btn" data-md="publish">' .
          h(t('md_publish')) . '</button></span></div>';
 
-    /* ribbon：文本 / 段落 / 插入 三组，横向可滚 */
+    /* ---------- 恢复提示条（JS 检测到草稿时显示） ---------- */
+    echo '<div class="draft-bar" id="rme-recover" hidden>' .
+         '<span class="draft-bar-ico">↺</span>' .
+         '<div class="draft-bar-txt"><b id="rme-recover-title"></b>' .
+         '<small id="rme-recover-at"></small></div>' .
+         '<button type="button" class="md-btn ghost" data-md="fresh">' .
+         h($I['discard']) . '</button>' .
+         '<button type="button" class="md-btn ghost" data-md="dismiss">' .
+         h($I['dismiss']) . '</button></div>';
+
+    /* ---------- ribbon：三组，桌面并排 / 手机横向滚动 ---------- */
     echo '<div class="md-ribbon">';
     $groups = [
         ['md_group_text', [
@@ -647,24 +698,26 @@ function editor(string $action, string $title, string $body, array $extra): void
         echo '<div class="md-group"><span class="cap">' . h(t($g[0])) . '</span>';
         foreach ($g[1] as $b) {
             echo '<button type="button" class="md-tool" data-md="' . h($b[1]) .
-                 '" title="' . h(t($b[0])) . '">' . $b[2] . '</button>';
+                 '" title="' . h(t($b[0])) . '" aria-label="' . h(t($b[0])) . '">' .
+                 $b[2] . '</button>';
         }
         echo '</div>';
     }
     echo '</div>';
 
-    /* 手机端编辑 / 预览切换 */
+    /* ---------- 手机端 编辑 / 预览 tab ---------- */
     echo '<div class="md-mobile-tabs" id="rme-mobile-tabs">' .
          '<button type="button" data-mode="edit" class="on">' . h(t('md_edit')) . '</button>' .
          '<button type="button" data-mode="preview">' . h(t('md_preview')) . '</button></div>';
 
-    /* 文档属性（类目 / 官方徽章 / 隐藏字段 / 蜜罐） */
-    echo '<div class="gh-filters" style="margin:10px 16px 0;border-radius:6px">';
+    /* ---------- 文档属性 ---------- */
+    echo '<div class="md-props">';
     foreach (($extra['hidden'] ?? []) as $k => $v) echo ui_hidden($k, $v);
     foreach (($extra['html'] ?? []) as $blk) echo $blk;
     echo ui_honeypot();
-    echo '<span class="gh-hint" style="margin:0">' . h(t('big_note')) . '</span></div>';
+    echo '<span class="md-props-hint">' . h(t('big_note')) . '</span></div>';
 
+    /* ---------- 编辑区 ---------- */
     echo '<div class="md-body"><aside class="md-outline" id="rme-outline"></aside>';
     echo '<div class="md-stage"><div class="md-paper" id="rme-paper">';
     echo '<input class="md-title" name="title" id="rme-title" maxlength="200" required' .
@@ -675,11 +728,30 @@ function editor(string $action, string $title, string $body, array $extra): void
     echo '<div class="md-preview md-body-render md-hidden" id="rme-preview"></div>';
     echo '</div></div></div>';
 
-    echo '<div class="md-status"><span>' . h(t('md_words')) . ' <b id="rme-words">0</b></span>' .
+    /* ---------- 状态栏 ---------- */
+    echo '<div class="md-status"><span>' . h(t('md_words')) .
+         ' <b id="rme-words">0</b></span>' .
          '<span>' . h(t('md_lines')) . ' <b id="rme-lines">0</b></span>' .
          '<span>' . h(t('md_chars')) . ' <b id="rme-chars">0</b></span>' .
-         '<span class="right"><span>Markdown</span><span>' . h(t('md_lang')) . '</span>' .
-         '<span>' . h(t('md_zoom')) . '</span></span></div>';
+         '<span class="md-status-draft" id="rme-draft-state">' . h($I['draftOff']) . '</span>' .
+         '<span class="right"><span>Markdown</span><span>' . h(t('md_lang')) .
+         '</span><span>' . h(t('md_zoom')) . '</span></span></div>';
     echo '</form>';
-    echo '<script src="/assets/md-editor.js"></script></div>';
+
+    /* ---------- 正常退出询问弹层（放在 form 外，避免嵌套提交） ---------- */
+    echo '<div class="draft-modal" id="rme-leave" hidden>' .
+         '<div class="draft-modal-mask" data-md="leave-stay"></div>' .
+         '<div class="draft-modal-card" role="dialog" aria-modal="true" aria-labelledby="rme-leave-t">' .
+         '<h3 id="rme-leave-t">' . h($I['leaveTitle']) . '</h3>' .
+         '<p>' . h($I['leaveDesc']) . '</p>' .
+         '<div class="draft-modal-actions">' .
+         '<button type="button" class="md-btn" data-md="leave-keep">' .
+         h($I['leaveKeep']) . '</button>' .
+         '<button type="button" class="md-btn ghost" data-md="leave-drop">' .
+         h($I['leaveDrop']) . '</button>' .
+         '<button type="button" class="md-btn ghost" data-md="leave-stay">' .
+         h($I['leaveStay']) . '</button>' .
+         '</div></div></div>';
+
+    echo '<script src="/assets/md-editor.js?v=2"></script></div>';
 }

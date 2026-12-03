@@ -25,7 +25,7 @@ function ui_head(string $title, string $active = ''): void {
          '<meta name="viewport" content="width=device-width,initial-scale=1">' .
          '<meta name="color-scheme" content="light dark">' .
          '<title>' . h($title) . ' · ' . h(t('home')) . '</title>' .
-         '<link rel="stylesheet" href="/assets/app.css"></head><body>';
+         '<link rel="stylesheet" href="/assets/app.css?v=2"></head><body>';
     echo '<header class="gh-head"><div class="gh-wrap">';
     echo '<a class="gh-brand" href="/">' . h(t('home')) . '</a>';
     /* 主导航：只留三个高频入口 */
@@ -112,7 +112,18 @@ function ui_foot(): void {
          '<a href="' . h(theme_url()) . '">' . h(t('theme_dark')) . ' / ' .
          h(t('theme_light')) . '</a>' .
          '<a href="/weekly">' . h(t('weekly')) . '</a></div>';
-    echo '</div></footer></body></html>';
+    echo '</div></footer>';
+    /* 文章/讨论保存成功后由 redirect() 下发一次性标记：
+       只清掉「提交中」的草稿，别的草稿一律不动。
+       提交失败 / 断网 / token 过期时没有这个标记，内容保留，下次自动找回。 */
+    echo '<script>(function(){try{' .
+         'if(document.getElementById("rme-root"))return;' .
+         'if(document.cookie.indexOf("lc_draft_flush=1")<0)return;' .
+         'for(var i=localStorage.length-1;i>=0;i--){var k=localStorage.key(i);' .
+         'if(k&&k.indexOf("lc-draft-v2:")===0){var d=JSON.parse(localStorage.getItem(k)||"null");' .
+         'if(d&&d.status==="submitting")localStorage.removeItem(k);}}' .
+         'document.cookie="lc_draft_flush=; Max-Age=0; path=/";' .
+         '}catch(e){}})();</script></body></html>';
 }
 
 function ui_avatar(string $name, int $size = 32): string {
