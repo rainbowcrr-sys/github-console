@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T11:03:49Z",
+  "at": "2026-12-03T14:15:50Z",
   "steps": [
     {
       "name": "site_edge_upload",
@@ -9,8 +9,8 @@
     }
   ],
   "auth_used": "bearer_raw",
-  "script_bytes": 3965,
+  "script_bytes": 3576,
   "uploaded": true,
   "probe_http": 200,
-  "probe_body": "<!doctype html><html lang=\"zh-CN\" data-theme=\"light\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" content=\"light dark\"><title>社区 · 社区</title><link rel=\"stylesheet\" href=\"/assets/style.css\"></head><body><header class=\"gh-head"
+  "probe_body": "<!doctype html><html lang=\"zh-CN\" data-theme=\"light\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><meta name=\"color-scheme\" content=\"light dark\"><title>Linux社区 · Linux社区</title><link rel=\"stylesheet\" href=\"/assets/app.css\"></head><body><header class="
 }
