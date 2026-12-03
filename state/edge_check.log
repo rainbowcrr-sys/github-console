@@ -1,0 +1,11 @@
+=== EDGE CHECK 2026-12-03T14:31:38Z ===
+PUBLIC / -> 302
+PUBLIC /docs/ -> 200
+PUBLIC /guide/ -> 200
+PUBLIC /articles -> 200
+PUBLIC /discuss -> 200
+PUBLIC /u/admin -> 200
+PUBLIC /api/whoami -> 200
+BIL_DOMAIN -> 000
+dns_gone
+=== EDGE_DONE ===
