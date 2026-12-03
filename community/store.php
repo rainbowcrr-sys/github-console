@@ -131,6 +131,21 @@ function art_write(array $a, string $body, bool $history = true): void {
         }
     }
     @file_put_contents($f, $body, LOCK_EX);
+    /* 发布即生成 HTML：Markdown 源与渲染结果同目录并存，源是唯一真源。
+       前台 /a/<id> 直接读这份 .html，不再每次请求重新解析。 */
+    $hf = preg_replace('/\.md$/', '.html', $f);
+    @file_put_contents((string)$hf, md_render($body), LOCK_EX);
+}
+function art_html_file(array $a): string {
+    return preg_replace('/\.md$/', '.html', art_file($a)) ?: '';
+}
+function art_html(array $a): string {
+    $f = art_html_file($a);
+    if (is_file($f)) return (string)file_get_contents($f);
+    /* 旧文章没有 .html（或还原自旧快照）时实时渲染兜底，并顺手补齐 */
+    $out = md_render(art_read($a));
+    if ($out !== '') @file_put_contents($f, $out, LOCK_EX);
+    return $out;
 }
 function art_history(string $id): array {
     $hdir = $GLOBALS['HIST_DIR'] . '/' . $id;
