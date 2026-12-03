@@ -108,9 +108,18 @@ async function handle(request) {
   u.host = t.host;
   var h = new Headers(request.headers);
   h.delete('authorization');                 // 边缘口令不外泄，也不干扰网关自己的口令认证
-  h.set('Host', t.host);                     // 隧道按域名回源
-  h.set('X-Forwarded-Host', u0.host);
+  // 网关要求「代理必须重建客户端归属头」：客户端带的转发头一律剥掉，
+  // 只保留 Cloudflare 边缘注入、无法伪造的客户端 IP，再由可信代理重写。
+  ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-host', 'x-forwarded-port',
+   'x-forwarded-scheme', 'x-forwarded-user', 'x-real-ip', 'forwarded',
+   'cf-connecting-ip', 'cf-ipcountry', 'cf-ray', 'cf-visitor',
+   'tailscale-user-login', 'tailscale-user-name'].forEach(function (n) { h.delete(n); });
+  var clientIp = request.headers.get('CF-Connecting-IP') ||
+                 (request.cf && request.cf.ip) || '127.0.0.1';
+  h.set('X-Forwarded-For', clientIp);
   h.set('X-Forwarded-Proto', 'https');
+  h.set('X-Forwarded-Host', u0.host);
+  h.set('Host', t.host);                     // 隧道按域名回源
   var init = { method: request.method, headers: h, redirect: 'manual' };
   if (request.method !== 'GET' && request.method !== 'HEAD') init.body = request.body;
 
