@@ -1,4 +1,4 @@
-=== FINAL V6 2026-12-03T12:46:15Z ===
+=== FINAL V6 2026-12-03T12:46:14Z ===
 --- [1/7] 落文件 ---
   OK community/lib.php (21601 B)
   OK assets/site.css (64845 B)
@@ -25,16 +25,13 @@ CSS_FONT_STACK=2
 CSS_NO_GRADIENT=0
 --- [3/7] bil 首页 + 图片代理实测 ---
 BIL_CODE=200
-BIL_BYTES=136371
+BIL_BYTES=136492
 BIL_TITLE=<title>bilibili</title> 
 BIL_WAF=0
-BIL_ASSET_URLS=44
-BIL_RAW_HDSLB=1
-IMG1 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8
-IMG2 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8
-IMG3 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8
-IMG_IS_IMAGE=0
-BIL_SETCOOKIE=set-cookie: rb_bil_sid=ad092a7232e280f4777cdd5fb41dbb44; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000 
+BIL_ASSET_URLS=0
+BIL_RAW_HDSLB=45
+IMG_IS_IMAGE=
+BIL_SETCOOKIE=set-cookie: rb_bil_sid=a271ca992f4a4a16ef71b9c1281bb22b; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000 
 BIL_SID_SCRIPT=1
 --- [4/7] 登录态罐子仍随加密包 ---
 SID_REQ=200
@@ -78,12 +75,12 @@ PUB /assets/md-editor.js -> 200
 PUB /api/weekly.json -> 200
 PUB /_sys/control -> 404
 PUB /community/register.php -> 301
-ADMIN_PANEL=200
+ADMIN_PANEL=404
 ANON_PANEL=404
-CHK users=1 articles=0 threads=0 boards=4 sessions=0 admin_role=superadmin hash_kept=yes
+CHK users=1 articles=0 threads=0 boards=4 sessions=1 admin_role=superadmin hash_kept=yes
 --- [7/7] 强制同步 ---
 autosave: packing 557 files -> 3.0 MB / 1 parts
-vault: packed 1 dirs / 4481 bytes plain -> 4512 bytes cipher
-AUTOSAVE OK snap_20261203T124630Z_783858 files=557 bytes=3172909 parts=1 commit=2de642c
+vault: packed 1 dirs / 3692 bytes plain -> 3712 bytes cipher
+AUTOSAVE OK snap_20261203T124630Z_509459 files=557 bytes=3172905 parts=1 commit=826fd8c
 SYNC_RC=0
 === FINAL_V6_DONE ===
