@@ -1,0 +1,15 @@
+=== RESTORE VERIFY 2026-12-03T15:48:00Z run=47136084982 ===
+LOCAL / -> 302
+LOCAL /docs/ -> 200
+LOCAL /docs/dev/nginx/reverse-proxy/ -> 200
+LOCAL /docs/assets/global.css -> 200
+LOCAL /articles -> 200
+LOCAL /discuss -> 200
+LOCAL /u/admin -> 200
+LOCAL /api/whoami -> 200
+LOCAL /privacy/ -> 200
+LOCAL /sw.js -> 200
+NGINX_DENY_HAS_ARTICLES=0
+0
+NGINX_DOCS_BLOCK=1
+=== RESTORE_VERIFY_DONE ===
