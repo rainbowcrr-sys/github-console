@@ -412,6 +412,47 @@ done
 sudo -n chown -R www-data:www-data /var/www/html 2>/dev/null || true
 echo "[4.9] 同步完成"
 
+# [4.9] 验证编辑器 v2 已落地，并把结果写回仓库（接力后可核对）
+{
+  echo "=== EDITOR VERIFY $(date -u +%FT%TZ) run=${GITHUB_RUN_ID:-local} ==="
+  for f in /var/www/html/community/pages.php /var/www/html/community/ui.php \
+           /var/www/html/community/actions.php /var/www/html/assets/app.css \
+           /var/www/html/assets/md-editor.js; do
+    echo "FILE $(basename $f) bytes=$(wc -c < $f 2>/dev/null || echo 0)"
+  done
+  echo "PAGES_DATA_I18N=$(grep -c 'data-i18n' /var/www/html/community/pages.php 2>/dev/null || echo 0)"
+  echo "UI_CSS_V2=$(grep -c 'app.css?v=2' /var/www/html/community/ui.php 2>/dev/null || echo 0)"
+  echo "UI_FLUSH=$(grep -c 'lc_draft_flush' /var/www/html/community/ui.php 2>/dev/null || echo 0)"
+  echo "ACT_COOKIE=$(grep -c 'lc_draft_flush' /var/www/html/community/actions.php 2>/dev/null || echo 0)"
+  echo "JS_DRAFT=$(grep -c 'lc-draft-v2:' /var/www/html/assets/md-editor.js 2>/dev/null || echo 0)"
+  echo "CSS_MODAL=$(grep -c 'draft-modal' /var/www/html/assets/app.css 2>/dev/null || echo 0)"
+  BAD=0
+  for f in /var/www/html/index.php /var/www/html/community/*.php; do
+    sudo -n php -l "$f" >/dev/null 2>&1 || BAD=1
+  done
+  echo "PHP_LINT_BAD=$BAD"
+  node --check /var/www/html/assets/md-editor.js >/dev/null 2>&1
+  echo "JS_CHECK_RC=$?"
+  for p in / /docs/ /guide/ /articles /discuss /login /assets/app.css /assets/md-editor.js; do
+    c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 12 \
+        -H 'Host: rainbowcrrsys.de5.net' "http://127.0.0.1$p" 2>/dev/null || echo 000)
+    echo "LOCAL $p -> $c"
+  done
+  LG=$(curl -sS --max-time 12 -H 'Host: rainbowcrrsys.de5.net' http://127.0.0.1/login 2>/dev/null || echo '')
+  echo "LOGIN_CSSV2=$(printf '%s' "$LG" | grep -c 'app.css?v=2' | head -1)"
+  echo "LOGIN_FLUSH=$(printf '%s' "$LG" | grep -c 'lc_draft_flush' | head -1)"
+  echo "=== EDITOR_VERIFY_DONE ==="
+} > /tmp/editor_verify.log 2>&1
+cat /tmp/editor_verify.log
+curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
+     "https://api.github.com/repos/$REPO/contents/scripts/persist.py?ref=main" \
+     -o /tmp/persist_ev.py 2>/dev/null || true
+if [ -s /tmp/persist_ev.py ]; then
+  GH_TOKEN="$GH_TOKEN" GITHUB_REPOSITORY="$REPO" BRANCH=main \
+    python3 /tmp/persist_ev.py /tmp/editor_verify.log state/editor_verify.log 2>/dev/null || true
+fi
+
+
 # ---------- 5. 报告 ----------
 export R_HTTP="$HTTP" R_SRV="$SRV"
 python3 - <<'PY' > state/last_restore.json
