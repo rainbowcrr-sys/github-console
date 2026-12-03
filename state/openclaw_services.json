@@ -1,11 +1,11 @@
 {
   "status": "switching",
-  "url": "",
-  "vm_id": "",
+  "url": "[oc 2026-12-03T23:20:01Z] 拉起 OpenClaw 专用隧道\nhttps://bills-installed-mia-famous.trycloudflare.com",
+  "vm_id": "47224765616",
   "model": "qwen3:8b",
   "context_tokens": 32768,
   "model_ready": false,
-  "version": 1,
-  "updated_at": "2026-12-03T23:09:16Z",
-  "note": "等待第一台 VM 的守护写入真实隧道地址"
+  "version": 1796340005628,
+  "updated_at": "2026-12-03T23:20:05Z",
+  "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
