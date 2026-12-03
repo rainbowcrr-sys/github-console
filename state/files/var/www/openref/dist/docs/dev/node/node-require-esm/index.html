@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>在 CommonJS 里加载 ESM 模块 · Linux社区</title>
+<meta name="description" content="Node 22 起可实验性同步 require() ESM，本文给出迁移判断。">
+<link rel="canonical" href="https://rainbowcrrsys.de5.net/docs/dev/node/node-require-esm/">
+<link rel="stylesheet" href="/docs/assets/global.css?v=v7">
+<link rel="icon" href="/docs/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Linux社区" href="/docs/rss.xml">
+
+</head>
+<body data-page="doc">
+<header class="site-head"><div class="site-head-in">
+  <a class="site-brand" href="/">Linux社区</a>
+  <nav class="site-nav"><a href="/docs/" class="on">官方文档</a><a href="/articles" class="">社区文章</a><a href="/discuss" class="">讨论</a><a href="/weekly" class="">每周推荐</a></nav>
+  <form class="site-search" action="/docs/search/" method="get">
+    <input type="search" name="q" placeholder="搜索文档" aria-label="搜索文档">
+  </form>
+  <div class="site-right">
+    <a class="site-icon" href="/docs/theme.html" title="外观" aria-label="外观">◐</a>
+    <a class="site-icon" href="https://github.com/rainbowcrr-sys/github-console" target="_blank" rel="noopener" title="仓库" aria-label="仓库">⌘</a>
+    <span id="site-account"><a href="/login">登录</a></span>
+  </div>
+</div></header>
+<div class="site-body ">
+    <aside class="site-side"><div class="site-side-in"><div class="side-cap">目录</div><ul class="side-tree"><li class="side-cat"><a href="/docs/c/dev/">开发</a><ul class="side-sub"><li><span class="side-sub-t">Nginx</span><ul class="side-docs"><li><a href="/docs/dev/nginx/reverse-proxy/" class="">Nginx 反向代理与 PHP-FPM 最小可用配置</a></li></ul></li><li><span class="side-sub-t">Node.js</span><ul class="side-docs"><li><a href="/docs/dev/node/zero-dep-build/" class="">零依赖 Node 静态站点构建器</a></li></ul></li></ul></li><li class="side-cat"><a href="/docs/c/ops/">运维</a><ul class="side-sub"><li><span class="side-sub-t">GitHub Actions</span><ul class="side-docs"><li><a href="/docs/ops/github-actions/persistent-runner/" class="">临时 Runner 上的数据持久化与接力</a></li></ul></li></ul></li></ul></div></aside>
+    <main class="site-main"><article class="article"><div class="crumbs"><a href="/docs/">官方文档</a><span>/</span><a href="/docs/c/dev/">开发</a><span>/</span><span>Node.js</span></div><h1>在 CommonJS 里加载 ESM 模块</h1><div class="doc-meta"><span>2026-11-28</span><span>rainbowcrr-sys</span><span class="label official">官方</span></div><div class="version-bar"><div class="version-bar-t">版本时间线 · 点选只换正文，地址栏不变</div><div class="version-list"><button type="button" data-v="0" class="">Node 20</button><button type="button" data-v="1" class="on">Node 22</button></div></div><div class="version-pane " id="vp-0"><div class="md-body"><h2 id="h-结论" class="md-h">结论<a class="md-anchor" href="#h-结论" aria-label="锚点">#</a></h2>
+<p>Node 20 里 <code>require()</code> 一个纯 ESM 包会抛 <code>ERR_REQUIRE_ESM</code>。唯一稳定做法是动态 <code>import()</code>。</p>
+<pre class="md-pre" data-lang="js"><code>// cjs 文件
+async function main() {
+  const { readFile } = await import(&#39;node:fs/promises&#39;);
+  const mod = await import(&#39;./esm-only.mjs&#39;);
+  mod.run(await readFile(&#39;./data.txt&#39;, &#39;utf8&#39;));
+}
+main();</code></pre>
+<div class="md-admonition md-warn"><div class="md-adm-t">不能同步</div><p><code>import()</code> 返回 Promise，调用点必须在 async 上下文里。想包一层同步函数会让顶层初始化顺序变得很难推理。</p></div>
+<h2 id="h-兼容写法" class="md-h">兼容写法<a class="md-anchor" href="#h-兼容写法" aria-label="锚点">#</a></h2>
+<ul class="md-list"><li>把入口改成 <code>.mjs</code></li><li>或在 <code>package.json</code> 加 <code>&quot;type&quot;: &quot;module&quot;</code></li><li>或给依赖锁定同时提供 CJS 出口的旧版本</li></ul></div></div><div class="version-pane on" id="vp-1"><div class="md-body"><h2 id="h-变化" class="md-h">变化<a class="md-anchor" href="#h-变化" aria-label="锚点">#</a></h2>
+<p>Node 22.12 起，对<strong>没有顶层 await</strong> 的 ESM 模块，<code>require()</code> 可以同步返回命名空间对象，不再需要 <code>--experimental-require-module</code>。</p>
+<pre class="md-pre" data-lang="js"><code>// Node 22.12+，同步可用
+const mod = require(&#39;./esm-only.mjs&#39;);
+mod.run();</code></pre>
+<h2 id="h-仍然要留-import-的情况" class="md-h">仍然要留 import() 的情况<a class="md-anchor" href="#h-仍然要留-import-的情况" aria-label="锚点">#</a></h2>
+<div class="md-table-wrap"><table><thead><tr><th>条件</th><th>选择</th></tr></thead><tbody><tr><td>模块含顶层 await</td><td>必须 <code>import()</code></td></tr><tr><td>需要兼容 Node 20</td><td>必须 <code>import()</code></td></tr><tr><td>纯同步、锁 Node 22.12+</td><td>可以 <code>require()</code></td></tr></tbody></table></div>
+<div class="md-admonition md-tip"><div class="md-adm-t">判断依据</div><p>先 <code>node -p &quot;process.version&quot;</code>，再决定用哪套写法。别在库代码里假设调用方的 Node 版本。</p></div>
+<h2 id="h-迁移清单" class="md-h">迁移清单<a class="md-anchor" href="#h-迁移清单" aria-label="锚点">#</a></h2>
+<ul class="md-list md-task"><li class="md-task-item"><input type="checkbox" disabled checked> 确认部署环境 ≥ 22.12</li><li class="md-task-item"><input type="checkbox" disabled checked> 检查依赖树里是否有顶层 await</li><li class="md-task-item"><input type="checkbox" disabled> 移除不再需要的 async 包装</li><li class="md-task-item"><input type="checkbox" disabled> 更新 CI 矩阵，删掉 20.x 之外的兜底分支</li></ul></div></div></article><div class="doc-actions" data-doc-id="doc_dev/node/node-require-esm" data-doc-title="在 CommonJS 里加载 ESM 模块" data-doc-url="/docs/dev/node/node-require-esm/">
+  <button type="button" class="da-btn" id="fav-btn" aria-pressed="false">
+    <span class="da-ico">☆</span><span id="fav-text">收藏</span>
+  </button>
+  <button type="button" class="da-btn" id="quote-btn">
+    <span class="da-ico">❝</span>引用到讨论
+  </button>
+  <span class="da-note">官方文档为只读参考，不开放评论、点赞与 Star。</span>
+</div>
+<div id="quote-box" class="quote-box" hidden>
+  <div class="quote-box-t">引用片段</div>
+  <textarea id="quote-text" rows="3" readonly></textarea>
+  <div class="quote-box-row"><button type="button" class="da-btn" id="quote-copy">复制</button>
+  <a class="da-btn" href="/discuss">去讨论区</a>
+  <button type="button" class="da-btn ghost" id="quote-close">关闭</button></div>
+</div></main>
+    <aside class="site-toc"><div class="site-toc-in"><div class="toc-cap">本页目录</div><ul class="toc-list"><li class="lv2"><a href="#h-变化">变化</a></li><li class="lv2"><a href="#h-仍然要留-import-的情况">仍然要留 import() 的情况</a></li><li class="lv2"><a href="#h-迁移清单">迁移清单</a></li></ul></div></aside>
+  </div>
+<footer class="site-foot"><div class="site-foot-in">
+    <div><h4>官方文档</h4>
+      <a href="/docs/">首页</a><a href="/docs/latest/">最新</a>
+      <a href="/docs/categories/">分类</a><a href="/docs/tags/">标签</a></div>
+    <div><h4>社区</h4>
+      <a href="/articles">社区文章</a><a href="/discuss">讨论</a>
+      <a href="/weekly">每周推荐</a><a href="/a/new">写文章</a></div>
+    <div><h4>账号</h4>
+      <a href="/login">登录</a><a href="/register">注册</a>
+      <a href="/u/admin">个人页</a><a href="/star">我的收藏</a></div>
+    <div><h4>订阅</h4>
+      <a href="/docs/rss.xml">RSS</a><a href="/docs/opml.xml">OPML</a>
+      <a href="/docs/llms.txt">llms.txt</a><a href="/docs/sitemap.xml">Sitemap</a></div>
+  </div></footer>
+<script src="/docs/assets/app.js?v=v7" defer></script>
+<script src="/docs/assets/search.js?v=v7" defer></script>
+<script src="/docs/assets/cache.js?v=v7" defer></script>
+<script src="/docs/assets/version.js?v=v7" defer></script>
+</body></html>

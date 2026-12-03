@@ -350,9 +350,8 @@ function page_register(): void {
 }
 
 function page_profile(string $name): void {
-    global $ME, $USERS_F, $ADMINS_F;
+    global $ME, $USERS_F;
     $u = D($USERS_F);
-    /* /u/旧名 301 到新名，保留 45 天 */
     if (!isset($u[$name])) {
         foreach ($u as $cur => $v) {
             foreach ($v['alias'] ?? [] as $al) {
@@ -364,31 +363,34 @@ function page_profile(string $name): void {
         page_404(); return;
     }
     $rec = $u[$name];
-    $isAdm = is_admin($name);
     ui_head($name, '');
     $fo = D($GLOBALS['FOLLOWS_F']); $fr = D($GLOBALS['FRIENDS_F']);
     $followers = 0; $following = 0; $friends = 0;
-    foreach ($fo as $k => $v) { [$a,$b] = explode('|',$k,2);
-        if ($b === $name) $followers++; if ($a === $name) $following++; }
-    foreach ($fr as $k => $v) if (str_starts_with($k,'f|')) { [$a,$b] = explode('|',substr($k,2),2);
-        if ($a === $name || $b === $name) $friends++; }
+    foreach ($fo as $k => $v) { [$x,$y] = explode('|',$k,2);
+        if ($y === $name) $followers++; if ($x === $name) $following++; }
+    foreach ($fr as $k => $v) if (str_starts_with($k,'f|')) {
+        [$x,$y] = explode('|',substr($k,2),2);
+        if ($x === $name || $y === $name) $friends++;
+    }
 
-    /* GitHub 式个人头：纯白卡、无渐变、按钮不换行，彻底消掉穿模 */
-    echo '<div class="gh-hero"><div class="gh-hero-in">' . ui_avatar($name, 64) .
-         '<div class="gh-hero-txt"><h1>' . h($name);
-    if ($rec['banned'] ?? false) echo '<span class="gh-badge red">' . h(t('banned')) . '</span>';
-    echo '</h1>';
-    echo '<p class="gh-hint">' . h((string)($rec['bio'] ?? '')) . '</p>';
-    /* 时间缺失显示 —，绝不出现 1970-01-01 */
-    echo '<p class="gh-hint">' . h(t('joined')) . ' ' . h(fmt_date($rec['at'] ?? 0)) . '</p>';
+    /* 明确两栏：左头像卡，右内容。不依赖任何隐式 float / grid 自动排布。 */
+    echo '<div class="profile"><aside class="profile-side">';
+    echo '<div class="profile-card"><div class="profile-ava">' . ui_avatar($name, 72) . '</div>';
+    echo '<h1 class="profile-name">' . h($name) . '</h1>';
+    if ($rec['banned'] ?? false) echo '<span class="label">已封禁</span>';
+    if ($rec['bio'] ?? '') echo '<p class="profile-bio">' . h((string)$rec['bio']) . '</p>';
+    echo '<p class="profile-joined">' . h(t('joined')) . ' ' . h(fmt_date($rec['at'] ?? 0)) . '</p>';
+    echo '<div class="profile-nums">';
+    foreach ([[t('followers'),$followers],[t('following'),$following],
+              [t('friends'),$friends]] as $q)
+        echo '<a href="#"><b>' . (int)$q[1] . '</b> ' . h($q[0]) . '</a>';
     echo '</div>';
-    echo '<div class="gh-hero-actions">';
-    /* 个人页不给任何后台入口、不写后台路径；管理员前台与普通用户完全一致 */
     if ($ME !== null && $ME !== $name) {
+        echo '<div class="profile-actions">';
         $fs = is_following($name) ? 'off' : 'on';
         echo '<form method="post" action="/act/follow">' . ui_hidden('tk', form_token()) .
              ui_hidden('to', $name) . ui_honeypot() .
-             '<button class="gh-btn ghost">' . h($fs === 'on' ? t('follow') : t('cancel')) . '</button></form>';
+             '<button class="gh-btn">' . h($fs === 'on' ? t('follow') : t('cancel')) . '</button></form>';
         $st = friend_state($name);
         $fbtn = ['none'=>t('friend_req'), 'sent'=>t('friend_sent'),
                  'pending'=>t('friend_accept'), 'friend'=>t('friends')][$st];
@@ -396,82 +398,146 @@ function page_profile(string $name): void {
         echo '<form method="post" action="/act/friend">' . ui_hidden('tk', form_token()) .
              ui_hidden('to', $name) . ui_hidden('do', $fdo) . ui_honeypot() .
              '<button class="gh-btn ghost">' . h($fbtn) . '</button></form>';
-        if (is_mutual($ME, $name)) echo '<span class="gh-badge">' . h(t('mutual')) . '</span>';
+        echo '</div>';
     }
-    echo '</div></div><div class="gh-stats-row">';
-    echo '<span>' . h(t('articles')) . ' <b>' . count(art_index()) . '</b></span>';
-    echo '<span>' . h(t('discuss')) . ' <b>' . count(th_index()) . '</b></span>';
-    echo '<span>' . h(t('followers')) . ' <b>' . $followers . '</b></span>';
-    echo '<span>' . h(t('friends')) . ' <b>' . $friends . '</b></span>';
-    echo '</div></div>';
-    /* 贡献格（纯 CSS，按内容日期确定性点亮，不伪造数据） */
+    echo '</div></aside><div class="profile-main">';
+
+    echo '<nav class="profile-tabs">';
+    foreach (['#overview'=>t('profile'),'#myarticles'=>t('my_articles'),
+              '#mythreads'=>t('my_threads'),'#mystar'=>t('my_star'),
+              '#settings'=>t('settings')] as $href=>$label)
+        echo '<a href="' . $href . '"' . ($href==='#overview'?' class="on"':'') . '>' . h($label) . '</a>';
+    echo '</nav>';
+
     $acts = [];
-    foreach (array_merge(art_index(), th_index()) as $x) {
+    foreach (array_merge(art_index(), th_index()) as $x)
         if (($x['by'] ?? '') === $name) $acts[(int)($x['at'] ?? 0)] = true;
-    }
-    echo '<div class="gh-mini-tabs"><a class="on" href="#overview">' . h(t('profile')) . '</a>' .
-         '<a href="#myarticles">' . h(t('my_articles')) . '</a>' .
-         '<a href="#mythreads">' . h(t('my_threads')) . '</a>' .
-         '<a href="#mystar">' . h(t('my_star')) . '</a>' .
-         '<a href="#settings">' . h(t('settings')) . '</a></div>';
-    echo '<div class="gh-contrib" id="overview">';
+    echo '<div class="box" id="overview"><div class="box-head"><h2>' . h(t('profile')) . '</h2></div>' .
+         '<div class="box-body"><div class="gh-contrib">';
     for ($i = 0; $i < 126; $i++) {
-        $lv = '';
-        $day = time() - (125 - $i) * 86400;
-        $k = gmdate('Y-m-d', $day);
-        foreach (array_keys($acts) as $ts) {
+        $lv = ''; $day = time() - (125 - $i) * 86400; $k = gmdate('Y-m-d', $day);
+        foreach (array_keys($acts) as $ts)
             if ($ts > 0 && gmdate('Y-m-d', $ts) === $k) { $lv = ' l' . (1 + ($i % 4)); break; }
-        }
         echo '<i class="' . $lv . '" title="' . h($k) . '"></i>';
     }
-    echo '</div>';
-    echo '<div class="gh-two"><section><h2>' . h(t('my_articles')) . '</h2>';
-    $n = 0;
+    echo '</div></div></div>';
+
+    function pf_box(string $id, string $title): void { echo '<div class="box" id="' . $id .
+        '"><div class="box-head"><h2>' . h($title) . '</h2></div><div class="box-body">'; }
+    function pf_end(): void { echo '</div></div>'; }
+
+    pf_box('myarticles', t('my_articles')); $n = 0;
     foreach (art_index() as $a) if ($a['by'] === $name && (!($a['deleted']??0) || $ME === $name || is_admin())) {
-        ui_card(article_card($a)); $n++;
+        echo '<div class="pf-row"><a href="/a/' . h($a['id']) . '">' . h((string)$a['title']) . '</a>' .
+             '<span>' . h(fmt_date($a['at'] ?? 0)) . '</span></div>'; $n++;
     }
-    if (!$n) echo '<p class="gh-hint">' . h(t('empty')) . '</p>';
-    echo '</section><section><h2>' . h(t('my_threads')) . '</h2>';
-    $n = 0;
+    if (!$n) echo '<p class="gh-hint">' . h(t('empty')) . '</p>'; pf_end();
+
+    pf_box('mythreads', t('my_threads')); $n = 0;
     foreach (th_index() as $x) if ($x['by'] === $name && (!($x['deleted']??0) || $ME === $name || is_admin())) {
-        ui_card(thread_card($x)); $n++;
+        echo '<div class="pf-row"><a href="/t/' . h($x['id']) . '">' . h((string)$x['title']) . '</a>' .
+             '<span>' . h(fmt_date($x['at'] ?? 0)) . '</span></div>'; $n++;
     }
-    if (!$n) echo '<p class="gh-hint">' . h(t('empty')) . '</p>';
-    echo '</section></div>';
-    echo '<section><h2>' . h(t('my_star')) . '</h2>';
-    $st = D($GLOBALS['STARS_F']); $n = 0;
-    foreach ($st as $k => $v) if (str_starts_with($k, $name . '|')) {
+    if (!$n) echo '<p class="gh-hint">' . h(t('empty')) . '</p>'; pf_end();
+
+    pf_box('mystar', t('my_star')); $n = 0;
+    foreach (D($GLOBALS['STARS_F']) as $k => $v) if (str_starts_with($k, $name . '|')) {
         $obj = substr($k, strlen($name) + 1); $rec2 = obj_rec($obj);
         if ($rec2 && !($rec2['deleted']??0)) {
-            ui_card(['title'=>(string)($rec2['title'] ?? ('#' . ($rec2['n'] ?? ''))),
-                     'link'=>obj_link($obj), 'by'=>(string)($rec2['by']??''),
-                     'at'=>fmt_time($rec2['at'] ?? 0),
-                     'excerpt'=>'', 'star'=>(int)($rec2['star']??0),
-                     'like'=>(int)($rec2['like']??0), 'views'=>0, 'replies'=>0]); $n++;
+            echo '<div class="pf-row"><a href="' . h(obj_link($obj)) . '">' .
+                 h((string)($rec2['title'] ?? '#')) . '</a></div>'; $n++;
         }
     }
-    if (!$n) echo '<p class="gh-hint">' . h(t('empty')) . '</p>';
-    echo '</section><section><h2>' . h(t('recent_likes')) . '</h2>';
-    $liked = [];
-    foreach (art_index() as $id => $a) if ($a['by'] === $name && !($a['deleted']??0))
-        $liked[] = ['c'=>article_card($a), 'n'=>(int)($a['like']??0)];
-    foreach (th_index() as $id => $x) if ($x['by'] === $name && !($x['deleted']??0))
-        $liked[] = ['c'=>thread_card($x), 'n'=>(int)($x['like']??0)];
-    usort($liked, fn($a,$b) => $b['n'] <=> $a['n']);
-    foreach (array_slice($liked, 0, 5) as $l) ui_card($l['c']);
-    if (!$liked) echo '<p class="gh-hint">' . h(t('empty')) . '</p>';
-    echo '</section>';
+    if (!$n) echo '<p class="gh-hint">' . h(t('empty')) . '</p>'; pf_end();
+
     if ($ME === $name) {
-        echo '<section class="gh-settings"><h2>' . h(t('settings')) . '</h2>';
-        echo ui_form_open('/u/edit') . '<label>' . h(t('bio')) .
-             '<textarea name="bio" maxlength="500">' . h((string)($rec['bio']??'')) . '</textarea></label>' .
-             ui_honeypot() . '<button class="gh-btn">' . h(t('save')) . '</button></form>';
-        echo ui_form_open('/u/rename') . '<label>' . h(t('rename')) .
+        pf_box('settings', t('settings'));
+        echo '<div class="pf-form">' . ui_form_open('/u/edit') . '<label>' . h(t('bio')) .
+             '<textarea name="bio" maxlength="500" rows="3">' . h((string)($rec['bio']??'')) . '</textarea></label>' .
+             ui_honeypot() . '<button class="gh-btn">' . h(t('save')) . '</button></form></div>';
+        echo '<div class="pf-form">' . ui_form_open('/u/rename') . '<label>' . h(t('rename')) .
              '<input name="new" required pattern="[a-z0-9_-]+"></label>' .
              '<p class="gh-hint">' . h(t('rename_once')) . ' · ' . h(t('old_name_keep')) . '</p>' .
-             ui_honeypot() . '<button class="gh-btn ghost">' . h(t('rename')) . '</button></form>';
-        echo '</section>';
+             ui_honeypot() . '<button class="gh-btn ghost">' . h(t('rename')) . '</button></form></div>';
+        pf_end();
     }
+    echo '</div></div>';
+    ui_foot();
+}
+
+/** 社区文章：独立页面，只有成员文章，官方文档不在这里。 */
+function page_articles(string $sort, int $page): void {
+    global $ME, $CFG;
+    init_store();
+    ui_head(t('articles'), 'articles');
+    $list = [];
+    foreach (art_index() as $a) {
+        if (($a['root'] ?? '') === 'official') continue;   // 官方文章只在 /docs/
+        if (($a['deleted'] ?? 0) && !(is_admin() || ($a['by'] ?? '') === $ME)) continue;
+        $list[] = $a;
+    }
+    usort($list, fn($x,$y) => $sort === 'hot'
+        ? (((int)($y['star']??0)*3 + (int)($y['like']??0)*2 + (int)($y['views']??0))
+         <=> ((int)($x['star']??0)*3 + (int)($x['like']??0)*2 + (int)($x['views']??0)))
+        : (((int)($y['at']??0)) <=> ((int)($x['at']??0))));
+    $total = count($list);
+    echo '<div class="page-head"><h1>' . h(t('articles')) . '</h1></div>';
+    echo '<div class="gh-layout"><div class="gh-col-main">';
+    echo '<div class="box"><div class="box-head"><h2>' . h(t('articles')) . '</h2>' .
+         '<a class="more" href="/a/new">' . h(t('new_article')) . '</a></div>';
+    $slice = array_slice($list, ($page-1)*$CFG['page_size'], $CFG['page_size']);
+    if (!$slice) echo '<div class="box-empty">' . h(t('empty')) . '</div>';
+    else foreach ($slice as $a) {
+        echo '<div class="box-row"><a class="t" href="/a/' . h($a['id']) . '">' . h((string)$a['title']) . '</a>' .
+             '<span class="label">' . h((string)$a['by']) . '</span>' .
+             '<span class="m">' . h(fmt_date($a['at'] ?? 0)) . '</span></div>';
+    }
+    echo '</div>';
+    ui_pager($page, $total, '/articles?sort=' . rawurlencode($sort));
+    echo '</div><aside class="gh-col-side">';
+    echo '<div class="box"><div class="box-head"><h2>' . h(t('official')) . '</h2></div><div class="box-body">' .
+         '<a href="/docs/">' . h(t('official_root')) . '</a>' .
+         '<a href="/docs/latest/">最新</a><a href="/docs/categories/">分类</a>' .
+         '<a href="/docs/tags/">标签</a></div></div>';
+    echo '<div class="box"><div class="box-head"><h2>' . h(t('discuss')) . '</h2></div><div class="box-body">' .
+         '<a href="/discuss">' . h(t('discuss')) . '</a><a href="/weekly">' . h(t('weekly')) . '</a></div></div>';
+    echo '</aside></div>';
+    ui_foot();
+}
+
+/** 讨论区：独立页面，只在社区里。 */
+function page_discuss(string $sort, int $page, string $board): void {
+    global $ME, $CFG, $BOARDS_F;
+    init_store();
+    ui_head(t('discuss'), 'discuss');
+    $list = [];
+    foreach (th_index() as $x) {
+        if (($x['deleted'] ?? 0) && !(is_admin() || ($x['by'] ?? '') === $ME)) continue;
+        if ($board !== '' && ($x['board'] ?? '') !== $board) continue;
+        $list[] = $x;
+    }
+    usort($list, fn($x,$y) => $sort === 'hot'
+        ? (((int)($y['star']??0)*3 + (int)($y['like']??0)*2 + (int)($y['views']??0))
+         <=> ((int)($x['star']??0)*3 + (int)($x['like']??0)*2 + (int)($x['views']??0)))
+        : (((int)($y['at']??0)) <=> ((int)($x['at']??0))));
+    $total = count($list);
+    echo '<div class="page-head"><h1>' . h(t('discuss')) . '</h1></div>';
+    echo '<div class="gh-layout"><div class="gh-col-main">';
+    echo '<div class="box"><div class="box-head"><h2>' . h(t('discuss')) . '</h2>' .
+         '<a class="more" href="/t/new">' . h(t('new_thread')) . '</a></div>';
+    $slice = array_slice($list, ($page-1)*$CFG['page_size'], $CFG['page_size']);
+    if (!$slice) echo '<div class="box-empty">' . h(t('empty')) . '</div>';
+    else foreach ($slice as $x) {
+        echo '<div class="box-row"><a class="t" href="/t/' . h($x['id']) . '">' . h((string)$x['title']) . '</a>' .
+             '<span class="label">' . h(board_name((string)$x['board'])) . '</span>' .
+             '<span class="m">' . (int)($x['replies']??0) . ' 回复</span></div>';
+    }
+    echo '</div>';
+    ui_pager($page, $total, '/discuss?sort=' . rawurlencode($sort) . '&board=' . rawurlencode($board));
+    echo '</div><aside class="gh-col-side">';
+    echo '<div class="box"><div class="box-head"><h2>' . h(t('boards_manage')) . '</h2></div><div class="box-body">';
+    foreach (boards() as $id => $b) echo '<a href="/discuss?board=' . rawurlencode($id) . '">' . h((string)$b['name']) . '</a>';
+    echo '<a href="/discuss">' . h(t('all')) . '</a></div></div></aside></div>';
     ui_foot();
 }
 
