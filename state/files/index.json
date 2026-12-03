@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261203T103059Z",
+  "updated_at": "20261203T105522Z",
   "count": 400,
   "files": [
     {
@@ -175,8 +175,16 @@
       "size": 704
     },
     {
+      "name": "etc/nginx/sites-available/bil-proxy.conf",
+      "size": 1558
+    },
+    {
       "name": "etc/nginx/sites-available/default",
       "size": 1625
+    },
+    {
+      "name": "etc/nginx/sites-enabled/bil-proxy.conf",
+      "size": 1558
     },
     {
       "name": "etc/nginx/sites-enabled/default",
@@ -1593,14 +1601,6 @@
     {
       "name": "etc/systemd/system/final.target.wants/snapd.system-shutdown.service",
       "size": 608
-    },
-    {
-      "name": "etc/systemd/system/firewalld.service.wants/netavark-firewalld-reload.service",
-      "size": 414
-    },
-    {
-      "name": "etc/systemd/system/getty.target.wants/getty@tty1.service",
-      "size": 2028
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
