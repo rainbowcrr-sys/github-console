@@ -36,8 +36,8 @@ handle_post();
 
 /* ---------- GET ---------- */
 if ($uri === '/') {
-    $tab   = (string)($_GET['tab'] ?? 'articles');
-    if (!in_array($tab, ['articles','discuss','feed'], true)) $tab = 'articles';
+    $tab   = (string)($_GET['tab'] ?? 'official');
+    if (!in_array($tab, ['official','members','discuss','feed'], true)) $tab = 'official';
     $sort  = (string)($_GET['sort'] ?? 'latest');
     if (!in_array($sort, ['latest','hot'], true)) $sort = 'latest';
     $page  = max(1, (int)($_GET['page'] ?? 1));
@@ -139,7 +139,8 @@ if (preg_match('#^/a/(a_[a-f0-9]+)$#', $uri, $m)) {
          h(meta_get('badge_text', t('official'))) . '</span>';
     if ($a['deleted'] ?? false) echo ' <span class="gh-badge grey">' . h(t('soft_deleted')) . '</span>';
     echo '</div>';
-    echo md_render(art_read($a));
+    /* 发布 / 编辑时已把 Markdown 预渲染成 .html，这里直接输出生成好的页面正文 */
+    echo art_html($a);
     echo '</article>';
     interact_bar($a['id'], $a, '/a/' . $a['id']);
     if ($ME === ($a['by'] ?? '') || is_admin()) {
