@@ -1,0 +1,11 @@
+{
+  "status": "switching",
+  "url": "",
+  "vm_id": "",
+  "model": "qwen3:8b",
+  "context_tokens": 32768,
+  "model_ready": false,
+  "version": 1,
+  "updated_at": "2026-12-03T23:09:16Z",
+  "note": "等待第一台 VM 的守护写入真实隧道地址"
+}
