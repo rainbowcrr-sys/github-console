@@ -1,83 +1,74 @@
 // bil-edge —— 私有转发入口，只服务 bil.rainbowcrrsys.de5.net
 // 整页反代 www.bilibili.com 的桌面版真实页面（不是 iframe、不是截图、不是仿站）。
+//
+// 为什么回源 VM：直连 B 站时 Cloudflare 出口 IP 会被回 412 风控页；
+// VM 出口能拿到正常的 302 /zh-Hans 与真实首页，所以 Worker 借主站隧道回源到
+// VM 上的 /__bil__/ 反代（nginx 把该前缀剥掉后转发到本机 8089）。
 // 不在主站任何页面写出该地址；主站源码里零引用。
 //
-// 可选口令：把下面的 KEY 改成非空字符串，访问就必须带 ?k=<KEY> 才放行；
-// 留空 = 打开即看。默认留空，严格按「访问就可以看到」交付。
+// 可选口令：把 KEY 改成非空字符串，访问就必须带 ?k=<KEY>；留空 = 打开即看。
 const KEY = '';
 
-const UP = 'https://www.bilibili.com';
 const SELF = 'https://bil.rainbowcrrsys.de5.net';
 const HOST = 'bil.rainbowcrrsys.de5.net';
-
+const PREFIX = '/__bil__';
 const DESKTOP_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 ' +
   '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
-// B 站对无 buvid3 的请求容易回 412 风控页；短缓存一份首页种下的 buvid3。
-let BUV = { at: 0, cookie: '' };
+const STATE_URLS = [
+  'https://api.github.com/repos/rainbowcrr-sys/github-console-status/contents/services.json?ref=main&t=',
+  'https://raw.githubusercontent.com/rainbowcrr-sys/github-console-status/main/services.json?v=',
+  'https://raw.githubusercontent.com/rainbowcrr-sys/github-console/main/state/services.json?v='
+];
+let CACHE = { at: 0, data: null };
 
-function baseHeaders(extra) {
-  const h = new Headers();
-  h.set('User-Agent', DESKTOP_UA);
-  h.set('Accept', 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8');
-  h.set('Accept-Language', 'zh-CN,zh;q=0.9,en;q=0.8');
-  h.set('Upgrade-Insecure-Requests', '1');
-  h.set('Sec-Fetch-Dest', 'document');
-  h.set('Sec-Fetch-Mode', 'navigate');
-  h.set('Sec-Fetch-Site', 'none');
-  h.set('Sec-Fetch-User', '?1');
-  h.set('Cache-Control', 'no-cache');
-  if (extra) for (const k in extra) h.set(k, extra[k]);
-  return h;
-}
-
-async function buvid() {
-  if (BUV.cookie && Date.now() - BUV.at < 600000) return BUV.cookie;
-  try {
-    const h = baseHeaders({ 'Host': 'www.bilibili.com' });
-    const r = await fetch(UP + '/', {
-      method: 'GET', headers: h, redirect: 'manual',
-      cf: { cacheTtl: 0, cacheEverything: false }
+async function tunnel() {
+  if (CACHE.data && Date.now() - CACHE.at < 8000) return CACHE.data;
+  const rs = await Promise.allSettled(STATE_URLS.map(async (u) => {
+    const r = await fetch(u + Date.now(), {
+      cf: { cacheTtl: 0, cacheEverything: false },
+      headers: { 'Accept': 'application/vnd.github.raw',
+                 'User-Agent': 'bil-edge', 'Cache-Control': 'no-cache' }
     });
-    const raw = r.headers.get('set-cookie') || '';
-    // CF 可能把多个 Set-Cookie 合并成一行
-    const m = /buvid3=([^;,\s]+)/.exec(raw);
-    if (m) BUV = { at: Date.now(), cookie: 'buvid3=' + m[1] };
-    try { await r.arrayBuffer(); } catch (e) {}
-  } catch (e) {}
-  return BUV.cookie;
+    if (!r.ok) throw new Error('http ' + r.status);
+    const d = await r.json();
+    if (!d || typeof d.site !== 'string') throw new Error('bad shape');
+    return d;
+  }));
+  const ok = rs.filter(x => x.status === 'fulfilled').map(x => x.value);
+  if (ok.length) {
+    ok.sort((a, b) => (Number(b.version) || 0) - (Number(a.version) || 0));
+    CACHE = { at: Date.now(), data: ok[0] };
+    return ok[0];
+  }
+  return CACHE.data;
 }
 
 function denied() {
-  return new Response('Not found', {
-    status: 404,
-    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
-  });
+  return new Response('Not found', { status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
-
-function busy() {
-  return new Response('上游暂时不可用，请稍后刷新', {
-    status: 502,
+function busy(msg) {
+  return new Response(msg || '上游暂时不可用，请稍后刷新', { status: 502,
     headers: { 'Content-Type': 'text/plain; charset=utf-8',
-               'Refresh': '8', 'Cache-Control': 'no-store' }
-  });
+               'Refresh': '8', 'Cache-Control': 'no-store' } });
 }
 
-// 剥掉会破坏「在别的域名下正常显示」的响应头
 function cleanHeaders(src) {
   const h = new Headers();
   const drop = new Set([
     'content-security-policy', 'content-security-policy-report-only',
     'x-frame-options', 'strict-transport-security',
     'content-encoding', 'content-length', 'transfer-encoding',
-    'set-cookie', 'alt-svc', 'content-security-policy'
+    'set-cookie', 'alt-svc'
   ]);
   src.forEach((v, k) => { if (!drop.has(k.toLowerCase())) h.set(k, v); });
   return h;
 }
 
-// 把 HTML 里指回 B 站主域的绝对链接改回本域，避免一点就跳出隐藏入口。
-// 资源 CDN（*.hdslb.com、*.bilivideo.cn 等）保持原样直连，浏览器可正常加载。
+// HTML 里指回 B 站主域的绝对链接改回本域，避免一点就跳出隐藏入口。
+// 资源 CDN（*.hdslb.com 等）保持原样直连，浏览器可正常加载。
+// 相对链接（/video/... 等）天然由 Worker 补前缀，不需要改。
 function rewriteHtml(t) {
   return t
     .replace(/https:\/\/www\.bilibili\.com/g, SELF)
@@ -88,61 +79,79 @@ function rewriteHtml(t) {
     .replace(/\/\/bilibili\.com/g, '//' + HOST);
 }
 
-function fixLocation(loc) {
+function upstreamHeaders(tunnelHost) {
+  const h = new Headers();
+  h.set('Host', tunnelHost);            // 隧道按域名回源，不能被改成自定义 Host
+  h.set('User-Agent', DESKTOP_UA);
+  h.set('Accept', 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8');
+  h.set('Accept-Language', 'zh-CN,zh;q=0.9,en;q=0.8');
+  h.set('Upgrade-Insecure-Requests', '1');
+  h.set('X-Forwarded-Host', HOST);
+  h.set('X-Forwarded-Proto', 'https');
+  h.set('X-Bil-Proxy', '1');
+  h.set('Cache-Control', 'no-cache');
+  return h;
+}
+
+// 把 B 站的 3xx Location 变成「仍然带 /__bil__ 前缀」的下一跳 URL，
+// 在 Worker 内部跟随，浏览器地址栏始终是私有子域。
+function nextHop(loc, tunnelHost) {
   if (!loc) return null;
-  if (loc.startsWith('https://www.bilibili.com')) return SELF + loc.slice(UP.length);
-  if (loc.startsWith('http://www.bilibili.com'))
-    return SELF + loc.slice('http://www.bilibili.com'.length);
-  if (loc.startsWith('//www.bilibili.com'))
-    return 'https:' + loc.replace('//www.bilibili.com', '//' + HOST);
-  if (loc.startsWith('/')) return SELF + loc;
-  return loc;
+  let p;
+  if (loc.startsWith('/')) p = loc;
+  else if (loc.startsWith('https://www.bilibili.com')) p = loc.slice('https://www.bilibili.com'.length);
+  else if (loc.startsWith('http://www.bilibili.com')) p = loc.slice('http://www.bilibili.com'.length);
+  else if (loc.startsWith('//www.bilibili.com')) p = loc.slice('//www.bilibili.com'.length);
+  else if (loc.startsWith('https://bilibili.com')) p = loc.slice('https://bilibili.com'.length);
+  else return null;
+  if (p.startsWith(PREFIX)) p = p.slice(PREFIX.length) || '/';
+  if (!p.startsWith('/')) p = '/' + p;
+  return 'https://' + tunnelHost + PREFIX + p;
 }
 
 async function handle(request) {
   const u = new URL(request.url);
-
-  // 可选口令：KEY 非空时只认 ?k=
   if (KEY && u.searchParams.get('k') !== KEY) return denied();
 
-  // 上游目标：路径与 query 完全同构
-  const target = new URL(UP + (u.pathname || '/') + (u.search || ''));
-  const h = baseHeaders({
-    'Host': 'www.bilibili.com',
-    'Referer': 'https://www.bilibili.com/',
-    'Origin': 'https://www.bilibili.com'
-  });
-  // 不把本域 Cookie 带给上游；只带预热取到的 buvid3
-  const buv = await buvid();
-  if (buv) h.set('Cookie', buv);
+  const s = await tunnel();
+  if (!s || !s.site) return busy('服务正在恢复，请稍后刷新');
+  const t = new URL(s.site);
 
-  // 浏览器带来的个别头透传（Accept / Accept-Language 已固定为桌面）
+  const h = upstreamHeaders(t.host);
   const init = {
-    method: request.method,
-    headers: h,
-    redirect: 'manual',
+    method: request.method, headers: h, redirect: 'manual',
     cf: { cacheTtl: 0, cacheEverything: false }
   };
   if (request.method !== 'GET' && request.method !== 'HEAD') init.body = request.body;
 
-  let resp;
-  try {
-    resp = await fetch(new Request(target.toString(), init));
-  } catch (e) {
-    return busy();
+  let url = 'https://' + t.host + PREFIX + (u.pathname || '/') + (u.search || '');
+  let resp = null;
+  // 内部跟随最多 5 跳（B 站首页会 302 到 /zh-Hans）
+  for (let i = 0; i < 5; i++) {
+    try { resp = await fetch(new Request(url, init)); }
+    catch (e) { return busy('上游暂时不可用，请稍后刷新'); }
+    if (resp.status >= 300 && resp.status < 400) {
+      const nxt = nextHop(resp.headers.get('location'), t.host);
+      try { await resp.arrayBuffer(); } catch (e) {}
+      if (!nxt || nxt === url) break;
+      url = nxt;
+      continue;
+    }
+    break;
   }
+  if (!resp) return busy();
 
-  // 重定向：改写 Location，不让浏览器跳到真实 B 站域名
+  // 仍然 3xx（跳到站外等）：改写 Location 到本域，别把隐藏入口露出去
   if (resp.status >= 300 && resp.status < 400) {
-    const loc = fixLocation(resp.headers.get('location'));
+    const loc = resp.headers.get('location') || '';
     const rh = new Headers({ 'Cache-Control': 'no-store' });
-    if (loc) rh.set('Location', loc);
+    if (loc.startsWith('/')) rh.set('Location', loc);
+    else rh.set('Location', SELF + '/');
     return new Response(null, { status: resp.status, headers: rh });
   }
 
   const out = cleanHeaders(resp.headers);
   out.set('Cache-Control', 'no-store');
-
   const ct = (resp.headers.get('content-type') || '').toLowerCase();
   if (ct.includes('text/html')) {
     let txt = await resp.text();
@@ -150,8 +159,6 @@ async function handle(request) {
     out.set('Content-Type', 'text/html; charset=utf-8');
     return new Response(txt, { status: resp.status, headers: out });
   }
-
-  // 非 HTML（静态资源 / API）：原样透传，只剥掉破坏性头
   return new Response(resp.body, { status: resp.status, headers: out });
 }
 
