@@ -30,7 +30,7 @@ AUTH = {'Authorization': 'Bearer ' + CF, 'Accept': 'application/json',
 
 def q(method, path, body=None, ctype='application/javascript', hdr=None, tries=3, timeout=70):
     data = body if isinstance(body, bytes) else (json.dumps(body).encode() if body is not None else None)
-    h = dict(hdr or AUTH); h.setdefault('Content-Type', ctype)
+    h = dict(hdr or AUTH); h['Content-Type'] = ctype
     last = None
     for a in range(tries):
         try:
@@ -82,14 +82,25 @@ def raw(path):
     return urllib.request.urlopen(r, timeout=30).read()
 
 
+KNOWN_ZONE = 'a982eb1e2711eac5e01dbad248abaf9e'   # de5.net，历史部署实测有效
+
 def zone_id():
+    out['zone_probe'] = []
     for nm in (HOST, 'rainbowcrrsys.de5.net', 'de5.net'):
         st, j = q('GET', '/zones?name=' + nm + '&per_page=50', ctype='application/json')
-        for z in (j.get('result') or []): return z['id']
+        zs = j.get('result') or []
+        out['zone_probe'].append({'name': nm, 'http': st, 'count': len(zs),
+                                  'errors': [str(e.get('message'))[:80] for e in (j.get('errors') or [])][:2]})
+        if zs: return zs[0]['id']
     st, j = q('GET', '/zones?per_page=50', ctype='application/json')
+    out['zone_probe'].append({'name': 'list_all', 'http': st,
+                              'count': len(j.get('result') or [])})
     for z in (j.get('result') or []):
         if z.get('name') == 'de5.net': return z['id']
-    return ''
+    # 列 zone 的权限可能没给；直接用历史实测过的 zone id 继续绑定
+    st, j = q('GET', '/zones/' + KNOWN_ZONE, ctype='application/json')
+    out['known_zone_http'] = st
+    return KNOWN_ZONE
 
 
 def bind(zid):
