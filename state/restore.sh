@@ -127,6 +127,9 @@ export VAULT_FILES
 # php-fpm 以 www-data 跑，读不到 .d → 用户表变空、/u/<name> 全 404、
 # 注册/登录/帖子在换 VM 后集体失效。install.sh 不会在接力时跑，必须在这里修。
 echo "[3.3] 交还数据目录属主给 www-data"
+# 快照以 --owner=0 打包并由 root 解回，家目录会整片变成 root；
+# 不修回来，接力后 npm 全局装包、Ollama 写模型目录都会报 permissions。
+sudo -n chown -R "$(id -un)":"$(id -gn)" /home/runner 2>/dev/null || true
 sudo -n chown -R www-data:www-data /var/www/community-data 2>/dev/null || true
 sudo -n chmod 700 /var/www/community-data 2>/dev/null || true
 sudo -n chmod 600 /var/www/community-data/*.d 2>/dev/null || true
