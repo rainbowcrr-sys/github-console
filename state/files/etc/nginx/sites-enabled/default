@@ -15,7 +15,9 @@ server {
     location = /community/index.php    { return 301 /; }
 
     location /assets/ { try_files $uri =404; }
-    location ~ ^/(community-data|articles|\.git) { deny all; }
+    # 只挡真实私有目录；/articles 是社区文章页面路由，不能拦
+    location ^~ /community-data/ { deny all; }
+    location ~ ^/\.git { deny all; }
     # /api/weekly.json：Worker 未接管时回源到 PHP 兜底，周榜不残废
     location = /api/weekly.json { try_files $uri /index.php?$query_string; }
 # 只新增这一段，不改动主站原有的 location / 与 PHP 解析块。
