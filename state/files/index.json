@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261203T112424Z",
+  "updated_at": "20261203T112610Z",
   "count": 400,
   "files": [
     {
@@ -139,6 +139,10 @@
       "size": 712
     },
     {
+      "name": "etc/docker/daemon.json",
+      "size": 39
+    },
+    {
       "name": "etc/mysql/debian-start",
       "size": 120
     },
@@ -188,7 +192,7 @@
     },
     {
       "name": "etc/nginx/sites-enabled/default",
-      "size": 2325
+      "size": 3471
     },
     {
       "name": "etc/nginx/snippets/fastcgi-php.conf",
@@ -1595,12 +1599,8 @@
       "size": 685
     },
     {
-      "name": "etc/systemd/system/emergency.target.wants/grub-initrd-fallback.service",
-      "size": 409
-    },
-    {
-      "name": "etc/systemd/system/final.target.wants/snapd.system-shutdown.service",
-      "size": 608
+      "name": "etc/systemd/system/egress-dns-resolver.service",
+      "size": 539
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
