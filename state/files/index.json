@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261203T141332Z",
+  "updated_at": "20261203T141649Z",
   "count": 400,
   "files": [
     {
@@ -113,10 +113,6 @@
     {
       "name": "var/www/html/community/api.php",
       "size": 1525
-    },
-    {
-      "name": "var/www/html/community/bil_gateway.php",
-      "size": 9696
     },
     {
       "name": "var/www/html/community/lib.php",
@@ -763,20 +759,12 @@
       "size": 704
     },
     {
-      "name": "etc/nginx/sites-available/bil-proxy.conf",
-      "size": 1689
-    },
-    {
       "name": "etc/nginx/sites-available/default",
       "size": 1625
     },
     {
-      "name": "etc/nginx/sites-enabled/bil-proxy.conf",
-      "size": 1689
-    },
-    {
       "name": "etc/nginx/sites-enabled/default",
-      "size": 2787
+      "size": 2100
     },
     {
       "name": "etc/nginx/snippets/fastcgi-php.conf",
@@ -1601,6 +1589,18 @@
     {
       "name": "etc/php/8.5/mods-available/exif.ini",
       "size": 70
+    },
+    {
+      "name": "etc/php/8.5/mods-available/ffi.ini",
+      "size": 69
+    },
+    {
+      "name": "etc/php/8.5/mods-available/fileinfo.ini",
+      "size": 74
+    },
+    {
+      "name": "etc/php/8.5/mods-available/ftp.ini",
+      "size": 69
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
