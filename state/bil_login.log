@@ -1,0 +1,53 @@
+=== BIL LOGIN 2026-12-03T12:02:29Z ===
+--- [1/5] 落 PHP 网关 v2（解压 + Cookie 罐 + POST 透传） ---
+PHP_LINT=No syntax errors detected in /var/www/html/community/bil_gateway.php
+--- [2/5] nginx 补 HTTP_COOKIE 透传 ---
+COOKIE_INSERT=already
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+NGINX_T_RC=0
+ROLLBACK=no
+2026/12/03 12:02:30 [notice] 22754#22754: signal process started
+NGINX_RELOAD_RC=0
+HTTP_COOKIE_PRESENT=1
+--- [3/5] 公网：真实页面 + 不再乱码 ---
+PUB_CODE=200
+PUB_BYTES=133150
+PUB_HEAD=<!DOCTYPE html> <html  lang="zh-CN">   <head>     <meta charset="UTF-8" />     <title>bilibili</title>     <meta       name="description"       content="哔哩�
+PUB_TITLE=<title>bilibili</title> 
+PUB_BILI=13
+PUB_STATE=1
+PUB_WAF=0
+PUB_GARBAGE=0
+0
+PUB_SETCOOKIE=
+--- [4/5] 登录态保持：两次请求复用同一 sid ---
+LOGIN_REQ1=200 LOGIN_REQ2=200
+SID1=
+SID2=
+SID_REUSE=no
+JAR_FILES=13
+JAR_EXISTS=no
+JAR_BYTES=0
+--- [5/5] 主站零引用 + 全绿 + 同步 ---
+MAIN_NO_LINK / -> 0
+MAIN_NO_LINK /login -> 0
+MAIN_NO_LINK /register -> 0
+MAIN_NO_LINK /u/admin -> 0
+MAIN_NO_LINK /weekly -> 0
+MAIN_NO_LINK /search -> 0
+MAIN_LINK_TOTAL=0
+MAIN_BIL_PREFIX=404
+MAIN / -> 200
+MAIN /login -> 200
+MAIN /register -> 200
+MAIN /u/admin -> 200
+MAIN /weekly -> 200
+MAIN /search -> 200
+MAIN /assets/style.css -> 200
+MAIN /api/weekly.json -> 200
+autosave: packing 556 files -> 3.0 MB / 1 parts
+vault: packed 1 dirs / 4448 bytes plain -> 4480 bytes cipher
+AUTOSAVE OK snap_20261203T120239Z_509459 files=556 bytes=3159718 parts=1 commit=508dc3e
+SYNC_RC=0
+=== BIL_LOGIN_DONE ===
