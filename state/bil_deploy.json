@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T11:08:45Z",
+  "at": "2026-12-03T11:25:45Z",
   "steps": [
     {
       "name": "upload_bil-edge",
@@ -32,7 +32,7 @@
   ],
   "auth_used": "bearer_raw",
   "zone_id": "a982eb1e2711eac5e01dbad248abaf9e",
-  "script_bytes": 7188,
+  "script_bytes": 7413,
   "uploaded": true,
   "public": {
     "http": 412,
