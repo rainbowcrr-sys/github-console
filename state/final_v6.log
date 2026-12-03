@@ -1,0 +1,89 @@
+=== FINAL V6 2026-12-03T12:46:15Z ===
+--- [1/7] 落文件 ---
+  OK community/lib.php (21601 B)
+  OK assets/site.css (64845 B)
+  OK community/front.php (23299 B)
+  OK community/ui.php (11586 B)
+  OK community/store.php (19175 B)
+  OK community/pages.php (31546 B)
+  OK community/bil_gateway.php (9534 B)
+--- [2/7] 语法 ---
+No syntax errors detected in /var/www/html/index.php
+No syntax errors detected in /var/www/html/community/actions.php
+No syntax errors detected in /var/www/html/community/bil_gateway.php
+No syntax errors detected in /var/www/html/community/lib.php
+No syntax errors detected in /var/www/html/community/md.php
+No syntax errors detected in /var/www/html/community/pages.php
+No syntax errors detected in /var/www/html/community/store.php
+No syntax errors detected in /var/www/html/community/ui.php
+PHP_LINT_BAD=0
+SITE_CSS_BYTES=64845
+CSS_LINK=1
+CSS_IMPORTANT=269
+CSS_MORE_BLOCK=1
+CSS_FONT_STACK=2
+CSS_NO_GRADIENT=0
+--- [3/7] bil 首页 + 图片代理实测 ---
+BIL_CODE=200
+BIL_BYTES=136371
+BIL_TITLE=<title>bilibili</title> 
+BIL_WAF=0
+BIL_ASSET_URLS=44
+BIL_RAW_HDSLB=1
+IMG1 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8
+IMG2 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8
+IMG3 CODE=404 BYTES=6404 CT=content-type: text/html; charset=utf-8
+IMG_IS_IMAGE=0
+BIL_SETCOOKIE=set-cookie: rb_bil_sid=ad092a7232e280f4777cdd5fb41dbb44; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=2592000 
+BIL_SID_SCRIPT=1
+--- [4/7] 登录态罐子仍随加密包 ---
+SID_REQ=200
+JAR_EXISTS=yes
+JAR_BYTES=71
+JAR_OWNER=www-data:www-data 600
+--- [5/7] 主站：GitHub 首页 / OpenRef 文章页 / 零废话 ---
+HOME_HAS_LINUX=1
+HOME_HAS_BOX=1
+HOME_HAS_BOX_ROW=0
+HOME_NO_CLOGO=0
+ART_HAS_REF_HEAD=1
+ART_HAS_REF_TABS=1
+ALL_NO_SUB=0
+ALL_NO_COPYRIGHT=0
+ALL_NO_FOOTER_DESC=0
+ALL_NO_ADMIN_TAG=0
+ALL_NO_WELCOME=0
+ALL_NO_BIG_PUBLISH=0
+ART_NO_LONG_SENTENCE=0
+MAIN_LINK_TOTAL=0
+--- [6/7] 个人页穿模修好 + 全路径 ---
+U_NO_BADGES=0
+U_NO_SYS_TEXT=0
+U_HAS_HERO=1
+U_COPYRIGHT=0
+PUB / -> 200
+PUB /?tab=official -> 200
+PUB /?tab=members -> 200
+PUB /?tab=feed -> 200
+PUB /?tab=discuss -> 200
+PUB /login -> 200
+PUB /register -> 200
+PUB /u/admin -> 200
+PUB /a/new -> 302
+PUB /weekly -> 200
+PUB /search -> 200
+PUB /assets/site.css -> 200
+PUB /assets/style.css -> 200
+PUB /assets/md-editor.js -> 200
+PUB /api/weekly.json -> 200
+PUB /_sys/control -> 404
+PUB /community/register.php -> 301
+ADMIN_PANEL=200
+ANON_PANEL=404
+CHK users=1 articles=0 threads=0 boards=4 sessions=0 admin_role=superadmin hash_kept=yes
+--- [7/7] 强制同步 ---
+autosave: packing 557 files -> 3.0 MB / 1 parts
+vault: packed 1 dirs / 4481 bytes plain -> 4512 bytes cipher
+AUTOSAVE OK snap_20261203T124630Z_783858 files=557 bytes=3172909 parts=1 commit=2de642c
+SYNC_RC=0
+=== FINAL_V6_DONE ===
