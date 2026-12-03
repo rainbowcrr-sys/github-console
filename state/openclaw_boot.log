@@ -1,0 +1,12 @@
+[oc 2026-12-03T23:18:33Z] boot start run=47224765616 model=qwen3:8b ctx=32768
+[oc 2026-12-03T23:18:33Z] 安装 Ollama
+[oc 2026-12-03T23:19:20Z] Ollama 安装完成
+[oc 2026-12-03T23:19:20Z] 拉起 ollama serve
+[oc 2026-12-03T23:19:24Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
+[oc 2026-12-03T23:19:24Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
+[oc 2026-12-03T23:19:55Z] OpenClaw CLI 安装完成
+[oc 2026-12-03T23:19:55Z] 已写网关配置（密码只在本机，随加密保险箱持久化）
+[oc 2026-12-03T23:19:55Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-03T23:20:01Z] 拉起 OpenClaw 专用隧道
+[oc 2026-12-03T23:20:06Z] 写状态 status=switching url=[oc 2026-12-03T23:20:01Z] 拉起 OpenClaw 专用隧道
+https://bills-installed-mia-famous.trycloudflare.com model=0 gw=0
