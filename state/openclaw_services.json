@@ -1,11 +1,11 @@
 {
-  "status": "ready",
-  "url": "https://usc-arrive-closing-speed.trycloudflare.com",
-  "vm_id": "47346487738",
+  "status": "switching",
+  "url": "https://customize-shakespeare-abstract-vessel.trycloudflare.com",
+  "vm_id": "47358964452",
   "model": "qwen3:8b",
   "context_tokens": 32768,
-  "model_ready": true,
-  "version": 1796395942962,
-  "updated_at": "2026-12-04T14:52:22Z",
+  "model_ready": false,
+  "version": 1796396564845,
+  "updated_at": "2026-12-04T15:02:44Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
