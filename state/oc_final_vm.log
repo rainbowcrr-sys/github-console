@@ -1,0 +1,12 @@
+=== FINAL-VM 2026-12-04T11:09:58Z ===
+No syntax errors detected in /var/www/html/oc-bridge.php
+-- 写权限 --
+drwx------ 3 www-data www-data 4096 Jan  1  1970 /var/www/community-data
+-- 清历史后真实聊天 --
+{"ok":true}
+  chat_http=200
+{"ok":true,"reply":"收到","model":"qwen3:8b","ctx":2048}
+-- 历史回读 --
+{"ok":true,"messages":[{"role":"user","content":"只回复两个字：收到","at":"2026-12-04T11:10:22+00:00"},{"role":"assistant","content":"收到","at":"2026-12-04T11:10:22+00:00"}]}
+-- 历史文件 --
+=== FINAL_VM_DONE ===
