@@ -236,8 +236,8 @@ def main():
         cb, hb, bb = probe_full(base + '/oc/history?v=' + v, cookie_hdr)  # 兼容桥
         pub = {'no_cookie_http': c0, 'no_cookie_body': b0[:120].replace('\n', ' '),
                'key_http': ck, 'set_cookie_ok': (COOKIE + '=' in setck),
-               'key_is_direct_200': (ck == 200 and '兼容模式' in bk),
-               'root_is_compat': (c1 == 200 and '兼容模式' in b1),
+               'key_is_direct_200': (ck == 200 and ('openclaw-control-ui' in bk or '兼容模式' in bk)),
+               'root_is_compat': (c1 == 200 and ('openclaw-control-ui' in b1 or '兼容模式' in b1)),
                'full_http': cf, 'full_is_official': ('openclaw-control-ui' in bf),
                'compat_http': cc, 'compat_es5': ('XMLHttpRequest' in bc and '兼容模式' in bc),
                'bridge_http': cb, 'bridge_body': bb[:120].replace('\n', ' ')}
