@@ -5,3 +5,26 @@
 [oc 2026-12-04T23:26:13Z] 隧道 URL 已失活（readyz=000000），重建：https://packaging-empire-sources-get.trycloudflare.com
 [oc 2026-12-04T23:26:13Z] 隧道进程在但日志无 URL，重建专用隧道
 [oc 2026-12-04T23:26:22Z] 写状态 status=ready url=https://atmospheric-dressed-accidents-fix.trycloudflare.com model=1 gw=1 take=1
+[oc 2026-12-04T23:26:51Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:26:52Z] 隧道 URL 已失活（readyz=503），重建：https://atmospheric-dressed-accidents-fix.trycloudflare.com
+[oc 2026-12-04T23:26:52Z] 隧道进程在但日志无 URL，重建专用隧道
+[oc 2026-12-04T23:27:00Z] 写状态 status=ready url=https://features-supplier-format-garmin.trycloudflare.com model=1 gw=1 take=1
+[oc 2026-12-04T23:27:25Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:27:26Z] 隧道 URL 已失活（readyz=503），重建：https://features-supplier-format-garmin.trycloudflare.com
+[oc 2026-12-04T23:27:26Z] 隧道进程在但日志无 URL，重建专用隧道
+[oc 2026-12-04T23:27:38Z] 写状态 status=ready url=https://forget-constitutes-two-knew.trycloudflare.com model=1 gw=1 take=1
+[oc 2026-12-04T23:28:02Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:28:02Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T23:28:09Z] 隧道 URL 已失活（readyz=502），重建：https://forget-constitutes-two-knew.trycloudflare.com
+[oc 2026-12-04T23:28:09Z] 隧道进程在但日志无 URL，重建专用隧道
+[oc 2026-12-04T23:28:17Z] 写状态 status=switching url=https://referenced-close-improvement-seen.trycloudflare.com model=1 gw=0 take=1
+[oc 2026-12-04T23:28:40Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:28:44Z] 写状态 status=ready url=https://referenced-close-improvement-seen.trycloudflare.com model=1 gw=1 take=1
+[oc 2026-12-04T23:29:08Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:29:11Z] 写状态 status=ready url=https://referenced-close-improvement-seen.trycloudflare.com model=1 gw=1 take=0
+[oc 2026-12-04T23:29:35Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:29:59Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:30:25Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:30:51Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:30:54Z] 写状态 status=ready url=https://referenced-close-improvement-seen.trycloudflare.com model=1 gw=1 take=0
+[oc 2026-12-04T23:31:18Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
