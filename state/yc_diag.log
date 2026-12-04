@@ -1,4 +1,4 @@
-=== YC-DIAG 2026-12-04T11:26:27Z run=47324359538 ===
+=== YC-DIAG 2026-12-04T11:26:28Z run=47315463442 ===
 PATH=/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
 -- command -v openclaw --
   (none)
@@ -9,15 +9,15 @@ PATH=/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/ho
 /home/runner/.openclaw-cli/lib/node_modules
 -- custom prefix tree --
 total 16
-drwxr-xr-x  4 runner runner 4096 Dec  4 11:23 .
-drwxr-x--- 17 runner runner 4096 Dec  4 11:23 ..
-drwxr-xr-x  2 runner runner 4096 Dec  4 11:21 bin
-drwxr-xr-x  3 runner runner 4096 Dec  4 11:23 lib
+drwxr-xr-x  4 runner runner 4096 Dec  4 10:27 .
+drwxr-x--- 18 runner runner 4096 Dec  4 10:30 ..
+drwxr-xr-x  2 runner runner 4096 Dec  4 10:27 bin
+drwxr-xr-x  3 runner runner 4096 Dec  4 10:27 lib
   bin:
 total 8
-drwxr-xr-x 2 runner runner 4096 Dec  4 11:21 .
-drwxr-xr-x 4 runner runner 4096 Dec  4 11:23 ..
-lrwxrwxrwx 1 runner runner   41 Jan  1  1970 openclaw -> ../lib/node_modules/openclaw/openclaw.mjs
+drwxr-xr-x 2 runner runner 4096 Dec  4 10:27 .
+drwxr-xr-x 4 runner runner 4096 Dec  4 10:27 ..
+lrwxrwxrwx 1 runner runner   41 Dec  4 10:27 openclaw -> ../lib/node_modules/openclaw/openclaw.mjs
   node_modules 顶层:
 openclaw
 -- package.json bin 字段 --
