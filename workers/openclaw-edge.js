@@ -98,6 +98,12 @@ async function handle(request) {
 
   var s = await state();
   if (!s || s.status !== 'ready' || !s.url) return switching();
+  // 守护每 5 分钟写一次心跳。超过 12 分钟没更新，说明旧 VM 已死、
+  // 状态是残留，别把流量打到那条已经断掉的隧道。
+  var ageMs = Date.now() - Date.parse(s.updated_at || '');
+  if (!isFinite(ageMs) || ageMs > 12 * 60 * 1000) {
+    return recovering('状态心跳超时，等待新 VM 接管');
+  }
 
   var u0 = new URL(request.url);
   var t;
