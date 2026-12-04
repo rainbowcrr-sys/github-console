@@ -3,10 +3,11 @@
 // 私有入口：/k?=口令（也兼容 /k?k=口令 与 /?k=口令）
 //   → 校验通过种一年 HttpOnly Cookie → 跳到 / → 之后所有请求凭 Cookie 放行
 //
-// 宿主锁在 2026.9.37：它的 Control UI 没有「请更新浏览器」门槛。
-// 私有链接 /k 一次请求就直出官方 Control UI；源站没就绪时退回纯 ES5 兼容界面。
-// 注入的 shim 用「DOM 有没有渲染出来」做定时判断，不依赖官方事件：
-// 旧 WebView 跑不动 ES modules 时 6 秒后自动跳 /c，设备受限也照样能用。
+// 宿主锁在 2026.9.37：它的 Control UI 没有「请更新浏览器」门槛，
+// 但受限 WebView 仍跑不动它的 ES modules / importmap，会白屏。
+// 所以默认入口（/k 与 /）一次请求直出自包含纯 ES5 界面：零 module、
+// 零外部资源、零跳转、零 DOM 判断，拿到就一定能看见。
+// 官方完整界面只保留在 /full，供内核够新的设备手动进入，失败再退 /c。
 //
 // 仓库里只有模板：盐 / 摘要 / Cookie 值三个占位符由部署脚本在 runner 里
 // 从 Actions Secret 算出后替换。口令明文、摘要、Cookie 值都不进仓库、不出现在页面或 URL。
@@ -45,8 +46,8 @@ const COMPAT_HTML = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-
 '</style></head><body>' +
 '<div class="hd"><b>OpenClaw</b><span class="m">兼容模式 · qwen3:8b</span><span class="sp"></span>' +
 '<span class="m" id="cnt">0 条</span><button class="btn" onclick="clr()">清空</button></div>' +
-'<div id="log"></div>' +
-'<div class="note" id="st">正在读取历史…</div>' +
+'<div id="log"><div class="row a"><div class="who">AI</div><div class="txt">界面已就绪。直接在下面输入消息即可；历史记录载入后会自动显示在这里。</div></div></div>' +
+'<div class="note" id="st">界面已就绪 · 正在读取历史…</div>' +
 '<div class="ft"><div class="in"><textarea id="q" rows="1" placeholder="说点什么…"></textarea>' +
 '<button class="btn pri" id="go" onclick="send()">发送</button></div></div>' +
 '<script>' +
@@ -124,9 +125,11 @@ async function gateOk(request) {
   return !!m && timingSafeEq(m[1], GATE);
 }
 async function gatePass(request, u0) {
-  // 一次请求就把界面给回来：优先官方 Control UI，源站没就绪时退回兼容界面。
-  var html = await officialHtml(request, u0);
-  return new Response(html || COMPAT_HTML, {
+  // 受限 WebView 里官方 Control UI 的 module 脚本不执行，页面就是全白；
+  // 内联 shim 也可能被 CSP 拦掉，靠「等几秒再跳」不可靠。
+  // 所以私有链接一次请求直接返回自包含纯 ES5 界面：无 module、无 importmap、
+  // 无外部资源、无跳转、无 DOM 判断，拿到就一定能看见。
+  return new Response(COMPAT_HTML, {
     status: 200,
     headers: {
       'Set-Cookie': COOKIE + '=' + GATE +
@@ -195,7 +198,8 @@ function injectShim(text) {
   return text.slice(0, i + 6) + FALLBACK_SHIM + text.slice(i + 6);
 }
 
-// 私有链接一次请求直出官方 Control UI；源站没就绪返回 null，由调用方退回兼容界面。
+// 保留：取源站官方 Control UI 并注入兜底 shim（当前仅 /full 路径走源站透传）。
+// 默认入口不再依赖它，因此它是否可用都不影响「打开就能看见」。
 async function officialHtml(request, u0) {
   var s = await state();
   if (!s || s.status !== 'ready' || !s.url) return null;
@@ -230,8 +234,9 @@ async function handle(request) {
   if ((isKeyPath || u0.pathname === '/') && u0.search && await keyOk(u0)) return await gatePass(request, u0);
   if (isKeyPath) return notFound();
   if (!await gateOk(request)) return notFound();
-  // /c 保留纯 ES5 兜底；根域与 /full 走官方 Control UI（2026.9.37 无浏览器门槛）。
-  if (u0.pathname === '/c' || u0.pathname === '/c/') return compat();
+  // 默认一律给自包含界面：私有链接、刷新根域、/c 都是同一个可见界面。
+  // 官方完整界面只在 /full 保留，供浏览器内核够新的设备手动进入。
+  if (u0.pathname === '/' || u0.pathname === '/c' || u0.pathname === '/c/') return compat();
 
   // /oc/* 走主站隧道（nginx 80 → PHP 桥），不经过 OpenClaw 网关
   if (u0.pathname.indexOf('/oc/') === 0) {
