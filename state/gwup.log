@@ -1,0 +1,33 @@
+=== GW-UP 2026-12-04T14:25:14Z run=47346487738 ===
+-- 日志 --
+  Missing config. Run `openclaw setup` or set gateway.mode=local (or pass --allow-unconfigured).
+-- 进程 --
+    25865 openclaw-gatewa openclaw-gateway
+    26025 MainThread      /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/process/spawn-broker/worker.js
+    26051 MainThread      /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/infra/sqlite-readonly-location.worker.js --openclaw-sqlite-readonly-child session
+-- 端口 --
+  LISTEN 0      511        127.0.0.1:18789      0.0.0.0:*    users:(("openclaw-gatewa",pid=25865,fd=64))
+  LISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*                                               
+  LISTEN 0      511            [::1]:18789         [::]:*    users:(("openclaw-gatewa",pid=25865,fd=70))
+-- 守护日志尾 --
+  persist ok: state/openclaw_services.json 200
+  [oc 2026-12-04T14:24:43Z] 写状态 status=switching url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=0
+  [oc 2026-12-04T14:25:06Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+  persist ok: state/openclaw_services.json 200
+  [oc 2026-12-04T14:25:08Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
+  persist ok: state/openclaw_boot.log 200
+  persist ok: state/openclaw_gateway.log 200
+  persist ok: state/openclaw_pull.log 200
+-- 尝试拉起 --
+[2] 26167
+  readyz=200
+    Missing config. Run `openclaw setup` or set gateway.mode=local (or pass --allow-unconfigured).
+-- 网关直取 --
+  /assets/openclaw-guard.js -> 200 1379
+  /assets/openclaw-legacy.css -> 200 1316157
+  /assets/openclaw-legacy.js -> 200 41416497
+  guard头=(function(){   var fb=document.getElementById("openclaw-mount-fallback");   var sum=docume
+-- 公网 --
+  /k=200
+  /guide=200
+=== GWUP_DONE ===
