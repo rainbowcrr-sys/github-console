@@ -1,4 +1,4 @@
-=== YC-SYMBOLS 2026-12-04T11:49:13Z ===
+=== YC-SYMBOLS 2026-12-04T11:49:14Z ===
 == 插件需要的命名导出 ==
   command-auth : ['listChatCommandsForConfig', 'resolveControlCommandGate']
   channel-reply-pipeline : ['createChannelReplyPipeline']
