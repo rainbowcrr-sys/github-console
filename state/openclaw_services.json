@@ -1,11 +1,11 @@
 {
   "status": "ready",
-  "url": "https://latin-forecast-yarn-bill.trycloudflare.com",
-  "vm_id": "47327301161",
+  "url": "https://narrative-nursery-epson-netscape.trycloudflare.com",
+  "vm_id": "47324359538",
   "model": "qwen3:8b",
   "context_tokens": 32768,
   "model_ready": true,
-  "version": 1796387457820,
-  "updated_at": "2026-12-04T12:30:57Z",
+  "version": 1796387458943,
+  "updated_at": "2026-12-04T12:30:58Z",
   "note": "OpenClaw 2026.9.37 + 元宝插件；固定域名不变"
 }
