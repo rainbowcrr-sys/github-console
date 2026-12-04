@@ -96,16 +96,27 @@ ensure_model() {
   return 1
 }
 
-# ---------- 3. OpenClaw CLI ----------
+# ---------- 3. OpenClaw CLI（版本必须固定，不能跟 latest） ----------
+# 元宝插件 openclaw-plugin-yuanbao 依赖 plugin-sdk 的三个子路径：
+#   command-auth / channel-reply-pipeline / config-runtime
+# 2026.10.1 起这些路径被移除并改名，2026.12.x 装了也加载不了（缺命名导出）。
+# 2026.9.37 是最后一个同时具备三者、且 Node 24.22.x 能跑的稳定版；
+# 它的 Control UI 也没有「请更新浏览器」门槛。
+# 换 VM 时 ~/.openclaw-cli 不入库、每次重装，正好在这里锁死版本。
+OC_VER="${OC_VER:-2026.9.37}"
 install_openclaw() {
-  if command -v openclaw >/dev/null 2>&1; then return 0; fi
-  if [ -x /home/runner/.openclaw-cli/bin/openclaw ]; then return 0; fi
-  log "安装 OpenClaw CLI（npm 全局，Node $(node -v 2>/dev/null)）"
+  local cur=""
+  if [ -x /home/runner/.openclaw-cli/bin/openclaw ]; then
+    cur=$(/home/runner/.openclaw-cli/bin/openclaw --version 2>/dev/null \
+          | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -1 || true)
+  fi
+  if [ "$cur" = "$OC_VER" ]; then return 0; fi
+  log "安装/切换 OpenClaw CLI 到 $OC_VER（当前 ${cur:-未安装}，Node $(node -v 2>/dev/null)）"
   npm config set prefix /home/runner/.openclaw-cli >/dev/null 2>&1 || true
-  npm i -g openclaw@latest --no-fund --no-audit >/tmp/openclaw_npm.log 2>&1 || \
+  npm i -g "openclaw@$OC_VER" --no-fund --no-audit >/tmp/openclaw_npm.log 2>&1 || \
     log "npm 安装未完成，下轮重试: $(tail -n 2 /tmp/openclaw_npm.log 2>/dev/null | tr '\n' ' ')"
   if [ -x /home/runner/.openclaw-cli/bin/openclaw ]; then
-    export PATH="/home/runner/.openclaw-cli/bin:$PATH"; log "OpenClaw CLI 安装完成"
+    export PATH="/home/runner/.openclaw-cli/bin:$PATH"; log "OpenClaw CLI $OC_VER 就绪"
   fi
 }
 
