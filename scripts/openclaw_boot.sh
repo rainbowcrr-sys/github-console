@@ -121,19 +121,52 @@ install_openclaw() {
 }
 
 # ---------- 3.5 官方 Control UI 的 classic 等价构建 ----------
-# 部分 App 内嵌内核（腾讯 X5 等）不执行 <script type="module">，官方 HTML 壳
-# 能出来但 DOM 永不挂载，表现就是全白。这里把【同一份官方前端源码】用
-# OpenClaw 自带的 esbuild 重打成 classic IIFE + 去掉 @layer 的 CSS，
-# 由边缘 Worker 在检测到 DOM 未挂载时才加载。不是自造页面、不是替身界面。
-# 产物落在网关静态目录，随每次 install_openclaw 幂等重建，换 VM 不丢。
+# 截图实证：App 内嵌 WebView 不执行 <script type="module">，而官方内联的
+# mount-recovery 脚本会按 1/2/4/8s 反复 location.reload()，造成「启动失败
+# 面板闪一下就没了」、且任何延时加载的兼容包定时器都被反复清零。
+# 边缘 Worker 已移除官方内联脚本与 ESM 入口；这里把【同一份官方前端源码】
+# 用 OpenClaw 自带 esbuild 重打成 classic IIFE + 合并 CSS，由 guard.js
+# 立即加载挂载。不是自造页面、不是替身界面。换 VM 自动重建并分发。
 build_legacy_assets() {
   local D=/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets
   [ -d "$D" ] || return 0
-  if [ -s "$D/openclaw-legacy.js" ] && [ "$(stat -c%s "$D/openclaw-legacy.js" 2>/dev/null || echo 0)" -gt 1000000 ] \
-     && [ -s "$D/openclaw-legacy.css" ] && [ "$(stat -c%s "$D/openclaw-legacy.css" 2>/dev/null || echo 0)" -gt 100000 ] \
-     && [ -s "$D/openclaw-guard.js" ]; then
-    return 0
-  fi
+
+  # guard.js 极轻，每次都重写，确保换 VM / 升级后一定是最新版（立即加载）
+  cat > "$D/openclaw-guard.js" <<'GUARD'
+(function(){
+  var fb=document.getElementById("openclaw-mount-fallback");
+  var sum=document.getElementById("openclaw-mount-fallback-summary");
+  function say(m){ if(fb) fb.hidden=false; if(sum) sum.textContent=m; }
+  window.addEventListener("error",function(e){
+    say("加载出错："+(e.message||"unknown")+" @ "+String(e.filename||"").split("/").pop()+":"+(e.lineno||0));
+  });
+  document.documentElement.setAttribute("data-theme","light");
+  document.documentElement.setAttribute("data-theme-mode","light");
+  document.documentElement.setAttribute("data-theme-resolved","light");
+  say("正在加载 OpenClaw 控制台（首次约 40MB，请稍候）…");
+  var c=document.createElement("link"); c.rel="stylesheet";
+  c.href="/assets/openclaw-legacy.css"; document.head.appendChild(c);
+  var s=document.createElement("script"); s.src="/assets/openclaw-legacy.js";
+  s.onload=function(){
+    setTimeout(function(){
+      if(window.customElements && customElements.get("openclaw-app")){
+        if(fb) fb.hidden=true;
+        document.body.classList.remove("openclaw-mount-fallback-active");
+      }else{
+        say("控制台代码已加载，但界面未挂载（此 WebView 可能缺少 Web Components 支持）");
+      }
+    },1200);
+  };
+  s.onerror=function(){ say("控制台代码加载失败，请检查网络后重试"); };
+  document.head.appendChild(s);
+})();
+GUARD
+
+  local NEED_BUILD=0
+  if [ ! -s "$D/openclaw-legacy.js" ] || [ "$(stat -c%s "$D/openclaw-legacy.js" 2>/dev/null || echo 0)" -lt 1000000 ]; then NEED_BUILD=1; fi
+  if [ ! -s "$D/openclaw-legacy.css" ] || [ "$(stat -c%s "$D/openclaw-legacy.css" 2>/dev/null || echo 0)" -lt 100000 ]; then NEED_BUILD=1; fi
+
+  if [ "$NEED_BUILD" = "1" ]; then
   cat > /tmp/oc_legacy_build.mjs <<'NODE'
 import fs from 'node:fs';
 import path from 'node:path';
@@ -202,43 +235,30 @@ let css = '';
 for (const f of fs.readdirSync(D).filter(x => x.endsWith('.css') && !x.startsWith('openclaw-legacy')).sort()) {
   css += '/* ' + f + ' */\n' + stripLayer(fs.readFileSync(path.join(D, f), 'utf8')) + '\n';
 }
+// 官方主题变量在 control-ui/themes/*.css，由内联脚本按 localStorage 加载。
+// 内联脚本已被移除，这里把主题一并合并，classic 界面才有正确配色。
+const themeDir = path.join(path.dirname(D), 'themes');
+if (fs.existsSync(themeDir)) {
+  for (const f of fs.readdirSync(themeDir).filter(x => x.endsWith('.css')).sort()) {
+    css += '/* theme/' + f + ' */\n' + stripLayer(fs.readFileSync(path.join(themeDir, f), 'utf8')) + '\n';
+  }
+}
 fs.writeFileSync(path.join(D, 'openclaw-legacy.css'), css);
 console.log('legacy built: js=' + fs.statSync(outJs).size + 'B css=' + css.length + 'B layer_left=' + (css.match(/@layer/g) || []).length);
 NODE
-  if node /tmp/oc_legacy_build.mjs >> "$BOOT_LOG" 2>&1; then
-    # 官方 CSP 禁止内联脚本，巡检必须是同源外链 .js（script-src 'self' 允许）
-    cat > "$D/openclaw-guard.js" <<'GUARD'
-(function(){
-  var fired=false;
-  function ready(){
-    var b=document.body; if(!b) return false;
-    if(b.querySelector("wa-app,openclaw-app,#app,#root,[data-openclaw-root]")) return true;
-    return String(b.innerText||"").replace(/\s/g,"").length>40;
-  }
-  function go(){
-    if(fired) return; fired=true;
-    var fb=document.getElementById("openclaw-mount-fallback");
-    if(fb) fb.hidden=true;
-    document.body.classList.remove("openclaw-mount-fallback-active");
-    var c=document.createElement("link"); c.rel="stylesheet";
-    c.href="/assets/openclaw-legacy.css"; document.head.appendChild(c);
-    var s=document.createElement("script");
-    s.src="/assets/openclaw-legacy.js"; document.head.appendChild(s);
-  }
-  setTimeout(function(){ if(!ready()) go(); }, 3500);
-})();
-GUARD
-    # 网关可能服务 npm 安装目录，也可能服务保险箱解回的 cache 目录：都放一份
-    find / -type f -name 'index-*.js' -path '*control-ui*' 2>/dev/null | while read -r F; do
-      local DD; DD=$(dirname "$F")
-      cp -f "$D/openclaw-legacy.js" "$DD/openclaw-legacy.js" 2>/dev/null || true
-      cp -f "$D/openclaw-legacy.css" "$DD/openclaw-legacy.css" 2>/dev/null || true
-      cp -f "$D/openclaw-guard.js" "$DD/openclaw-guard.js" 2>/dev/null || true
-    done
-    log "官方 UI classic 等价构建完成（legacy.js / legacy.css，已分发全部静态目录）"
-  else
-    log "legacy 构建失败，下轮重试：$(tail -n 3 "$BOOT_LOG" | tr '\n' ' ')"
+    if ! node /tmp/oc_legacy_build.mjs >> "$BOOT_LOG" 2>&1; then
+      log "legacy 构建失败，下轮重试：$(tail -n 3 "$BOOT_LOG" | tr '\n' ' ')"
+    fi
   fi
+
+  # 分发到网关可能服务的所有静态目录（npm 安装目录 / 保险箱解回的 cache 目录）
+  find / -type f -name 'index-*.js' -path '*control-ui*' 2>/dev/null | while read -r F; do
+    local DD; DD=$(dirname "$F")
+    [ -s "$D/openclaw-legacy.js" ] && cp -f "$D/openclaw-legacy.js" "$DD/openclaw-legacy.js" 2>/dev/null || true
+    [ -s "$D/openclaw-legacy.css" ] && cp -f "$D/openclaw-legacy.css" "$DD/openclaw-legacy.css" 2>/dev/null || true
+    cp -f "$D/openclaw-guard.js" "$DD/openclaw-guard.js" 2>/dev/null || true
+  done
+  log "官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）"
 }
 
 # ---------- 4. 网关配置（只写一次，之后用户在 UI 里改的都保留） ----------
