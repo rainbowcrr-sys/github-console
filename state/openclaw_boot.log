@@ -1,21 +1,10 @@
-[oc 2026-12-04T10:12:50Z] boot start run=47313405249 model=qwen3:8b ctx=32768
-[oc 2026-12-04T10:12:50Z] 安装 Ollama
-[oc 2026-12-04T10:13:34Z] Ollama 安装完成
-[oc 2026-12-04T10:13:34Z] 拉起 ollama serve
-[oc 2026-12-04T10:13:38Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
-[oc 2026-12-04T10:13:38Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
-[oc 2026-12-04T10:14:05Z] OpenClaw CLI 安装完成
-[oc 2026-12-04T10:14:05Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T10:14:11Z] 拉起 OpenClaw 专用隧道
-[oc 2026-12-04T10:14:16Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T10:14:50Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T10:15:20Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T10:15:50Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T10:16:20Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T10:16:50Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T10:17:20Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T10:17:50Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T10:18:21Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T10:18:51Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T10:19:22Z] 写状态 status=ready url=https://providers-briefly-mouse-opened.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T10:24:01Z] 写状态 status=ready url=https://providers-briefly-mouse-opened.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T10:26:08Z] boot start run=47315463442 model=qwen3:8b ctx=32768
+[oc 2026-12-04T10:26:09Z] 安装 Ollama
+[oc 2026-12-04T10:27:05Z] Ollama 安装完成
+[oc 2026-12-04T10:27:05Z] 模型权重已归集到 /home/runner/ollama-models
+[oc 2026-12-04T10:27:05Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
+[oc 2026-12-04T10:27:05Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
+[oc 2026-12-04T10:27:31Z] OpenClaw CLI 安装完成
+[oc 2026-12-04T10:27:31Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T10:27:37Z] 拉起 OpenClaw 专用隧道
+[oc 2026-12-04T10:27:41Z] 本机为预热/旧机，不写状态（等主站切到本台）
