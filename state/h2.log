@@ -1,7 +1,0 @@
-=== FORCE-HEAL 2026-12-04T13:59:07Z run=47324359538 ===
-  readyz=200
-  URL=
-persist ok: state/openclaw_services.json 200
-  persist_rc=0
-  /k=503
-=== HEAL2_DONE ===
