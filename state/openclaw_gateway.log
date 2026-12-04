@@ -171,3 +171,4 @@
 2026-12-04T01:29:14.001+00:00 [gateway] startup phase: startup.maintenance.channels 9.1ms total=23312.0ms rssMb=1888.5 heapUsedMb=357.8 workers=22 workerHeapSamples=19/22 workerHeapMb=939.8 workerHeapSource=cached
 2026-12-04T01:29:14.002+00:00 [gateway] startup phase: startup.maintenance.pairing 6.5ms total=23312.8ms rssMb=1888.5 heapUsedMb=357.9 workers=22 workerHeapSamples=19/22 workerHeapMb=939.8 workerHeapSource=cached
 2026-12-04T01:29:14.004+00:00 [gateway] startup phase: post-ready.startup-maintenance 13.4ms total=23315.3ms rssMb=1888.5 heapUsedMb=358.1 workers=22 workerHeapSamples=19/22 workerHeapMb=939.8 workerHeapSource=cached
+2026-12-04T01:44:13.167+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15586 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=8.6 projectionQueryMs=n/a->n/a limited=false
