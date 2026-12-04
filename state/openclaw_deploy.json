@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T15:25:08Z",
+  "at": "2026-12-04T15:27:46Z",
   "steps": [
     {
       "name": "upload_openclaw-edge",
@@ -52,6 +52,8 @@
   "public": {
     "no_cookie_http": 404,
     "no_cookie_body": "Not Found ",
+    "key_body_head": "<!doctype html> <html lang=\"zh-CN\" data-theme=\"light\" data-theme-mode=\"light\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\"> <meta name=\"color-scheme\" content=\"light\"> <title>OpenClaw Control</title> <style>",
+    "root_body_head": "<!doctype html> <html lang=\"zh-CN\" data-theme=\"light\" data-theme-mode=\"light\"> <head> <meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\"> <meta name=\"color-scheme\" content=\"light\"> <title>OpenClaw Control</title> <style>",
     "key_http": 200,
     "set_cookie_ok": true,
     "samesite_none": true,
