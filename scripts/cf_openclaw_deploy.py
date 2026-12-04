@@ -238,7 +238,7 @@ def main():
                'key_http': ck, 'set_cookie_ok': (COOKIE + '=' in setck),
                'with_cookie_http': c1,
                'with_cookie_body': b1[:200].replace('\n', ' '),
-               'compat_http': cc, 'compat_es5': ('XMLHttpRequest' in bc),
+               'compat_http': cc, 'compat_es5': ('XMLHttpRequest' in bc and '兼容模式' in bc),
                'bridge_http': cb, 'bridge_body': bb[:120].replace('\n', ' ')}
         print('  第 %d 次 -> 无Cookie %s / 私有链接 %s(种Cookie %s) / 官方 %s / 兼容 %s / 桥 %s'
               % (i + 1, c0, ck, pub['set_cookie_ok'], c1, cc, cb), flush=True)
