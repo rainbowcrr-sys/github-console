@@ -1,0 +1,11 @@
+=== URL-HEAL 2026-12-04T14:02:33Z run=47324359538 ===
+  pid=21640 fd1=/tmp/cf_openclaw.log
+  命中 /tmp/cf_openclaw.log -> https://narrative-nursery-epson-netscape.trycloudflare.com
+  URL=https://narrative-nursery-epson-netscape.trycloudflare.com
+  隧道直连 readyz=200
+persist ok: state/openclaw_services.json 200
+  persist_rc=0
+  /k=200
+  bytes=20979  noscript=1  guard=1
+  /guide=200
+=== UH_DONE ===
