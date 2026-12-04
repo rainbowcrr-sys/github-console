@@ -1,28 +1,37 @@
-[oc 2026-12-04T12:20:24Z] boot start run=47327301161 model=qwen3:8b ctx=32768
-[oc 2026-12-04T12:20:25Z] 安装/切换 OpenClaw CLI 到 2026.9.37（当前 2026.12.2，Node v24.22.3）
-[oc 2026-12-04T12:20:36Z] OpenClaw CLI 2026.9.37 就绪
-[oc 2026-12-04T12:20:36Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:20:43Z] 写状态 status=switching url=https://latin-forecast-yarn-bill.trycloudflare.com model=1 gw=0
+[oc 2026-12-04T12:20:31Z] boot start run=47324359538 model=qwen3:8b ctx=32768
+[oc 2026-12-04T12:20:32Z] 安装/切换 OpenClaw CLI 到 2026.9.37（当前 2026.12.2，Node v24.22.3）
+[oc 2026-12-04T12:20:38Z] 写状态 status=switching url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=0
+[oc 2026-12-04T12:20:49Z] OpenClaw CLI 2026.9.37 就绪
 [oc 2026-12-04T12:20:49Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:21:04Z] 写状态 status=switching url=https://latin-forecast-yarn-bill.trycloudflare.com model=1 gw=0
-[oc 2026-12-04T12:21:08Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:20:56Z] 写状态 status=switching url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=0
+[oc 2026-12-04T12:20:58Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:21:20Z] 拉起 OpenClaw Gateway（readyz=000000）
 [oc 2026-12-04T12:21:24Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:21:34Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:21:51Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:22:00Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:21:46Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:21:50Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:22:13Z] 拉起 OpenClaw Gateway（readyz=000000）
 [oc 2026-12-04T12:22:17Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:22:27Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:22:43Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:22:53Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:23:10Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:23:20Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:23:36Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:23:46Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:24:02Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:24:13Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:24:29Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:24:36Z] 写状态 status=switching url=https://latin-forecast-yarn-bill.trycloudflare.com model=1 gw=0
-[oc 2026-12-04T12:24:39Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:24:46Z] 写状态 status=switching url=https://latin-forecast-yarn-bill.trycloudflare.com model=1 gw=0
-[oc 2026-12-04T12:24:56Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:25:07Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:22:24Z] 写状态 status=switching url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=0
+[oc 2026-12-04T12:22:39Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:22:44Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:23:06Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:23:15Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:23:21Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:23:32Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:23:39Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:23:41Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:23:48Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:23:59Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:24:05Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:24:08Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:24:14Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:24:25Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:24:31Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:24:34Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:24:41Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:24:52Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:24:58Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:25:01Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:25:07Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:25:18Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:25:24Z] 本机为预热/旧机，不写状态（等主站切到本台）
