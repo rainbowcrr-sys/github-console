@@ -252,6 +252,12 @@ def main():
         xfo_gone = not (hk.get('X-Frame-Options') or hk.get('x-frame-options'))
         frame_ok = "frame-ancestors 'none'" not in csp_val
         inline_script_gone = 'setTimeout(function(){if(!ready())' not in (bk or '')
+        # 官方内联脚本会在 module 未挂载时反复 location.reload()，必须全部移除；
+        # 官方 ESM 入口也必须移除，否则 recovery 永远判定失败。
+        inline_official = re.findall(r'<script\b(?![^>]*\bsrc\s*=)[^>]*>', bk or '', re.I)
+        official_inline_removed = (len(inline_official) == 0)
+        module_entry_removed = not re.search(r'<script\b[^>]*type\s*=\s*["\']module["\']', bk or '', re.I)
+        guard_at_body_end = (bk or '').rfind('openclaw-guard.js') > (bk or '').find('openclaw-mount-fallback')
         # 官方 mount-fallback 默认 hidden 是纯白屏根因：必须已去掉
         fb = re.search(r'<section[^>]*id="openclaw-mount-fallback"[^>]*>', bk or '', re.S)
         fallback_visible = bool(fb) and not re.search(r'\bhidden\b', fb.group(0))
@@ -273,18 +279,23 @@ def main():
                'guard_js_http': lg,
                'guard_in_html': ('openclaw-guard.js' in (bk or '')),
                'no_inline_guard': inline_script_gone,
+               'official_inline_removed': official_inline_removed,
+               'module_entry_removed': module_entry_removed,
+               'guard_at_body_end': guard_at_body_end,
                'fallback_visible': fallback_visible, 'noscript_ok': noscript_ok,
                'xfo_gone': xfo_gone, 'frame_ancestors_ok': frame_ok}
-        print('  第 %d 次 -> 无Cookie %s / 原版 %s / 资源 %s / legacy %s,%s / '
-              '巡检 %s(%s) / fallback可见 %s / noscript %s / XFO去除 %s / frame %s'
-              % (i + 1, c0, pub['key_is_official'], asset_no_cookie,
-                 lj, lc, pub['guard_in_html'], lg, fallback_visible,
-                 noscript_ok, xfo_gone, frame_ok), flush=True)
+        print('  第 %d 次 -> 原版 %s / 资源 %s / legacy %s,%s / guard %s / '
+              '内联已移除 %s / module已移除 %s / fallback %s / noscript %s'
+              % (i + 1, pub['key_is_official'], asset_no_cookie, lj, lc, lg,
+                 official_inline_removed, module_entry_removed,
+                 fallback_visible, noscript_ok), flush=True)
         if (c0 == 404 and pub['key_is_official'] and pub['set_cookie_ok']
                 and pub['samesite_none'] and pub['root_is_official']
                 and cf in (200, 503) and asset_no_cookie == 200
                 and lj == 200 and lc == 200 and lg == 200
                 and pub['guard_in_html'] and pub['no_inline_guard']
+                and official_inline_removed and module_entry_removed
+                and guard_at_body_end
                 and fallback_visible and noscript_ok
                 and xfo_gone and frame_ok):
             break
@@ -301,6 +312,9 @@ def main():
                  and pub.get('guard_js_http') == 200
                  and pub.get('guard_in_html') is True
                  and pub.get('no_inline_guard') is True
+                 and pub.get('official_inline_removed') is True
+                 and pub.get('module_entry_removed') is True
+                 and pub.get('guard_at_body_end') is True
                  and pub.get('fallback_visible') is True
                  and pub.get('noscript_ok') is True
                  and pub.get('xfo_gone') is True
