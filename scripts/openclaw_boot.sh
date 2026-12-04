@@ -532,6 +532,16 @@ while true; do
     c=$(http_code "http://127.0.0.1:$GW_PORT/")
     [ "$c" = "200" ] || [ "$c" = "401" ] && GW_OK=1
   fi
+  # 首次启动慢：ensure_gateway 的 sleep 6 / ollama pull 可能还没完成，
+  # 别让保守判定把状态写成 switching（换 VM 后会白等几分钟 503）。
+  if [ "$GW_OK" != "1" ]; then
+    c=$(http_code "http://127.0.0.1:$GW_PORT/readyz")
+    [ "$c" = "200" ] && GW_OK=1
+  fi
+  if [ "$MODEL_OK" != "1" ] && curl -fsS --max-time 5 \
+       http://127.0.0.1:11434/api/tags 2>/dev/null | grep -q "$OC_MODEL"; then
+    MODEL_OK=1
+  fi
   URL=$(ensure_tunnel)
 
   P=$(primary)
