@@ -1,8 +1,9 @@
-=== URL-HEAL 2026-12-04T14:02:33Z run=47324359538 ===
-  pid=21640 fd1=/tmp/cf_openclaw.log
-  命中 /tmp/cf_openclaw.log -> https://narrative-nursery-epson-netscape.trycloudflare.com
-  URL=https://narrative-nursery-epson-netscape.trycloudflare.com
+=== URL-HEAL 2026-12-04T14:02:34Z run=47346487738 ===
+  pid=21509 fd1=/tmp/cf_heal.log
+  命中 /tmp/cf_heal.log -> https://latitude-dropped-wholesale-system.trycloudflare.com
+  URL=https://latitude-dropped-wholesale-system.trycloudflare.com
   隧道直连 readyz=200
+persist retry 0 409 is at f74c51af2471b02b3e00b79c7bddebd822fee3c3 but expected 2f275b9ae0a8481a119b91b670ba7b0b514e5fb6
 persist ok: state/openclaw_services.json 200
   persist_rc=0
   /k=200
