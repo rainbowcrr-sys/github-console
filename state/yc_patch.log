@@ -1,4 +1,4 @@
-=== YC-PATCH 2026-12-04T11:38:42Z ===
+=== YC-PATCH 2026-12-04T11:38:43Z ===
 -- 三个缺失 SDK 在 dist 里是否真有文件 --
   command-auth               不存在
   channel-reply-pipeline     不存在
