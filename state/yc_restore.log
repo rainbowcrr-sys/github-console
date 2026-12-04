@@ -1,0 +1,7 @@
+=== YC-RESTORE 2026-12-04T11:55:04Z ===
+  removed_exports= 0
+  command -v openclaw = /home/runner/.openclaw-cli/bin/openclaw
+  readyz=200
+  /k=200
+  /guide=200
+=== YC_RESTORE_DONE ===
