@@ -4,7 +4,10 @@
 //   → 校验通过种一年 HttpOnly Cookie → 直接返回【OpenClaw 原版 Control UI】
 //   → 之后所有请求凭 Cookie 放行，原样透传到源站网关，不改一个字节
 //
-// 没有任何自造页面、没有兜底界面、没有注入脚本、没有跳转。
+// 没有任何自造页面、没有兜底界面、没有注入脚本、没有跳转，HTML 正文一个字节不改。
+// App 内嵌是第三方上下文：Cookie 用 SameSite=None 才会回传；官方页面自身的
+// 同源静态资源（/assets/*、favicon、manifest）额外放行，避免不存 Cookie 的
+// WebView 把全部 JS/CSS 打成 404 而白屏。HTML 入口与 API/WS 仍严格挡。
 // 仓库里只有模板：盐 / 摘要 / Cookie 值三个占位符由部署脚本在 runner 里
 // 从 Actions Secret 算出后替换。口令明文、摘要、Cookie 值都不进仓库。
 const SALT = '__OC_SALT__';
@@ -122,8 +125,10 @@ function upstream(request, u0, s, path) {
 
 function gateHeaders() {
   return {
+    // App 内嵌 WebView 属于第三方上下文：SameSite=Lax 不会在页面子资源请求上回传，
+    // 导致官方 UI 的全部 JS/CSS 被 gate 挡成 404 → 只剩白屏。None + Secure 才回传。
     'Set-Cookie': COOKIE + '=' + GATE +
-      '; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax',
+      '; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=None',
     'Content-Type': 'text/html; charset=utf-8',
     'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
     'Pragma': 'no-cache', 'Expires': '0',
@@ -150,6 +155,15 @@ async function gatePass(request, u0) {
   } catch (e) { return recovering(String(e && e.message || e).slice(0, 90)); }
 }
 
+// 原版 Control UI 自己引用的同源静态资源：/assets/*、favicon、manifest 等。
+// 这些只是官方前端代码，不含任何用户数据；放行它们才能让不回传 Cookie 的
+// 内嵌 WebView 把原版界面真正渲染出来。HTML 文档入口仍然严格挡。
+function isOfficialAsset(path) {
+  if (path.indexOf('/assets/') === 0) return true;
+  return /\.(js|mjs|css|map|png|svg|ico|webp|jpe?g|gif|woff2?|ttf|webmanifest|json)$/i
+    .test(path.split('?')[0]);
+}
+
 async function handle(request) {
   var u0 = new URL(request.url);
   var isKeyPath = (u0.pathname === '/k' || u0.pathname === '/k/');
@@ -158,7 +172,6 @@ async function handle(request) {
     return await gatePass(request, u0);
   }
   if (isKeyPath) return notFound();
-  if (!await gateOk(request)) return notFound();
 
   var s = await state();
   if (!s || s.status !== 'ready' || !s.url) return switching();
@@ -166,6 +179,9 @@ async function handle(request) {
   if (!isFinite(ageMs) || ageMs > 12 * 60 * 1000) {
     return recovering('状态心跳超时，等待新 VM 接管');
   }
+
+  // HTML 文档 / API / WS 仍必须带门 Cookie；官方静态资源例外。
+  if (!isOfficialAsset(u0.pathname) && !await gateOk(request)) return notFound();
 
   // /full 与根域都落到官方首页；其余路径原样透传（官方 UI 的静态资源、API、WS）。
   var path = (u0.pathname === '/full' || u0.pathname === '/full/') ? '/' : undefined;
