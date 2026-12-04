@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261204T231814Z",
+  "updated_at": "20261204T232926Z",
   "count": 400,
   "files": [
     {
@@ -32,7 +32,11 @@
     },
     {
       "name": "home/runner/autostart/openclaw-boot.sh",
-      "size": 31359
+      "size": 31497
+    },
+    {
+      "name": "home/runner/oc_boot.sh",
+      "size": 31497
     },
     {
       "name": "opt/volume-initializer/initialize-volume.sh",
@@ -1597,10 +1601,6 @@
     {
       "name": "etc/php/8.5/mods-available/bz2.ini",
       "size": 66
-    },
-    {
-      "name": "etc/php/8.5/mods-available/calendar.ini",
-      "size": 74
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
