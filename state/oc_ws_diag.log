@@ -1,0 +1,17 @@
+=== WS-DIAG 2026-12-04T10:58:17Z ===
+boot_bytes=1864567
+-- WebSocket 构造 --
+-- ws 路径字符串 --
+-- /api 路径 --
+-- 服务端路由 --
+-- 探 WS 候选 --
+  /ws                    400
+  /rpc                   400
+  /socket                400
+  /events                400
+  /api/ws                400
+  /__openclaw__/ws       400
+-- Ollama 直连 --
+  models_http=200
+{"models":[{"name":"qwen3:8b","model":"qwen3:8b","modified_at":"2026-12-04T10:27:36.840536097Z","size":5225388164,"digest":"500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41","details":{"parent_model":"","
+=== WS_DIAG_DONE ===
