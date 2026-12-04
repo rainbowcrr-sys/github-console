@@ -1,1 +1,47 @@
-=== CLEAN 2026-12-04T16:18:28Z run=47358964452 ===
+=== CLEAN 2026-12-04T16:17:09Z run=47372067420 ===
+## 1) 盘点
+  systemd ollama: active
+  ollama 进程:
+      18955       1 ollama         07:10 /usr/local/bin/ollama serve
+      19585       1 runner         02:14 node /home/runner/ollama-proxy.mjs
+      19915   19467 runner         00:00 grep -E [o]llama|llama-server
+  /api/tags 完整:
+    {"models":[{"name":"qwen3:8b","model":"qwen3:8b","modified_at":"2026-12-04T16:16:47.080469817Z","size":5225388164,"digest":"500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41","details":{"parent_model":"","format":"gguf","family":"qwen3","families":["qwen3"],"parameter_size":"8.2B","quantization_level":"Q4_K_M","context_length":40960,"embedding_length":4096,"runner":"ggml"},"capabilities":["completion","tools","thinking"]}]}
+  gateway 进程:
+      19696       1       01:52 openclaw-gateway
+  模型目录:
+    /usr/share/ollama/.ollama/models : blobs=6 manifests=1
+      /usr/share/ollama/.ollama/models/manifests/registry.ollama.ai/library/qwen3/8b
+    /home/runner/ollama-models : blobs=0 manifests=0
+    /root/.ollama/models : blobs=0 manifests=0
+    /var/lib/ollama/models : blobs=0 manifests=0
+## 2) 停 systemd ollama 并杀净
+  残留:
+      19585 node /home/runner/ollama-proxy.mjs
+      20051 grep -E [o]llama|llama-server
+## 3) 选有 manifest 的目录
+  选用=/usr/share/ollama/.ollama/models
+## 4) 手动起 Ollama（明确 OLLAMA_MODELS）
+[1] 20059
+  tags:
+    {"models":[{"name":"qwen3:8b","model":"qwen3:8b","modified_at":"2026-12-04T16:16:47.080469817Z","size":5225388164,"digest":"500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41","details":{"parent_model":"","format":"gguf","family":"qwen3","families":["qwen3"],"parameter_size":"8.2B","quantization_level":"Q4_K_M","context_length":40960,"embedding_length":4096,"runner":"ggml"},"capabili
+  ollama list:
+    NAME        ID              SIZE      MODIFIED       
+    qwen3:8b    500a1f067a9f    5.2 GB    42 seconds ago    
+## 5) 代理 / 网关只留一个
+[1] 20127
+[1] 20152
+  gw=1 readyz=200 proxy=200
+## 6) 真跑 agent（限时 150s）
+  Command exited with non-zero status 124
+    耗时=150.07 s
+## 7) 网关日志
+  [90m2026-12-04T16:17:53.178+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=a7936e44ec8242319b114454304c0a00 ✅[39m
+  [90m2026-12-04T16:19:11.054+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] connection closed: code=4014, reason=instanceid conflict[39m
+  [90m2026-12-04T16:19:11.055+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS closed: code=4014, reason=instanceid conflict[39m
+  [90m2026-12-04T16:19:11.061+00:00[39m [32m[yuanbao][39m [31m[yuanbao:2.18.3][ws] [default] WS error: Connection closed with non-retryable code=4014: instanceid conflict[39m
+## 8) 公网
+  /k=200
+  /full=503
+  /guide=200
+=== CL_DONE ===
