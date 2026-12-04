@@ -1,11 +1,11 @@
 {
-  "status": "switching",
+  "status": "ready",
   "url": "https://usc-arrive-closing-speed.trycloudflare.com",
   "vm_id": "47346487738",
   "model": "qwen3:8b",
   "context_tokens": 32768,
   "model_ready": true,
-  "version": 1796394282488,
-  "updated_at": "2026-12-04T14:24:42Z",
+  "version": 1796394306941,
+  "updated_at": "2026-12-04T14:25:06Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
