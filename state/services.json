@@ -1,13 +1,13 @@
 {
-  "status": "switching",
+  "status": "ready",
   "site": "https://incident-median-particles-nebraska.trycloudflare.com",
   "io": "https://domain-quantity-rise-andale.trycloudflare.com",
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796400644315,
+  "version": 1796400653175,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-04T16:10:44Z",
+  "updated_at": "2026-12-04T16:10:53Z",
   "ssh": {
     "host": "vaksz-3-42-157-141.run.pinggy-free.link",
     "port": 38083,
