@@ -8,3 +8,11 @@
 [oc 2026-12-04T10:27:31Z] 拉起 OpenClaw Gateway（readyz=000000）
 [oc 2026-12-04T10:27:37Z] 拉起 OpenClaw 专用隧道
 [oc 2026-12-04T10:27:41Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T10:28:06Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T10:28:27Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T10:28:47Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T10:29:08Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T10:29:29Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T10:29:49Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T10:30:11Z] 写状态 status=ready url=https://alto-clients-soonest-years.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T10:30:54Z] 写状态 status=ready url=https://alto-clients-soonest-years.trycloudflare.com model=1 gw=1
