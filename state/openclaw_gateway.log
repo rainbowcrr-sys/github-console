@@ -1,67 +1,38 @@
-[90m2026-12-04T14:24:43.797+00:00[39m [36m[gateway][39m [36mloading configuration…[39m
-[90m2026-12-04T14:24:43.823+00:00[39m [36m[gateway][39m [36mresolving authentication…[39m
-[90m2026-12-04T14:24:43.825+00:00[39m [36m[gateway][39m [36mstarting...[39m
-[90m2026-12-04T14:24:44.127+00:00[39m [36m[gateway][39m [36mshutdown budget at startup: drain=75000ms shutdown=85000ms reserve=10000ms exitMargin=5000ms; source=systemd system hosted-compute-agent.service TimeoutStopUSec=90000ms[39m
-[90m2026-12-04T14:24:44.230+00:00[39m [36m[gateway][39m [36mspawn broker ready pid=26025[39m
-[90m2026-12-04T14:24:45.163+00:00[39m [36m[gateway][39m [36mauto-enabled plugins for this runtime without writing config:[39m
-[36m- ollama/qwen3:8b model configured, enabled automatically.[39m
-[90m2026-12-04T14:24:46.550+00:00[39m [36m[gateway][39m [36mstarting HTTP server...[39m
-[90m2026-12-04T14:24:46.661+00:00[39m [32m[health-monitor][39m [36mstarted (interval: 300s, startup-grace: 60s, channel-connect-grace: 120s)[39m
-[90m2026-12-04T14:24:48.856+00:00[39m [36m[gateway][39m [36magent model: ollama/qwen3:8b (thinking=off, fast=off)[39m
-[90m2026-12-04T14:24:48.856+00:00[39m [36m[gateway][39m [36mhttp server listening (3 plugins: memory-core, ollama, openclaw-plugin-yuanbao; 4.7s)[39m
-[90m2026-12-04T14:24:48.857+00:00[39m [36m[gateway][39m [36mlog file: /tmp/openclaw/openclaw-2026-12-04.log[39m
-[90m2026-12-04T14:24:48.857+00:00[39m [36m[gateway][39m [36mnative runtime: {"pid":25865,"platform":"linux","arch":"x64","node":"24.22.3","v8":"13.6.233.17-node.63","uv":"1.52.1","openssl":"3.5.9","sqlite":"3.54.1"}[39m
-[90m2026-12-04T14:24:48.858+00:00[39m [36m[gateway][39m [36mworker startup state: {"workerCount":5,"workerLifecycle":[{"script":"other","started":1,"retired":[{"reason":"exit","count":1}]},{"script":"sqlite-store.worker.js","started":1,"retired":[]},{"script":"openclaw-state-lease-heartbeat.worker.js","started":1,"retired":[]},{"script":"openclaw-state-read.worker.js","started":1,"retired":[]},{"script":"session-transcript.worker.js","started":2,"retired":[]}],"compute":{"limit":3,"active":0,"waitingPools":0,"pendingTasks":0,"pendingBytes":0}}[39m
-[90m2026-12-04T14:24:48.876+00:00[39m [36m[gateway][39m [36mstarting channels and sidecars...[39m
-[90m2026-12-04T14:24:49.254+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] resolveWsAuth params: {}[39m
-[90m2026-12-04T14:24:49.259+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][http] signing token: url=ht…oken[39m
-[90m2026-12-04T14:24:49.260+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][http] sign-token params {"app_key":"JRC****oNs","nonce":"7c9999442bb34ff34e72f8671d71a4b6","signature":"a8d****26a","timestamp":"2026-12-04T22:24:49+08:00"}[39m
-[90m2026-12-04T14:24:49.413+00:00[39m [36m[gateway][39m [36mstartup outcomes: internal-hooks=skipped (not-configured); internal-startup-hook=skipped (no-handlers-loaded); gateway-start-hooks=scheduled; gmail-watcher=skipped (hooks-disabled); gmail-model=skipped (not-configured)[39m
-[90m2026-12-04T14:24:49.422+00:00[39m [36m[gateway][39m [36mready[39m
-[90m2026-12-04T14:24:49.486+00:00[39m [36m[heartbeat][39m [36mstarted[39m
-[90m2026-12-04T14:24:49.904+00:00[39m [31m[state/database-verify][39m [36mdatabase integrity verification passed[39m
-[90m2026-12-04T14:24:51.255+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][http] sign-token success: bot_id=bot_97fe233666eb46fcbf62ac3052ae68eb[39m
-[90m2026-12-04T14:24:51.256+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][http] [default][token-timer] scheduled refresh: 2073600s later (duration=2592000s, margin=300s, clamped to max safe timeout)[39m
-[90m2026-12-04T14:24:51.256+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] ✍️ sign-token done uid=bot_97fe233666eb46fcbf62ac3052ae68eb (bot_id=bot_97fe233666eb46fcbf62ac3052ae68eb, botId=bot_97fe233666eb46fcbf62ac3052ae68eb)[39m
-[90m2026-12-04T14:24:51.258+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] initializing WebSocket client {"connection":{"gatewayUrl":"wss://bot-wss.yuanbao.tencent.com/wss/connection","auth":{"bizId":"ybBot","uid":"bot_97fe233666eb46fcbf62ac3052ae68eb","source":"web","token":"***"}},"config":{"maxReconnectAttempts":100}}[39m
-[90m2026-12-04T14:24:51.259+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: connecting[39m
-[90m2026-12-04T14:24:51.259+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] connecting to wss://bot-wss.yuanbao.tencent.com/wss/connection[39m
-[90m2026-12-04T14:24:52.317+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:24:52.745+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] WebSocket connected, sending auth...[39m
-[90m2026-12-04T14:24:52.746+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: authenticating[39m
-[90m2026-12-04T14:24:52.754+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] sending auth-bind request...[39m
-[90m2026-12-04T14:24:53.084+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] auth success: connectId=6130310c9fa24651885ddee7274d0f12[39m
-[90m2026-12-04T14:24:53.085+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: connected[39m
-[90m2026-12-04T14:24:53.086+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=6130310c9fa24651885ddee7274d0f12 ✅[39m
-[90m2026-12-04T14:24:53.089+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [sync] sending SyncInformation request {"syncType":1,"botVersion":"2026.9.37","pluginVersion":"2.18.3"}[39m
-[90m2026-12-04T14:24:53.750+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] bot owner cached: ownerId=uJp0b2XRp1urntRj9BqGgjDiIdqVQ1b49/K7XSaY27gwVFC1HLHzx5qq7AG0zjPq[39m
-[90m2026-12-04T14:25:52.325+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:26:52.332+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:27:52.351+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:28:52.357+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:29:49.749+00:00[39m [31m[state/database-verify][39m [36mdatabase integrity verification passed[39m
-[90m2026-12-04T14:29:49.749+00:00[39m [31m[state/database-verify][39m [36mdatabase integrity verification passed[39m
-[90m2026-12-04T14:29:52.365+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:30:20.198+00:00[39m [31m[state/database-verify][39m [36mdatabase integrity verification passed[39m
-[90m2026-12-04T14:30:52.371+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:31:52.377+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:32:52.384+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:33:52.393+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:34:52.399+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:35:52.406+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:36:52.412+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:37:52.418+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:38:52.425+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:39:52.432+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:40:52.439+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:41:52.445+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:42:52.453+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:43:52.460+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:44:52.467+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:45:52.474+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:46:52.481+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:47:52.488+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:48:52.494+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:49:52.500+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:50:52.507+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
-[90m2026-12-04T14:51:52.513+00:00[39m [36m[cron/maintenance][39m [33mHeld agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.[39m
+2026-12-04T15:01:55.522+00:00 [gateway] loading configuration…
+2026-12-04T15:01:55.740+00:00 [gateway] resolving authentication…
+2026-12-04T15:01:55.742+00:00 [gateway] starting...
+2026-12-04T15:01:55.993+00:00 [gateway] shutdown budget at startup: drain=75000ms shutdown=85000ms reserve=10000ms exitMargin=5000ms; source=systemd system hosted-compute-agent.service TimeoutStopUSec=90000ms
+2026-12-04T15:01:56.092+00:00 [gateway] spawn broker ready pid=19746
+2026-12-04T15:01:56.841+00:00 [gateway] auto-enabled plugins for this runtime without writing config:
+- ollama/qwen3:8b model configured, enabled automatically.
+[state/agent-db] agent database integrity gate
+2026-12-04T15:01:58.157+00:00 [session-sqlite] reclamation worker retired reason=exclusive-handoff kind=canonical-validation ageMs=548 opsServed=1
+2026-12-04T15:01:58.688+00:00 [gateway] starting HTTP server...
+2026-12-04T15:01:58.803+00:00 [health-monitor] started (interval: 300s, startup-grace: 60s, channel-connect-grace: 120s)
+2026-12-04T15:02:00.524+00:00 [gateway] agent model: ollama/qwen3:8b (thinking=off, fast=off)
+2026-12-04T15:02:00.525+00:00 [gateway] http server listening (3 plugins: memory-core, ollama, openclaw-plugin-yuanbao; 4.5s)
+2026-12-04T15:02:00.525+00:00 [gateway] log file: /tmp/openclaw/openclaw-2026-12-04.log
+2026-12-04T15:02:00.525+00:00 [gateway] native runtime: {"pid":19658,"platform":"linux","arch":"x64","node":"24.22.3","v8":"13.6.233.17-node.63","uv":"1.52.1","openssl":"3.5.9","sqlite":"3.54.1"}
+2026-12-04T15:02:00.526+00:00 [gateway] worker startup state: {"workerCount":5,"workerLifecycle":[{"script":"other","started":1,"retired":[{"reason":"exit","count":1}]},{"script":"sqlite-store.worker.js","started":1,"retired":[]},{"script":"openclaw-state-lease-heartbeat.worker.js","started":1,"retired":[]},{"script":"openclaw-state-read.worker.js","started":1,"retired":[]},{"script":"session-accessor.sqlite-archive.worker.js","started":1,"retired":[{"reason":"closed","count":1}]},{"script":"session-transcript.worker.js","started":2,"retired":[]}],"compute":{"limit":3,"active":0,"waitingPools":0,"pendingTasks":0,"pendingBytes":0}}
+2026-12-04T15:02:00.550+00:00 [gateway] starting channels and sidecars...
+2026-12-04T15:02:00.915+00:00 [yuanbao] [yuanbao:2.18.3][ws] [default] resolveWsAuth params: {}
+2026-12-04T15:02:00.920+00:00 [yuanbao] [yuanbao:2.18.3][http] signing token: url=ht…oken
+2026-12-04T15:02:00.920+00:00 [yuanbao] [yuanbao:2.18.3][http] sign-token params {"app_key":"JRC****oNs","nonce":"ab8c2be217e0d775de2546e8105e8266","signature":"df4****353","timestamp":"2026-12-04T23:02:00+08:00"}
+2026-12-04T15:02:01.066+00:00 [gateway] startup outcomes: internal-hooks=skipped (not-configured); internal-startup-hook=skipped (no-handlers-loaded); gateway-start-hooks=scheduled; gmail-watcher=skipped (hooks-disabled); gmail-model=skipped (not-configured)
+2026-12-04T15:02:01.075+00:00 [gateway] ready
+2026-12-04T15:02:01.125+00:00 [heartbeat] started
+2026-12-04T15:02:01.893+00:00 [yuanbao] [yuanbao:2.18.3][http] sign-token success: bot_id=bot_97fe233666eb46fcbf62ac3052ae68eb
+2026-12-04T15:02:01.897+00:00 [yuanbao] [yuanbao:2.18.3][http] [default][token-timer] scheduled refresh: 2073600s later (duration=2592000s, margin=300s, clamped to max safe timeout)
+2026-12-04T15:02:01.899+00:00 [yuanbao] [yuanbao:2.18.3][ws] [default] ✍️ sign-token done uid=bot_97fe233666eb46fcbf62ac3052ae68eb (bot_id=bot_97fe233666eb46fcbf62ac3052ae68eb, botId=bot_97fe233666eb46fcbf62ac3052ae68eb)
+2026-12-04T15:02:01.904+00:00 [yuanbao] [yuanbao:2.18.3][ws] initializing WebSocket client {"connection":{"gatewayUrl":"wss://bot-wss.yuanbao.tencent.com/wss/connection","auth":{"bizId":"ybBot","uid":"bot_97fe233666eb46fcbf62ac3052ae68eb","source":"web","token":"***"}},"config":{"maxReconnectAttempts":100}}
+2026-12-04T15:02:01.905+00:00 [yuanbao] [yuanbao:2.18.3][ws] [default] WS state: connecting
+2026-12-04T15:02:01.905+00:00 [yuanbao] [yuanbao:2.18.3][ws] connecting to wss://bot-wss.yuanbao.tencent.com/wss/connection
+2026-12-04T15:02:02.850+00:00 [yuanbao] [yuanbao:2.18.3][ws] WebSocket connected, sending auth...
+2026-12-04T15:02:02.851+00:00 [yuanbao] [yuanbao:2.18.3][ws] [default] WS state: authenticating
+2026-12-04T15:02:02.871+00:00 [yuanbao] [yuanbao:2.18.3][ws] sending auth-bind request...
+2026-12-04T15:02:03.112+00:00 [yuanbao] [yuanbao:2.18.3][ws] auth success: connectId=1e227db166ed4207afccff45054903f4
+2026-12-04T15:02:03.112+00:00 [yuanbao] [yuanbao:2.18.3][ws] [default] WS state: connected
+2026-12-04T15:02:03.114+00:00 [yuanbao] [yuanbao:2.18.3][ws] [default] WS ready: connectId=1e227db166ed4207afccff45054903f4 ✅
+2026-12-04T15:02:03.117+00:00 [yuanbao] [yuanbao:2.18.3][ws] [sync] sending SyncInformation request {"syncType":1,"botVersion":"2026.9.37","pluginVersion":"2.18.3"}
+2026-12-04T15:02:03.550+00:00 [yuanbao] [yuanbao:2.18.3][ws] [default] bot owner cached: ownerId=uJp0b2XRp1urntRj9BqGgjDiIdqVQ1b49/K7XSaY27gwVFC1HLHzx5qq7AG0zjPq
+2026-12-04T15:02:04.382+00:00 [cron/maintenance] Held agent main database /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite (deletion journal unavailable); skipped session retention. Run "openclaw doctor --fix" for explicit restoration guidance.
