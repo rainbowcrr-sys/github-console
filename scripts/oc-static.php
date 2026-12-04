@@ -20,7 +20,7 @@ $DATA_DIR = '/var/www/community-data';
 $HIST    = $DATA_DIR . '/oc_chat.d';
 $MODEL   = 'qwen3:8b';
 $CTX     = 8192;
-$OLLAMA  = 'http://127.0.0.1:11434';
+$OLLAMA  = 'http://127.0.0.1:11435';  // 本地代理：强制 think:false
 $GW      = 'http://127.0.0.1:18789';
 
 function h(string $s): string {
