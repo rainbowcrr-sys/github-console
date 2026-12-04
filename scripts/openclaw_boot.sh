@@ -122,7 +122,9 @@ http.createServer(async (req, res) => {
   let body = Buffer.concat(chunks); const url = String(req.url || '/');
   if (req.method === 'POST' && (url.startsWith('/api/chat') || url.startsWith('/api/generate'))) {
     try { const j = JSON.parse(body.toString('utf8')); j.think = false;
-      if (j.options && j.options.num_predict && j.options.num_predict > 2048)
+      delete j.tools; delete j.tool_choice;
+      j.options = j.options || {}; j.options.num_ctx = 16384;
+      if (j.options.num_predict && j.options.num_predict > 2048)
         j.options.num_predict = 2048;
       body = Buffer.from(JSON.stringify(j)); } catch (e) {}
   }
@@ -368,8 +370,8 @@ cfg = {
         "timeoutSeconds": 600,
         "models": [{
           "id": model, "name": "本地中型模型（大上下文）",
-          "input": ["text"], "contextTokens": 32768, "maxTokens": 2048,
-          "params": {"num_ctx": 32768},
+          "input": ["text"], "contextTokens": 16384, "maxTokens": 2048,
+          "params": {"num_ctx": 16384},
         }],
       },
     },
