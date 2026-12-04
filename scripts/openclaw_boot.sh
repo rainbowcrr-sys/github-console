@@ -33,6 +33,10 @@ export OPENCLAW_STATE_DIR="$STATE_DIR"
 export OPENCLAW_CONFIG_PATH="$STATE_DIR/openclaw.json"
 export OPENCLAW_GATEWAY_PASSWORD="${OPENCLAW_PASSWORD:-}"
 export PATH="/home/runner/.openclaw-cli/bin:$PATH"
+# 第三方/官方安装脚本用 `command -v openclaw` 检测；自定义 npm prefix 不在默认 PATH，
+# 补一个 ~/.local/bin 软链（该目录本来就在 PATH 里），换 VM 后自动重建。
+mkdir -p "$HOME/.local/bin" 2>/dev/null || true
+ln -sf "$HOME/.openclaw-cli/bin/openclaw" "$HOME/.local/bin/openclaw" 2>/dev/null || true
 
 exec 9>"$LOCK"
 flock -n 9 || { echo "已有 openclaw_boot 在跑，退出"; exit 0; }
