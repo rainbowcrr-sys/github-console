@@ -1,1 +1,50 @@
 === NEWVM 2026-12-04T15:00:58Z run=47358964452 ===
+## 进程
+  nginx=5
+  php-fpm=3
+  ollama=1
+  openclaw-gateway=0
+0
+  cloudflared=2
+  openclaw_boot|oc_boot_restore|openclaw-boot=2
+## 4.55 痕迹
+  boot_dl_bytes=27105
+  autostart=openclaw-boot.sh 
+  boot_ps=18518 bash /tmp/oc_boot_restore.sh|19109 bash /tmp/oc_boot_restore.sh|
+  oc_boot_restore.log tail:
+    [oc 2026-12-04T14:58:00Z] boot start run=47358964452 model=qwen3:8b ctx=32768
+    [oc 2026-12-04T14:58:01Z] 安装 Ollama
+    [oc 2026-12-04T14:58:39Z] Ollama 安装完成
+    [oc 2026-12-04T14:58:39Z] 拉起 ollama serve
+    [oc 2026-12-04T14:58:43Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
+    [oc 2026-12-04T14:58:43Z] 安装/切换 OpenClaw CLI 到 2026.9.37（当前 未安装，Node v24.22.3）
+    [oc 2026-12-04T14:59:03Z] OpenClaw CLI 2026.9.37 就绪
+  openclaw_boot.log tail:
+    [oc 2026-12-04T14:58:00Z] boot start run=47358964452 model=qwen3:8b ctx=32768
+    [oc 2026-12-04T14:58:01Z] 安装 Ollama
+    [oc 2026-12-04T14:58:39Z] Ollama 安装完成
+    [oc 2026-12-04T14:58:39Z] 拉起 ollama serve
+    [oc 2026-12-04T14:58:43Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
+    [oc 2026-12-04T14:58:43Z] 安装/切换 OpenClaw CLI 到 2026.9.37（当前 未安装，Node v24.22.3）
+    [oc 2026-12-04T14:59:03Z] OpenClaw CLI 2026.9.37 就绪
+    legacy built: js=41425142B css=1315736B layer_left=0
+## 端口
+  80=302
+  8088=404
+  11434=200
+  18789=000000
+## 本地隧道
+    cloudflared tunnel --no-autoupdate --url http://127.0.0.1:80 --metrics 127.0.0.1:39281
+    cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8088 --metrics 127.0.0.1:39283
+## 数据
+  oc_state_files=2355
+  community_files=0
+  models=qwen3:8b
+## 公网
+  /guide=200
+  /k=503
+  guard=503
+  legacy=503
+## 自愈补拉
+  守护已在跑，无需补拉
+=== NV_DONE ===
