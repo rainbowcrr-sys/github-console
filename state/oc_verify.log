@@ -1,0 +1,30 @@
+=== OC-VERIFY 2026-12-04T12:38:42Z run=47324359538 ===
+-- 主站本地桥文件 --
+-rw-r--r-- 1 www-data www-data 3309 Jan  1  1970 /var/www/html/oc-bridge.php
+  local /oc-bridge.php=200
+  nginx /oc 规则:
+-- 边缘侧 /c 与 /oc/*（带私有 Cookie）--
+  /k=200
+  cookie_set=1
+  /c=200
+  /oc/history=200
+  /oc/history body={"ok":true,"messages":[]}
+-- 官方 UI 直出与 shim --
+  / bytes=21204  official=5  shim=2  browser_gate=0
+-- 网关与插件 --
+  readyz=503
+  version=OpenClaw 2026.9.37 (81da850)
+  plugin=2
+  channel=True True
+-- 网关日志里 WS 状态（尾 8）--
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:33:09.247+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: authenticating[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:33:09.254+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] sending auth-bind request...[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:33:09.544+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] auth success: connectId=b44d35c1f1f74bb3902f09c6371c2224[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:33:09.544+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: connected[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:33:09.546+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=b44d35c1f1f74bb3902f09c6371c2224 ✅[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:08.349+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS closed: code=4014, reason=user connection conflict[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:08.350+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: disconnected[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:08.352+00:00[39m [32m[yuanbao][39m [31m[yuanbao:2.18.3][ws] [default] WS error: Connection closed with non-retryable code=4014: user connection conflict[39m
+-- 当前活 VM --
+  run=47324359538  primary_flag=yes
+=== OC_VERIFY_DONE ===
