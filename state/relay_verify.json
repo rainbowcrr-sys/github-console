@@ -1,0 +1,140 @@
+{
+  "at": "2026-12-04T10:28:01Z",
+  "vm_id": "47315463442",
+  "pass": 24,
+  "total": 26,
+  "ok": false,
+  "checks": [
+    {
+      "name": "网站.用户表",
+      "ok": true,
+      "detail": "users=1"
+    },
+    {
+      "name": "网站.文章表",
+      "ok": true,
+      "detail": "articles=0"
+    },
+    {
+      "name": "网站.讨论表",
+      "ok": true,
+      "detail": "threads=0"
+    },
+    {
+      "name": "网站.会话表",
+      "ok": true,
+      "detail": "sessions=1"
+    },
+    {
+      "name": "网站.站点文件",
+      "ok": true,
+      "detail": "全部存在"
+    },
+    {
+      "name": "OpenClaw.状态目录",
+      "ok": true,
+      "detail": "27 个文件"
+    },
+    {
+      "name": "OpenClaw.配置",
+      "ok": true,
+      "detail": "mode=local auth=password model={'primary': 'ollama/qwen3:8b'}"
+    },
+    {
+      "name": "OpenClaw.长期记忆",
+      "ok": true,
+      "detail": "## 换机验证：这条记忆在 2026-12-03 写入，应能跨 VM 保留"
+    },
+    {
+      "name": "OpenClaw.会话记录",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "服务.nginx",
+      "ok": true,
+      "detail": "19206 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+    },
+    {
+      "name": "服务.php-fpm",
+      "ok": true,
+      "detail": "19221 php-fpm: master process (/etc/php/8.5/fpm/php-fpm.conf)"
+    },
+    {
+      "name": "服务.ollama",
+      "ok": true,
+      "detail": "20098 /usr/local/bin/ollama serve"
+    },
+    {
+      "name": "服务.OpenClaw 网关",
+      "ok": true,
+      "detail": "20356 node /home/runner/.openclaw-cli/bin/openclaw gateway --port 18789"
+    },
+    {
+      "name": "服务.cloudflared 隧道",
+      "ok": true,
+      "detail": "20468 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18789 --metrics 127.0.0.1:39285"
+    },
+    {
+      "name": "服务.OpenClaw 守护",
+      "ok": true,
+      "detail": "19541 bash /tmp/openclaw_boot.sh"
+    },
+    {
+      "name": "服务.PTY 终端服务",
+      "ok": false,
+      "detail": "未运行"
+    },
+    {
+      "name": "端口.网站",
+      "ok": true,
+      "detail": "HTTP 302"
+    },
+    {
+      "name": "端口.Ollama",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "端口.OpenClaw 网关",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "端口.PTY 终端",
+      "ok": false,
+      "detail": "HTTP 0"
+    },
+    {
+      "name": "大模型.已加载",
+      "ok": true,
+      "detail": "NAME        ID              SIZE      MODIFIED       \nqwen3:8b    500a1f067a9f    5.2 GB    22 seconds ago"
+    },
+    {
+      "name": "入口.网站 /guide/",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "入口.网站 /articles",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "入口.网站 /login",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "入口.OpenClaw 无口令应拒绝",
+      "ok": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "name": "入口.OpenClaw 有口令可用",
+      "ok": true,
+      "detail": "HTTP 200 <!DOCTYPE html><html data-openclaw-control-ui-base-path=\"\" data-opencl"
+    }
+  ],
+  "note": "每次换 VM 自动跑；数据来自加密保险箱，服务由 restore.sh + 守护拉起"
+}
