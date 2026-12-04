@@ -1,0 +1,7 @@
+=== RE-CHECK 2026-12-04T14:27:58Z ===
+  bytes=9172
+  部署脚本正则命中=False
+  module字样=0
+  所有script标签:
+    <script data-cfasync="false" src="/assets/openclaw-guard.js">
+=== RE_DONE ===
