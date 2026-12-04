@@ -1,9 +1,0 @@
-=== FIX-CSS 2026-12-04T14:00:28Z run=47346487738 ===
-  提取 node=3141B guard=780B
-legacy built: js=41416497B css=1263493B layer_left=0
-  主目录 js=41416497 css=1263513 guard=781
-  分发 /var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets css=1263513
-  公网 css=503 50
-  /k=503
-  /guide=200
-=== FIX_DONE ===
