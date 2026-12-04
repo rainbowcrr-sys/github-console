@@ -1,0 +1,31 @@
+=== SYNC-ALL 2026-12-04T14:22:49Z run=47346487738 ===
+-- 改动前所有 legacy 文件 --
+  1379 /tmp/ocsrc/openclaw-guard.js
+  1379 /tmp/openclaw-guard.js
+  1379 /var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets/openclaw-guard.js
+  41416497 /var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets/openclaw-legacy.js
+  1316157 /var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets/openclaw-legacy.css
+  1379 /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets/openclaw-guard.js
+  41416497 /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets/openclaw-legacy.js
+  1316157 /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets/openclaw-legacy.css
+-- 全量覆盖（不限 control-ui 路径，含网关可能用的任意缓存目录）--
+-- 重启网关清内存缓存 --
+[2] 25476
+  readyz=200
+-- 网关直取三文件 --
+  /assets/openclaw-guard.js -> 200 781
+  /assets/openclaw-legacy.css -> 200 0
+  /assets/openclaw-legacy.js -> 200 41425142
+-- 网关 guard 头部 --
+(function(){
+  var fired=false;
+  function ready(){
+    var b=document.body; if(!b) return false;
+    if(b.querySelector
+-- 公网 --
+  /assets/openclaw-guard.js -> 200 781
+  /assets/openclaw-legacy.css -> 200 0
+  /assets/openclaw-legacy.js -> 200 41425142
+  /k=200
+  /guide=200
+=== SYNC_DONE ===
