@@ -25,7 +25,13 @@ http.createServer(async (req, res) => {
     try {
       const j = JSON.parse(body.toString('utf8'));
       j.think = false;
-      if (j.options && j.options.num_predict && j.options.num_predict > 2048) {
+      // agent 一次带 36 个工具的 schema，CPU 上 32K prefill 要几分钟，
+      // 网关会判 stalled 并中止。聊天场景不需要工具，直接拿掉。
+      delete j.tools;
+      delete j.tool_choice;
+      j.options = j.options || {};
+      j.options.num_ctx = 16384;
+      if (j.options.num_predict && j.options.num_predict > 2048) {
         j.options.num_predict = 2048;
       }
       body = Buffer.from(JSON.stringify(j));
