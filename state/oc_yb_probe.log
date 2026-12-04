@@ -1,0 +1,219 @@
+=== YB-PROBE 2026-12-04T11:17:16Z run=47315463442 ===
+-- VM 出口下载 --
+  rc=0
+  头:
+HTTP/2 200 
+content-type: application/x-sh
+date: Fri, 04 Dec 2026 11:17:17 GMT
+etag: "84ea612f523fd6d591c9ec6d0423c43b"
+server: tencent-cos
+x-cos-hash-crc64ecma: 2241086049424306175
+x-cos-request-id: NmIxMmExM2RfYjM1MmMwYl8yNDQyMl82YjA4YmE3
+x-cos-storage-class: MAZ_STANDARD
+  字节: 24650
+  错: 
+-- 脚本内容（前 4000 字符）--
+#!/usr/bin/env bash
+# yuanbao plugin installer for OpenClaw
+#
+# Supports two install modes:
+#   1. npm mode (default): installs via `openclaw plugins install` from npm
+#   2. tgz mode: when --tgz is provided, downloads/copies tgz and installs locally
+#
+# Remote install (pipe from CDN):
+#   bash <(curl -fsSL https://cdn.yuanbao.com/yuanbao/install.sh) \
+#     --token <token>
+#
+# Install from tgz (local file or URL):
+#   bash install.sh --tgz /path/to/plugin.tgz --token <token>
+#   bash install.sh --tgz https://cdn.example.com/plugin.tgz --token <token>
+#
+set -euo pipefail
+
+# =====================================================
+# 日志文件配置
+# =====================================================
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+LOG_FILE="yuanbao-openclaw-install-${TIMESTAMP}.log"
+LOG_PATH="${PWD}/${LOG_FILE}"
+
+# 使用 exec 重定向所有输出到日志文件（同时保留屏幕输出）
+exec > >(tee -a "$LOG_PATH")
+exec 2>&1
+echo "Log file: $LOG_PATH"
+echo ""
+
+# Global exit handler: cleanup temp files + always print support link
+INSTALL_SUCCESS=false
+
+on_exit() {
+  local exit_code=$?
+  
+  # 如果安装失败且有备份，执行回滚
+  if [ "$exit_code" -ne 0 ] && [ "$INSTALL_SUCCESS" = false ] && [ "$BACKUP_CREATED" = true ]; then
+    rollback_on_failure
+  fi
+  
+  # 清理安装残留的 stage 临时目录
+  cleanup_install_stage_dirs
+  
+  # Cleanup temp directory
+  [ -n "${TMP_DIR:-}" ] && rm -rf "$TMP_DIR"
+  
+  if [ "$exit_code" -ne 0 ]; then
+    log_error ""
+    log_error "Installation failed (exit code: $exit_code)"
+  fi
+  log ""
+  log "Report issues or suggestions: "
+  log "https://support.qq.com/product/705132?auto_show_post_popup=1"
+  
+  # 打印日志文件位置
+  if [ -f "$LOG_PATH" ]; then
+    log ""
+    log "Full log saved to: $LOG_PATH"
+  fi
+}
+trap on_exit EXIT
+
+# =====================================================
+# Configuration
+# =====================================================
+NPM_PACKAGE="${NPM_PACKAGE:-}"
+TGZ_SOURCE="${TGZ_SOURCE:-}"
+OPENCLAW_BIN="${OPENCLAW_BIN:-openclaw}"
+NPM_BIN="${NPM_BIN:-npm}"
+
+PLUGIN_ID="openclaw-plugin-yuanbao"
+
+BOT_TOKEN="${BOT_TOKEN:-}"
+APP_KEY="${APP_KEY:-}"
+APP_SECRET="${APP_SECRET:-}"
+API_DOMAIN="${API_DOMAIN:-bot.yuanbao.tencent.com}"
+WS_URL="${WS_URL:-wss://bot-wss.yuanbao.tencent.com/wss/connection}"
+ROUTE_ENV="${ROUTE_ENV:-}"
+
+# Runtime
+TMP_DIR=""
+CONFIG_FILE=""
+
+# 备份相关变量
+BACKUP_DIR=""
+CONFIG_BACKUP=""
+PLUGIN_BACKUP=""
+BACKUP_CREATED=false
+
+# =====================================================
+# Helpers
+# =====================================================
+log()       { printf "[install] %s\n" "$*"; }
+log_error() { printf "[install] ERROR: %s\n" "$*" >&2; }
+
+# Run a step function and print its elapsed time
+run_step() {
+  local t0 t1 ms
+  t0=$(node -e "process.stdout.write(String(Date.now()))")
+  "$@"
+  t1=$(node -e "process.stdout.write(String(Date.now()))")
+  ms=$(( t1 - t0 ))
+  if [ "$ms" -lt 1000 ]; then
+    log "  └─ ${ms}ms"
+  else
+    log "  └─ $((ms / 1000))s"
+  fi
+}
+
+# Compare two dotted-numeric version strings (e.g. "2026.3.13").
+# Returns 0 (true) if v1 <= v2, 1 (false) if v1 > v2.
+version_lte() {
+  local v1="$1" v2="$2"
+  local IFS='.'
+  read -ra p1 <<< "$v1"
+  read -ra p2 <<< "$v2"
+  local i len
+  len=${#p1[@]}
+  [ ${#p2[@]} -gt "$len" ] && len=${#p2[@]}
+  for ((i = 0; i < len; i++)); do
+    local a=${p1[$i]:-0} b=${p2[$i]:-0}
+    if [ "$((10#$a))" -lt "$((10#$b))" ]; then return 0; fi
+    if [ "$((10#$a))" -gt "$((10#$b))" ]; then return 1; fi
+  done
+  return 0  # equal → lte
+}
+
+# Auto-detect the openclaw version and pick the matching npm package spec.
+# Skipped when NPM_PACKAGE is already set (env var or --npm-package flag).
+resolve_npm_package() {
+  if [ -n "$NPM_PACKAGE" ]; then
+    return
+  fi
+
+  # Version detection skipped — always use latest.
+  NPM_PACKAGE="openclaw-plugin-yuanbao@latest"
+  return
+
+  # ── version-based selection (kept for future re-enable) ──
+  # local raw version
+  # raw=$("$OPENCL
+-- 关键行 --
+5:#   1. npm mode (default): installs via `openclaw plugins install` from npm
+8:# Remote install (pipe from CDN):
+9:#   bash <(curl -fsSL https://cdn.yuanbao.com/yuanbao/install.sh) \
+10:#     --token <token>
+13:#   bash install.sh --tgz /path/to/plugin.tgz --token <token>
+14:#   bash install.sh --tgz https://cdn.example.com/plugin.tgz --token <token>
+16:set -euo pipefail
+46:  [ -n "${TMP_DIR:-}" ] && rm -rf "$TMP_DIR"
+54:  log "https://support.qq.com/product/705132?auto_show_post_popup=1"
+67:NPM_PACKAGE="${NPM_PACKAGE:-}"
+70:NPM_BIN="${NPM_BIN:-npm}"
+74:BOT_TOKEN="${BOT_TOKEN:-}"
+100:  t0=$(node -e "process.stdout.write(String(Date.now()))")
+102:  t1=$(node -e "process.stdout.write(String(Date.now()))")
+129:# Auto-detect the openclaw version and pick the matching npm package spec.
+130:# Skipped when NPM_PACKAGE is already set (env var or --npm-package flag).
+131:resolve_npm_package() {
+132:  if [ -n "$NPM_PACKAGE" ]; then
+137:  NPM_PACKAGE="openclaw-plugin-yuanbao@latest"
+146:  #   NPM_PACKAGE="openclaw-plugin-yuanbao@latest"
+151:  #   NPM_PACKAGE="openclaw-plugin-yuanbao@1.0.11"
+152:  #   log "Using plugin package: $NPM_PACKAGE (OpenClaw <= 2026.3.13)"
+154:  #   NPM_PACKAGE="openclaw-plugin-yuanbao@latest"
+155:  #   log "Using plugin package: $NPM_PACKAGE (OpenClaw > 2026.3.13)"
+162:  --npm-package <spec>       npm package spec (auto-selected based on OpenClaw version)
+163:  --token <token>            Bot token (format: "appKey:appSecret" or standalone)
+164:  --bot-token <token>        Same as --token (alias)
+177:parse_bot_token() {
+178:  if [ -n "$BOT_TOKEN" ] && [[ "$BOT_TOKEN" == *":"* ]]; then
+179:    [ -z "$APP_KEY" ]    && APP_KEY="${BOT_TOKEN%%:*}"
+180:    [ -z "$APP_SECRET" ] && APP_SECRET="${BOT_TOKEN#*:}"
+181:    BOT_TOKEN=""
+189:      --npm-package)     NPM_PACKAGE="$2"; shift 2 ;;
+190:      --token|--bot-token) BOT_TOKEN="$2";   shift 2 ;;
+200:  parse_bot_token
+207:  for cmd in "$OPENCLAW_BIN" node; do
+213:    for cmd in "$NPM_BIN" tar; do
+287:      rm -rf "$ext_dir/$PLUGIN_ID" 2>/dev/null || true
+322:    rm -rf "$d" 2>/dev/null && count=$((count + 1))
+343:  # Remove config entries directly via node (avoid openclaw CLI errors on invalid config)
+347:    node -e "
+364:    " 2>/dev/null && log "  cleaned config entries via node" || true
+378:    rm -rf "$ext_dir/$PLUGIN_ID"
+389:  if [[ "$TGZ_SOURCE" == http* ]] || [[ "$TGZ_SOURCE" == file://* ]]; then
+390:    command -v curl >/dev/null 2>&1 || { log_error "missing command: curl"; exit 1; }
+392:    curl -fsSL "$TGZ_SOURCE" -o "$TMP_DIR/plugin.tgz" --progress-bar
+403:# Step 2b (tgz mode): Extract & npm install
+413:  PLUGIN_ID="$(INSTALL_STAGED="$staged" node -e "try{process.stdout.write(require(process.env.INSTALL_STAGED+'/openclaw.plugin.json').id)}catch{process.stdout.write('openclaw-plugin-yuanbao')}")"
+416:  # Remove peerDependencies so npm does not attempt to install/validate them
+418:  INSTALL_STAGED="$staged" node -e "
+429:  log "  installing npm dependencies..."
+431:    log "  using npm ci (lock file found)"
+432:    (cd "$staged" && "$NPM_BIN" ci --omit=dev --progress=false 2>&1 | grep -v "^npm WARN")
+434:    log "  using npm install (no lock file)"
+435:    (cd "$staged" && "$NPM_BIN" install --omit=dev --no-package-lock --progress=false 2>&1 | grep -v "^npm WARN")
+442:# Step 2 (npm mode) / Step 4 (tgz mode): Install via openclaw CLI
+446:# Used when the primary `openclaw plugins install <npm-package>` fails.
+453:  # Resolve the exact tarball URL via `npm view` so dist-tags (e.g. "latest")
+455:  if command -v "${NPM_BIN:-npm}" >/dev/null 2>&1; then
+456:    mirror_url=$("${NPM_BIN:-npm}" view "$NPM_PACKAGE" dist.tarball 2>/dev/null | tail -1 || true)
+=== YB_PROBE_DONE ===
