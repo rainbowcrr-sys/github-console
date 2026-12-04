@@ -1,0 +1,35 @@
+=== PROBE 2026-12-04T13:28:10Z run=47324359538 ===
+-- 静态目录 --
+/var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets/index-ST8aIxf9.js
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets/index-ST8aIxf9.js
+-- node/esbuild --
+v24.22.3
+11.19.1
+  esbuild 未装
+-- assets 里的语法特征 --
+  D=/var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets
+total 35448
+drwx------ 2 runner runner   32768 Dec  4 12:32 .
+drwx------ 3 runner runner    4096 Dec  4 12:32 ..
+-rw------- 1 runner runner      92 Dec  4 12:32 __vite-browser-external-2447137e-CWgf1vdC.js
+-rw------- 1 runner runner    4811 Dec  4 12:32 about-page-B5fnhNH8.css
+-rw------- 1 runner runner    7502 Dec  4 12:32 about-page-DBhxYFfo.js
+-rw------- 1 runner runner    7202 Dec  4 12:32 absolutely-dark-BCt4vgFE.webp
+-rw------- 1 runner runner    4936 Dec  4 12:32 absolutely-light-CraDJas4.webp
+-rw------- 1 runner runner   26663 Dec  4 12:32 activity-page-BLWoPXbi.css
+-rw------- 1 runner runner   98422 Dec  4 12:32 activity-page-Bh35w91p.js
+-rw------- 1 runner runner    1025 Dec  4 12:32 agent-avatar-5MiQgpgG.js
+-rw------- 1 runner runner      78 Dec  4 12:32 agent-avatar-Bp0RRTbl.js
+-rw------- 1 runner runner     105 Dec  4 12:32 agent-avatar-face-Bq_LiOlM.js
+-rw------- 1 runner runner    1831 Dec  4 12:32 agent-row-chip-CiD6Ghhl.js
+-rw------- 1 runner runner     479 Dec  4 12:32 agent-row-chip-DMskru2Y.css
+-rw------- 1 runner runner    1407 Dec  4 12:32 agent-scope-control-2LVs8C84.js
+-rw------- 1 runner runner      59 Dec  4 12:32 agent-select-registration-vrNjodVi.js
+-rw------- 1 runner runner    4195 Dec  4 12:32 agents-home-page-DNxrGa7Q.js
+-rw------- 1 runner runner    1805 Dec  4 12:32 agents-home-page-DfcNNRNz.css
+-rw------- 1 runner runner  104258 Dec  4 12:32 agents-page-7h2_hqWN.js
+  import.meta=31  dynamic_import=30  TLA=130
+  css_layer=/var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets/about-page-B5fnhNH8.css:0
+/var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets/activity-page-BLWoPXbi.css:0
+/var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets/agent-row-chip-DMskru2Y.css:0
+=== PROBE_DONE ===
