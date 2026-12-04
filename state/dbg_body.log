@@ -1,1 +1,13 @@
 === DBG 2026-12-04T15:24:14Z ===
+## 当前 services.json.site
+  site=https://licensed-sonic-dot-reaction.trycloudflare.com  v=1796396454919  at=2026-12-04T15:00:54Z
+## 公网 /k
+  code=HTTP/2 200   bytes=8243
+  csp=content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; form-action 'self'; base-uri 'none'; object-src 'none'
+  前400字符='<!doctype html>\n<html lang="zh-CN" data-theme="light" data-theme-mode="light">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="color-scheme" content="light">\n<title>OpenClaw Control</title>\n<style>\n:root{\n  --bg:#f6f8fa; --card:#ffffff; --border:#d1d9e0; --text:#1f2328;\n  --muted:#59636e; --link:#0969da; --accent:#0'
+  含form=True  含title=True  含script=False  含linkcss=False
+  did_not_start=False  网关在线=True
+## 直接回源 site 隧道的 oc-static.php
+  site=https://licensed-sonic-dot-reaction.trycloudflare.com
+  direct=200 8213
+=== DBG_DONE ===
