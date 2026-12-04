@@ -163,16 +163,29 @@ def main():
         c, _ = http(SITE + p, timeout=22)
         add('入口.网站 ' + p, c == 200, 'HTTP %s' % c)
 
+    # 私有链接闸门：无 Cookie 404 → /k?=口令 种 Cookie → 带 Cookie 落到官方界面
+    import re as _re
     c0, _ = http(OC + '/?v=' + str(int(time.time())), timeout=22)
-    add('入口.OpenClaw 无口令应拒绝', c0 == 401, 'HTTP %s' % c0)
-
+    add('入口.OpenClaw 无 Cookie 应隐藏', c0 == 404, 'HTTP %s' % c0)
     try:
         pw = json.load(open(STATE + '/openclaw.json', encoding='utf-8'))['gateway']['auth']['password']
-        basic = 'Basic ' + base64.b64encode(('rainbowcrrsys:' + pw).encode()).decode()
     except Exception:
-        basic = None
-    c1, b1 = http(OC + '/?v=' + str(int(time.time())), timeout=28, auth=basic)
-    add('入口.OpenClaw 有口令可用', c1 == 200, 'HTTP %s %s' % (c1, b1[:70].replace('\n', ' ')))
+        pw = ''
+    rc, hdr = sh("curl -sS -o /dev/null -D - --max-time 22 "
+                 "'%s/k?=%s' 2>/dev/null | head -25" % (OC, pw))
+    is302 = (' 302 ' in hdr)
+    m = _re.search(r'Set-Cookie:\s*(oc_gate=[a-f0-9]{64})', hdr, _re.I)
+    add('入口.OpenClaw 私有链接种 Cookie', is302 and bool(m),
+        (m.group(1)[:22] + '…') if m else hdr[-90:].replace('\n', ' '))
+    if m:
+        rc, code = sh("curl -sS -o /dev/null -w '%%{http_code}' --max-time 28 "
+                      "-H 'Cookie: %s' '%s/?v=%d' 2>/dev/null"
+                      % (m.group(1), OC, int(time.time())))
+        try: c1 = int(code.splitlines()[-1].strip())
+        except Exception: c1 = 0
+        add('入口.OpenClaw 带 Cookie 可用', c1 == 200, 'HTTP %s' % c1)
+    else:
+        add('入口.OpenClaw 带 Cookie 可用', False, '没拿到 Cookie')
 
     # ---------- 5. 汇总 ----------
     passed = sum(1 for x in results if x['ok'])
