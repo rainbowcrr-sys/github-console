@@ -1,0 +1,68 @@
+=== BRIDGE2 2026-12-04T11:00:26Z ===
+SOCK=/run/php/php8.5-fpm.sock
+-- 现有 default 前 80 行 --
+server {
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    server_name _;
+    root /var/www/html;
+    index index.php index.html;
+
+    # Worker 透传 CF-Connecting-IP；00-realip.conf 已 set_real_ip_from 127.0.0.1
+    # 这里再把原始头交给 PHP，双重保险
+    # 精确匹配优先级高于正则，必须放在 \.php$ 之前，否则旧 .php 入口会被
+    # php 块截走、因文件已删而返回 404，301 永远不生效。
+    location = /community/register.php { return 301 /register; }
+    location = /community/login.php    { return 301 /login; }
+    location = /community/logout.php   { return 301 /logout; }
+    location = /community/index.php    { return 301 /; }
+
+    location /assets/ { try_files $uri =404; }
+    # 只挡真实私有目录；/articles 是社区文章页面路由，不能拦
+    location ^~ /community-data/ { deny all; }
+    location ~ ^/\.git { deny all; }
+    # /api/weekly.json：Worker 未接管时回源到 PHP 兜底，周榜不残废
+    location = /api/weekly.json { try_files $uri /index.php?$query_string; }
+# 只新增这一段，不改动主站原有的 location / 与 PHP 解析块。
+    # v8 官方文档：零依赖 Node 构建器产出的纯静态 dist/
+    location ^~ /docs/ {
+        root /var/www/html;
+        try_files $uri $uri/index.html /docs/404.html;
+    }
+    location = /sw.js {
+        root /var/www/html;
+        add_header Cache-Control "no-cache";
+    }
+
+
+
+
+
+location / { try_files $uri $uri/ /index.php?$query_string; }
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php-fpm.sock;
+        fastcgi_param HTTP_CF_CONNECTING_IP $http_cf_connecting_ip;
+        fastcgi_param HTTP_X_REAL_IP $http_x_real_ip;
+        fastcgi_param HTTP_X_FORWARDED_PROTO $http_x_forwarded_proto;
+        # 正文不设字节上限：不拦、不截断、不静默拒写
+        fastcgi_param PHP_VALUE "post_max_size=256M
+memory_limit=512M
+max_input_time=300";
+        fastcgi_read_timeout 300;
+    }
+    location ~ /\. { deny all; }
+    client_max_body_size 64m;
+}
+patched at 341 bytes 715
+-- nginx -t --
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+-- reload --
+-- 探测 --
+  /oc/history    404  <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><m
+  /oc/chat       404  <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><m
+-- chat 真实一次 --
+
+-- 历史文件 --
+=== BRIDGE2_DONE ===
