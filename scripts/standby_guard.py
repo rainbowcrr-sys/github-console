@@ -1,15 +1,18 @@
-"""本轮影子机异常结束时的兜底：只有在「确实没有任何机器就绪」时才补派发。
+"""接力兜底：判断「有没有活着的 VM」，而不是「状态文件写没写 ready」。
 
-之前的 bug：多台 standby 并发时，每台结束都无条件标 switching + 恢复
-relay.off + 再派发一台 standby，形成雪崩，services.json 被互相覆盖，
-Worker 永远停在「服务切换中」。现在改成保守判定。
+踩过的坑：状态文件会残留 ready，但指向的 VM 早已结束。旧逻辑一看
+status==ready 就跳过，结果接力链断掉，所有域名一起不可用。现在改成：
+
+  1. 只要 session.yml / standby.yml 有 in_progress / queued 的 run → 不干预
+  2. 一台都没有 → 不管 status 是什么，都标 switching、恢复接力、派发主会话
+  3. 用一次性标记避免多台同时补派发
 
 env: GITHUB_REPOSITORY / GH_TOKEN / GITHUB_RUN_ID / BRANCH
 """
 import os, json, base64, time, urllib.request, urllib.error
 
-REPO = os.environ['GITHUB_REPOSITORY']
-TOKEN = os.environ['GH_TOKEN']
+REPO = os.environ.get('GITHUB_REPOSITORY', 'rainbowcrr-sys/github-console')
+TOKEN = os.environ.get('GH_TOKEN', '')
 SID = str(os.environ.get('GITHUB_RUN_ID', ''))
 BRANCH = os.environ.get('BRANCH', 'main')
 H = {'Authorization': 'Bearer ' + TOKEN,
@@ -20,87 +23,102 @@ H = {'Authorization': 'Bearer ' + TOKEN,
 BASE = 'https://api.github.com/repos/' + REPO
 
 
-def req(m, path, body=None):
+def req(m, path, body=None, timeout=40):
     r = urllib.request.Request(BASE + path,
         data=json.dumps(body).encode() if body is not None else None,
         method=m, headers=H)
     try:
-        with urllib.request.urlopen(r, timeout=40) as f:
+        with urllib.request.urlopen(r, timeout=timeout) as f:
             raw = f.read(); return f.status, (json.loads(raw) if raw else {})
     except urllib.error.HTTPError as e:
         try: j = json.loads(e.read() or b'{}')
         except Exception: j = {}
         return e.code, j
     except Exception as e:
-        return 0, {'_neterr': str(e)[:100]}
+        return 0, {'_neterr': str(e)[:110]}
 
 
 def content_json(path):
     st, j = req('GET', '/contents/' + path + '?t=' + str(time.time()))
-    if st != 200 or 'content' not in j:
-        return None
-    try:
-        return json.loads(base64.b64decode(j['content']))
-    except Exception:
-        return None
+    if st != 200 or 'content' not in j: return None
+    try: return json.loads(base64.b64decode(j['content']))
+    except Exception: return None
 
 
 def active_runs(wf):
-    st, j = req('GET', '/actions/workflows/%s/runs?per_page=10' % wf)
-    if st != 200:
-        return []
+    st, j = req('GET', '/actions/workflows/%s/runs?per_page=15&t=%d' % (wf, int(time.time())))
+    if st != 200: return []
     return [x for x in j.get('workflow_runs', [])
-            if x.get('status') in ('in_progress', 'queued', 'pending')]
+            if x.get('status') in ('in_progress', 'queued', 'pending', 'waiting')]
+
+
+def put_json(path, obj, msg):
+    body = {'message': msg, 'branch': BRANCH,
+            'content': base64.b64encode(json.dumps(obj, ensure_ascii=False, indent=2).encode()).decode()}
+    st, j = req('GET', '/contents/' + path + '?t=' + str(time.time()))
+    if st == 200: body['sha'] = j.get('sha')
+    return req('PUT', '/contents/' + path, body)[0]
+
+
+def delete(path):
+    st, j = req('GET', '/contents/' + path + '?t=' + str(time.time()))
+    if st == 200 and j.get('sha'):
+        return req('DELETE', '/contents/' + path,
+                   {'message': 'relay: 清理陈旧锁', 'sha': j['sha'], 'branch': BRANCH})[0]
+    return 404
 
 
 def mark_switching():
+    """只把 status 改掉，保留 site/io/panel，避免把还活着的隧道抹掉。"""
     try:
-        import subprocess
-        subprocess.run(['python3', 'scripts/svc_update.py',
-                        '{"status":"switching"}'], timeout=60)
+        st, j = req('GET', '/contents/state/services.json?t=' + str(time.time()))
+        cur = {}
+        if st == 200:
+            try: cur = json.loads(base64.b64decode(j['content']))
+            except Exception: cur = {}
+        cur['status'] = 'switching'
+        cur['version'] = int(time.time() * 1000)
+        cur['updated_at'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+        body = {'message': 'relay: 无活 VM，标切换中', 'branch': BRANCH,
+                'content': base64.b64encode(json.dumps(cur, ensure_ascii=False, indent=2).encode()).decode()}
+        if st == 200: body['sha'] = j.get('sha')
+        r = req('PUT', '/contents/state/services.json', body)
+        print('标 switching ->', r[0], flush=True)
     except Exception as e:
-        print('标 switching 失败', e, flush=True)
-
-
-def restore_relay():
-    st, j = req('GET', '/contents/state/relay.off')
-    if st == 200 and j.get('sha'):
-        st3, _ = req('DELETE', '/contents/state/relay.off',
-                     {'message': 'standby: 预热未绿，恢复旧接力兜底',
-                      'sha': j['sha'], 'branch': BRANCH})
-        print('恢复旧接力 HTTP', st3, flush=True)
+        print('标 switching 失败', str(e)[:110], flush=True)
 
 
 def main():
-    svc = content_json('state/services.json') or {}
-    if svc.get('status') == 'ready':
-        print('已有机器 ready（%s），本轮不干预' % svc.get('version'), flush=True)
-        return 0
-
-    # 已经有人在跑/预热，就别再补一台
     sess = active_runs('session.yml')
     stand = active_runs('standby.yml')
+    print('活跃会话 %d / 影子机 %d' % (len(sess), len(stand)), flush=True)
     if sess or stand:
-        print('已有活跃会话 %d / 影子机 %d，跳过补派发' %
-              (len(sess), len(stand)), flush=True)
-        return 0
+        print('有活 VM，本轮不干预', flush=True); return 0
 
-    # 确实没人 ready、也没有机器在跑：标切换页 + 恢复接力兜底
+    # 一台活机器都没有 —— 状态文件里的 ready 是残留，必须恢复接力链
+    svc = content_json('state/services.json') or {}
+    print('无活 VM（残留 status=%s），开始恢复接力链' % svc.get('status', '?'), flush=True)
     mark_switching()
-    restore_relay()
+    delete('state/relay.off')
+    delete('state/standby_ready.json')
 
-    # 派发前再查一次 dispatch 标记，避免重复
-    st, j = req('GET', '/contents/state/standby_dispatch.json')
-    by = ''
-    if st == 200 and 'content' in j:
-        try: by = str(json.loads(base64.b64decode(j['content'])).get('by', ''))
-        except Exception: pass
-    if by == SID:
-        print('本轮已派发过（by=%s），无需兜底' % SID, flush=True)
-        return 0
-    st2, _ = req('POST', '/actions/workflows/standby.yml/dispatches',
-                 {'ref': BRANCH, 'inputs': {'prev_run_id': SID}})
-    print('兜底 dispatch HTTP %s' % st2, flush=True)
+    # 一次性标记：避免同一轮多台机器重复派发
+    mark = content_json('state/standby_dispatch.json') or {}
+    if str(mark.get('by', '')) == SID and SID:
+        print('本轮已派发过（by=%s），跳过' % SID, flush=True); return 0
+    put_json('state/standby_dispatch.json',
+             {'by': SID, 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+              'reason': 'no_active_vm'},
+             'relay: 无活 VM 兜底派发')
+
+    # 派发主会话（session.yml 会完整恢复：快照 + 保险箱 + nginx/php + 隧道 + 所有守护）
+    st2, _ = req('POST', '/actions/workflows/session.yml/dispatches',
+                 {'ref': BRANCH, 'inputs': {}})
+    print('兜底 dispatch session.yml -> HTTP %s' % st2, flush=True)
+    if st2 not in (204, 201, 200):
+        st3, _ = req('POST', '/actions/workflows/standby.yml/dispatches',
+                     {'ref': BRANCH, 'inputs': {'prev_run_id': SID}})
+        print('回退 dispatch standby.yml -> HTTP %s' % st3, flush=True)
     return 0
 
 
