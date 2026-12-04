@@ -2,12 +2,16 @@
 //
 // 私有入口：/k?=口令（也兼容 /k?k=口令 与 /?k=口令）
 //   → 校验通过种一年 HttpOnly Cookie → 直接返回【OpenClaw 原版 Control UI】
-//   → 之后所有请求凭 Cookie 放行，原样透传到源站网关，不改一个字节
+//   → 之后所有请求凭 Cookie 放行，原样透传到源站网关
 //
-// 没有任何自造页面、没有兜底界面、没有注入脚本、没有跳转，HTML 正文一个字节不改。
-// App 内嵌是第三方上下文：Cookie 用 SameSite=None 才会回传；官方页面自身的
-// 同源静态资源（/assets/*、favicon、manifest）额外放行，避免不存 Cookie 的
-// WebView 把全部 JS/CSS 打成 404 而白屏。HTML 入口与 API/WS 仍严格挡。
+// 页面主体仍是一字节不改的官方 HTML。只额外做两件兼容处理：
+//  1) Cookie 用 SameSite=None（App 内嵌是第三方上下文才回传），
+//     官方页面自身的同源静态资源放行，避免子资源被门挡成 404。
+//  2) 注入一段极小的 classic 巡检脚本：若 2.5 秒后官方 UI 的 DOM 仍未挂载
+//     （部分腾讯 X5 / 老 WebView 不执行 type="module"，HTML 壳出来但全白），
+//     就加载 /assets/openclaw-legacy.js —— 那是把【同一份官方前端源码】
+//     用 esbuild 重打成的 classic IIFE，不是自造页面、不是替身界面。
+//     现代浏览器正常渲染时这段脚本什么也不加载。
 // 仓库里只有模板：盐 / 摘要 / Cookie 值三个占位符由部署脚本在 runner 里
 // 从 Actions Secret 算出后替换。口令明文、摘要、Cookie 值都不进仓库。
 const SALT = '__OC_SALT__';
@@ -42,6 +46,28 @@ function recovering(msg) {
   });
 }
 
+// 官方 UI 没挂载时才加载的「同源码 classic 构建」巡检。
+// 只判断 DOM，不判断 UA、不替换界面、不写任何可见内容。
+const LEGACY_GUARD = '<script data-cfasync="false">' +
+  '(function(){var fired=false;' +
+  'function ready(){var b=document.body;if(!b)return false;' +
+  'if(b.querySelector("wa-app,openclaw-app,#app,#root,[data-openclaw-root]"))return true;' +
+  'return String(b.innerText||"").replace(/\\s/g,"").length>40;}' +
+  'function go(){if(fired)return;fired=true;' +
+  'var c=document.createElement("link");c.rel="stylesheet";' +
+  'c.href="/assets/openclaw-legacy.css";document.head.appendChild(c);' +
+  'var s=document.createElement("script");s.src="/assets/openclaw-legacy.js";' +
+  'document.head.appendChild(s);}' +
+  'setTimeout(function(){if(!ready())go();},2500);' +
+  '})();<\/script>';
+
+function injectGuard(html) {
+  var i = html.indexOf('</head>');
+  if (i >= 0) return html.slice(0, i) + LEGACY_GUARD + html.slice(i);
+  var j = html.indexOf('<body');
+  if (j >= 0) return html.slice(0, j) + LEGACY_GUARD + html.slice(j);
+  return LEGACY_GUARD + html;
+}
 async function hex(bytes) {
   return Array.from(new Uint8Array(bytes))
     .map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
@@ -98,7 +124,6 @@ async function state() {
   return fetchState([API_STATE + Date.now(), RAW_STATE + Date.now(), MIRROR_STATE + Date.now()]);
 }
 
-// 构造到源站网关的请求（统一去掉边缘侧头，补上真实访客 IP）
 function upstream(request, u0, s, path) {
   var t;
   try { t = new URL(s.url); } catch (e) { return null; }
@@ -125,8 +150,6 @@ function upstream(request, u0, s, path) {
 
 function gateHeaders() {
   return {
-    // App 内嵌 WebView 属于第三方上下文：SameSite=Lax 不会在页面子资源请求上回传，
-    // 导致官方 UI 的全部 JS/CSS 被 gate 挡成 404 → 只剩白屏。None + Secure 才回传。
     'Set-Cookie': COOKIE + '=' + GATE +
       '; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=None',
     'Content-Type': 'text/html; charset=utf-8',
@@ -136,7 +159,6 @@ function gateHeaders() {
   };
 }
 
-// 私有链接：一次请求直接把【原版官方 Control UI】给回来，不改 HTML、不注入、不跳转。
 async function gatePass(request, u0) {
   var s = await state();
   if (!s || s.status !== 'ready' || !s.url) return recovering('源站未就绪，请稍后刷新');
@@ -148,16 +170,15 @@ async function gatePass(request, u0) {
     if ((r.headers.get('Content-Type') || '').toLowerCase().indexOf('text/html') < 0) {
       return recovering('源站未返回页面');
     }
+    var html = injectGuard(await r.text());
     var hh = new Headers(r.headers);
+    hh.delete('content-length'); hh.delete('content-encoding');
     var extra = gateHeaders();
     Object.keys(extra).forEach(function (k) { hh.set(k, extra[k]); });
-    return new Response(r.body, { status: 200, headers: hh });
+    return new Response(html, { status: 200, headers: hh });
   } catch (e) { return recovering(String(e && e.message || e).slice(0, 90)); }
 }
 
-// 原版 Control UI 自己引用的同源静态资源：/assets/*、favicon、manifest 等。
-// 这些只是官方前端代码，不含任何用户数据；放行它们才能让不回传 Cookie 的
-// 内嵌 WebView 把原版界面真正渲染出来。HTML 文档入口仍然严格挡。
 function isOfficialAsset(path) {
   if (path.indexOf('/assets/') === 0) return true;
   return /\.(js|mjs|css|map|png|svg|ico|webp|jpe?g|gif|woff2?|ttf|webmanifest|json)$/i
@@ -180,10 +201,8 @@ async function handle(request) {
     return recovering('状态心跳超时，等待新 VM 接管');
   }
 
-  // HTML 文档 / API / WS 仍必须带门 Cookie；官方静态资源例外。
   if (!isOfficialAsset(u0.pathname) && !await gateOk(request)) return notFound();
 
-  // /full 与根域都落到官方首页；其余路径原样透传（官方 UI 的静态资源、API、WS）。
   var path = (u0.pathname === '/full' || u0.pathname === '/full/') ? '/' : undefined;
   var req = upstream(request, u0, s, path);
   if (!req) return recovering('状态里的隧道地址异常');
@@ -200,10 +219,17 @@ async function handle(request) {
     if (resp.status >= 500) return recovering('源站 HTTP ' + resp.status);
     var ct = (resp.headers.get('Content-Type') || '').toLowerCase();
     if (ct.indexOf('text/html') >= 0) {
-      // 原版页面：只加一个禁缓存头，正文一个字节都不动
+      var html = injectGuard(await resp.text());
       var hh = new Headers(resp.headers);
+      hh.delete('content-length'); hh.delete('content-encoding');
       hh.set('Cache-Control', 'no-store');
-      return new Response(resp.body, { status: resp.status, headers: hh });
+      return new Response(html, { status: resp.status, headers: hh });
+    }
+    // module 脚本默认走 CORS 模式：补一个同源许可，避免 X5 内核静默拦掉
+    if (isOfficialAsset(u0.pathname) && /\.(js|mjs|css)$/i.test(u0.pathname.split('?')[0])) {
+      var ah = new Headers(resp.headers);
+      ah.set('Access-Control-Allow-Origin', '*');
+      return new Response(resp.body, { status: resp.status, headers: ah });
     }
     return resp;
   } catch (e) { return recovering(String(e && e.message || e).slice(0, 90)); }
