@@ -1,31 +1,17 @@
-=== HEAL 2026-12-04T13:57:59Z run=47324359538 ===
-  readyz_before=200
-  gateway=34899 openclaw-gateway|
-  oc_tunnel=cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18789 --metrics 127.0.0.1:39285|
-  boot=
+=== HEAL 2026-12-04T13:58:00Z run=47346487738 ===
+  readyz_before=000
+  gateway=
+  oc_tunnel=
+  boot=19556 bash /tmp/openclaw_boot.sh|20936 bash /tmp/openclaw_boot.sh|
   bootlog_tail:
-    [oc 2026-12-04T13:53:56Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:54:16Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:54:37Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:54:57Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:55:18Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:55:38Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:55:59Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:56:19Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:56:40Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:57:11Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:57:32Z] 本机为预热/旧机，不写状态（等主站切到本台）
-    [oc 2026-12-04T13:57:52Z] 本机为预热/旧机，不写状态（等主站切到本台）
+    [oc 2026-12-04T13:54:47Z] boot start run=47346487738 model=qwen3:8b ctx=32768
+    [oc 2026-12-04T13:54:47Z] 安装 Ollama
+    [oc 2026-12-04T13:55:39Z] Ollama 安装完成
+    [oc 2026-12-04T13:55:39Z] 拉起 ollama serve
+    [oc 2026-12-04T13:55:43Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
+    [oc 2026-12-04T13:55:43Z] 安装/切换 OpenClaw CLI 到 2026.9.37（当前 未安装，Node v24.22.3）
+    [oc 2026-12-04T13:56:08Z] OpenClaw CLI 2026.9.37 就绪
+    legacy built: js=41425142B css=0B layer_left=0
   本机 /tmp 里的 oc_services:
-{
-  "status": "ready",
-  "url": "https://narrative-nursery-epson-netscape.trycloudflare.com",
-  "vm_id": "47324359538",
-  "model": "qwen3:8b",
-  "context_tokens": 32768,
-  "model_ready": true,
-  "version": 1796387583603,
-  "updated_at": "2026-12-04T12:33:03Z",
-  "note": "OpenClaw 2026.9.37 + 元宝插件"
-}
+
 === HEAL_DONE ===
