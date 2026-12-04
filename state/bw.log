@@ -1,0 +1,13 @@
+=== BOOT-WAIT 2026-12-04T13:56:48Z run=47346487738 ===
+  boot_ps=19556 bash /tmp/openclaw_boot.sh|20936 bash /tmp/openclaw_boot.sh|
+  gateway_ps=
+  cli=OpenClaw 2026.9.37 (81da850)
+  readyz=000
+  legacy_js=41425142
+  guard_js=781
+  state={  "status": "ready",  "url": "https://latin-forecast-yarn-bill.trycloudflare.com",  "vm_id": "47327301161",  "model": "qwen3:8b",  "context_tokens": 32768,  "model_ready": true,  "version": 1796392155409,  "updated_at": "2026-12-04T13:49:15Z",  "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"}
+
+  /k=503
+-- HTML 内联 style 里 fallback 规则 --
+  no html yet
+=== BOOT_DONE ===
