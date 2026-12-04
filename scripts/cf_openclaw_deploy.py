@@ -8,7 +8,7 @@
 
 沙盒直连 api.cloudflare.com 会被网络策略挡，必须借 runner + 仓库 Secrets。
 """
-import os, sys, json, time, base64, hashlib, urllib.request, urllib.error
+import os, sys, json, time, re, base64, hashlib, urllib.request, urllib.error
 
 CF = os.environ.get('CF_API_TOKEN', '')
 ACC = os.environ.get('CF_ACCOUNT_ID', '')
@@ -232,26 +232,43 @@ def main():
         cookie_hdr = {'Cookie': COOKIE + '=' + gate}
         c1, h1, b1 = probe_full(base + '/?v=' + v, cookie_hdr)           # 根域 → 原版官方 UI
         cf, hf, bf = probe_full(base + '/full?v=' + v, cookie_hdr)        # /full → 原版官方 UI
+
+        # 从官方 HTML 里抽一个真实资源路径，验证「不带 Cookie 也能拿到」——
+        # 这正是 App 内嵌 WebView 白屏的根因，必须实测通过才算修好。
+        m = re.search(r'(/assets/[^"\']+\.(?:js|css))', bk or '')
+        asset_no_cookie = None
+        asset_path = m.group(1) if m else None
+        if asset_path:
+            ca, ha, ba = probe_full(base + asset_path + '?v=' + v)
+            asset_no_cookie = ca
+
         pub = {'no_cookie_http': c0, 'no_cookie_body': b0[:120].replace('\n', ' '),
                'key_http': ck, 'set_cookie_ok': (COOKIE + '=' in setck),
+               'samesite_none': ('SameSite=None' in setck),
                'key_is_official': (ck == 200 and 'openclaw-control-ui' in bk
                                    and '兼容模式' not in bk),
                'root_is_official': (c1 == 200 and 'openclaw-control-ui' in b1
                                     and '兼容模式' not in b1),
                'full_http': cf, 'full_is_official': ('openclaw-control-ui' in bf),
-               'no_compat_page': ('兼容模式' not in bk and '兼容模式' not in b1)}
-        print('  第 %d 次 -> 无Cookie %s / 私有链接 %s(原版 %s,种Cookie %s) / 根域原版 %s / full %s'
+               'no_compat_page': ('兼容模式' not in bk and '兼容模式' not in b1),
+               'asset_path': asset_path, 'asset_no_cookie': asset_no_cookie}
+        print('  第 %d 次 -> 无Cookie %s / 私有链接 %s(原版 %s,种Cookie %s,None %s)'
+              ' / 根域原版 %s / full %s / 资源无Cookie %s'
               % (i + 1, c0, ck, pub['key_is_official'], pub['set_cookie_ok'],
-                 pub['root_is_official'], cf), flush=True)
+                 pub['samesite_none'], pub['root_is_official'], cf,
+                 asset_no_cookie), flush=True)
         if (c0 == 404 and pub['key_is_official'] and pub['set_cookie_ok']
-                and pub['root_is_official'] and cf in (200, 503)):
+                and pub['samesite_none'] and pub['root_is_official']
+                and cf in (200, 503) and asset_no_cookie == 200):
             break
     out['public'] = pub
     out['ok'] = (pub.get('no_cookie_http') == 404
                  and pub.get('key_is_official') is True
                  and pub.get('set_cookie_ok') is True
+                 and pub.get('samesite_none') is True
                  and pub.get('root_is_official') is True
                  and pub.get('no_compat_page') is True
+                 and pub.get('asset_no_cookie') == 200
                  and pub.get('full_http') in (200, 503))
     save_result()
     print('  OPENCLAW_DEPLOY_DONE ok=%s' % out['ok'], flush=True)
