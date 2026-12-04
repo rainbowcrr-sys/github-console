@@ -1,4 +1,4 @@
-=== OC-VERIFY 2026-12-04T12:38:42Z run=47324359538 ===
+=== OC-VERIFY 2026-12-04T12:38:42Z run=47327301161 ===
 -- 主站本地桥文件 --
 -rw-r--r-- 1 www-data www-data 3309 Jan  1  1970 /var/www/html/oc-bridge.php
   local /oc-bridge.php=200
@@ -12,19 +12,19 @@
 -- 官方 UI 直出与 shim --
   / bytes=21204  official=5  shim=2  browser_gate=0
 -- 网关与插件 --
-  readyz=503
+  readyz=200
   version=OpenClaw 2026.9.37 (81da850)
   plugin=2
   channel=True True
 -- 网关日志里 WS 状态（尾 8）--
-/tmp/openclaw_gateway.log:[90m2026-12-04T12:33:09.247+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: authenticating[39m
-/tmp/openclaw_gateway.log:[90m2026-12-04T12:33:09.254+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] sending auth-bind request...[39m
-/tmp/openclaw_gateway.log:[90m2026-12-04T12:33:09.544+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] auth success: connectId=b44d35c1f1f74bb3902f09c6371c2224[39m
-/tmp/openclaw_gateway.log:[90m2026-12-04T12:33:09.544+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: connected[39m
-/tmp/openclaw_gateway.log:[90m2026-12-04T12:33:09.546+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=b44d35c1f1f74bb3902f09c6371c2224 ✅[39m
-/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:08.349+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS closed: code=4014, reason=user connection conflict[39m
-/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:08.350+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: disconnected[39m
-/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:08.352+00:00[39m [32m[yuanbao][39m [31m[yuanbao:2.18.3][ws] [default] WS error: Connection closed with non-retryable code=4014: user connection conflict[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:04.745+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] initializing WebSocket client {"connection":{"gatewayUrl":"wss://bot-wss.yuanbao.tencent.com/wss/connection"
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:04.746+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: connecting[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:07.831+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] WebSocket connected, sending auth...[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:07.832+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: authenticating[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:07.839+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] sending auth-bind request...[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:08.082+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] auth success: connectId=9dc123c091ee444188a87a69b6b83c58[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:08.082+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: connected[39m
+/tmp/openclaw_gateway.log:[90m2026-12-04T12:36:08.084+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=9dc123c091ee444188a87a69b6b83c58 ✅[39m
 -- 当前活 VM --
-  run=47324359538  primary_flag=yes
+  run=47327301161  primary_flag=yes
 === OC_VERIFY_DONE ===
