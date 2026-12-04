@@ -1,13 +1,13 @@
 {
-  "status": "switching",
+  "status": "ready",
   "site": "https://truly-lime-inventory-regional.trycloudflare.com",
   "io": "https://housing-district-bloomberg-papers.trycloudflare.com",
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796386735320,
+  "version": 1796386747239,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-04T12:18:55Z",
+  "updated_at": "2026-12-04T12:19:07Z",
   "ssh": {
     "host": "xycoy-3-42-157-94.run.pinggy-free.link",
     "port": 38963,
