@@ -258,6 +258,15 @@ NODE
     [ -s "$D/openclaw-legacy.css" ] && cp -f "$D/openclaw-legacy.css" "$DD/openclaw-legacy.css" 2>/dev/null || true
     cp -f "$D/openclaw-guard.js" "$DD/openclaw-guard.js" 2>/dev/null || true
   done
+  # Gateway 把 control-ui 静态资源读进内存缓存；只有重启才会重新读磁盘。
+  # 每台 VM 刷新一次即可（用标记文件防主循环每 20 秒重复重启）。
+  if [ ! -f /tmp/oc_gw_refreshed ]; then
+    pkill -f '[o]penclaw[- ]gateway' 2>/dev/null || true
+    sleep 1
+    nohup setsid openclaw gateway --port "$GW_PORT" </dev/null >"$GW_LOG" 2>&1 & disown 2>/dev/null || true
+    : > /tmp/oc_gw_refreshed
+    log "静态资源已更新，重启 Gateway 刷新内存缓存"
+  fi
   log "官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）"
 }
 
@@ -319,7 +328,7 @@ ensure_gateway() {
   c=$(http_code "http://127.0.0.1:$GW_PORT/")
   if [ "$c" = "200" ] || [ "$c" = "401" ]; then return 0; fi
   log "拉起 OpenClaw Gateway（readyz=$c）"
-  pkill -f "openclaw gateway" 2>/dev/null || true
+  pkill -f '[o]penclaw[- ]gateway' 2>/dev/null || true
   nohup setsid openclaw gateway --port "$GW_PORT" </dev/null >"$GW_LOG" 2>&1 & disown 2>/dev/null || true
   sleep 6
 }
@@ -488,7 +497,7 @@ ch['enabled'] = want
 json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2)
 PY
   log "元宝频道归属切换：enabled=$want（重启网关重连 WS）"
-  pkill -f 'openclaw gateway' 2>/dev/null || true
+  pkill -f '[o]penclaw[- ]gateway' 2>/dev/null || true
 }
 
 # ---------- 主循环 ----------
