@@ -215,6 +215,9 @@ NODE
   }
   function go(){
     if(fired) return; fired=true;
+    var fb=document.getElementById("openclaw-mount-fallback");
+    if(fb) fb.hidden=true;
+    document.body.classList.remove("openclaw-mount-fallback-active");
     var c=document.createElement("link"); c.rel="stylesheet";
     c.href="/assets/openclaw-legacy.css"; document.head.appendChild(c);
     var s=document.createElement("script");
