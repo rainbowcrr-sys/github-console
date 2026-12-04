@@ -1,4 +1,4 @@
-=== YC-ENV 2026-12-04T11:29:19Z ===
+=== YC-ENV 2026-12-04T11:29:20Z ===
 -- boot.sh --
 #!/usr/bin/env bash
 # OpenClaw 自动引导 + 常驻守护（每次新 VM 由 restore.sh 拉起，后台运行）
@@ -81,26 +81,7 @@ ensure_ollama() {
   v=$(curl -sS --max-time 6 http://127.0.0.1:11434/api/version 2>/dev/null || echo '')
   if [ -n "$v" ]; then return 0; fi
 -- 网关进程环境变量 --
-OPENCLAW_STATE_DIR=/var/lib/openclaw/state
-GITHUB_WORKSPACE=/home/runner/work/github-console/github-console
-JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
-JAVA_HOME_25_X64=/usr/lib/jvm/temurin-25-jdk-amd64
-GITHUB_PATH=/home/runner/work/_temp/_runner_file_commands/add_path_ba374e80-0ae5-4aa4-b192-488ed20f7114
-JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
-GRADLE_HOME=/usr/share/gradle-9.9.3
-OPENCLAW_CONFIG_PATH=/var/lib/openclaw/state/openclaw.json
-XDG_CONFIG_HOME=/home/runner/.config
-ANT_HOME=/usr/share/ant
-OLLAMA_MODELS=/home/runner/ollama-models
-HOMEBREW_CLEANUP_PERIODIC_FULL_DAYS=3650
-PWD=/home/runner/work/github-console/github-console
-GITHUB_ARTIFACTS_LIST=/home/runner/work/_temp/_runner_file_commands/artifacts_list_ba374e80-0ae5-4aa4-b192-488ed20f7114
-OPENCLAW_GATEWAY_PASSWORD=zyr201560
-ANDROID_NDK_LATEST_HOME=/usr/local/lib/android/sdk/ndk/30.0.16248370
-HOME=/home/runner
-RUNNER_TEMP=/home/runner/work/_temp
-GITHUB_STATE=/home/runner/work/_temp/_runner_file_commands/save_state_ba374e80-0ae5-4aa4-b192-488ed20f7114
-JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+bash: /proc/20356/environ: No such file or directory
 -- CLI 支持的环境变量 --
 OPENCLAW_ABORTABLE_WRAPPER
 OPENCLAW_AGENT_BOARD_SCHEMA_SQL
