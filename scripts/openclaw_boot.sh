@@ -130,7 +130,8 @@ build_legacy_assets() {
   local D=/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets
   [ -d "$D" ] || return 0
   if [ -s "$D/openclaw-legacy.js" ] && [ "$(stat -c%s "$D/openclaw-legacy.js" 2>/dev/null || echo 0)" -gt 1000000 ] \
-     && [ -s "$D/openclaw-legacy.css" ] && [ "$(stat -c%s "$D/openclaw-legacy.css" 2>/dev/null || echo 0)" -gt 100000 ]; then
+     && [ -s "$D/openclaw-legacy.css" ] && [ "$(stat -c%s "$D/openclaw-legacy.css" 2>/dev/null || echo 0)" -gt 100000 ] \
+     && [ -s "$D/openclaw-guard.js" ]; then
     return 0
   fi
   cat > /tmp/oc_legacy_build.mjs <<'NODE'
@@ -203,11 +204,31 @@ fs.writeFileSync(path.join(D, 'openclaw-legacy.css'), css);
 console.log('legacy built: js=' + fs.statSync(outJs).size + 'B css=' + css.length + 'B layer_left=' + (css.match(/@layer/g) || []).length);
 NODE
   if node /tmp/oc_legacy_build.mjs >> "$BOOT_LOG" 2>&1; then
+    # 官方 CSP 禁止内联脚本，巡检必须是同源外链 .js（script-src 'self' 允许）
+    cat > "$D/openclaw-guard.js" <<'GUARD'
+(function(){
+  var fired=false;
+  function ready(){
+    var b=document.body; if(!b) return false;
+    if(b.querySelector("wa-app,openclaw-app,#app,#root,[data-openclaw-root]")) return true;
+    return String(b.innerText||"").replace(/\s/g,"").length>40;
+  }
+  function go(){
+    if(fired) return; fired=true;
+    var c=document.createElement("link"); c.rel="stylesheet";
+    c.href="/assets/openclaw-legacy.css"; document.head.appendChild(c);
+    var s=document.createElement("script");
+    s.src="/assets/openclaw-legacy.js"; document.head.appendChild(s);
+  }
+  setTimeout(function(){ if(!ready()) go(); }, 3500);
+})();
+GUARD
     # 网关可能服务 npm 安装目录，也可能服务保险箱解回的 cache 目录：都放一份
     find / -type f -name 'index-*.js' -path '*control-ui*' 2>/dev/null | while read -r F; do
       local DD; DD=$(dirname "$F")
       cp -f "$D/openclaw-legacy.js" "$DD/openclaw-legacy.js" 2>/dev/null || true
       cp -f "$D/openclaw-legacy.css" "$DD/openclaw-legacy.css" 2>/dev/null || true
+      cp -f "$D/openclaw-guard.js" "$DD/openclaw-guard.js" 2>/dev/null || true
     done
     log "官方 UI classic 等价构建完成（legacy.js / legacy.css，已分发全部静态目录）"
   else
