@@ -163,6 +163,23 @@ else
   echo "[3.5] ⚠ replay_install.py 拉取失败，跳过重放"
 fi
 
+# ---------- 3.55 OpenClaw 服务端渲染页（零 JS / 零外链，换 VM 必带）----------
+# App 内嵌 WebView 不加载子资源、不执行脚本，官方 SPA 必然停在
+# "Control UI did not start"。边缘 Worker 把入口回源到这个 PHP 文件，
+# 主文档一个响应就是完整界面；文件本身必须在每台新 VM 上都存在。
+echo "[3.55] 落盘 OpenClaw 服务端渲染页 oc-static.php"
+curl -fsS "${AUTH[@]}" \
+  "https://api.github.com/repos/$REPO/contents/scripts/oc-static.php?ref=main&t=$(date +%s)" \
+  -o /tmp/oc-static.php 2>/dev/null || true
+if [ -s /tmp/oc-static.php ]; then
+  sudo -n cp -f /tmp/oc-static.php /var/www/html/oc-static.php 2>/dev/null || true
+  sudo -n chown www-data:www-data /var/www/html/oc-static.php 2>/dev/null || true
+  sudo -n chmod 644 /var/www/html/oc-static.php 2>/dev/null || true
+  echo "[3.55] ✓ $(wc -c < /var/www/html/oc-static.php) 字节"
+else
+  echo "[3.55] ⚠ 拉取失败，/k 会回退到正在恢复页"
+fi
+
 # ---------- 3.6 默认页处理（重要：绝不删用户自己的 index.html） ----------
 # 旧版这里无条件 rm -f index.html，会把快照解回来的用户首页一起删掉 —— 真 bug，已修。
 # 现在只删 nginx 镜像自带的那个欢迎页；用户文件原样保留。
