@@ -1,1 +1,22 @@
 === APPLY-32K 2026-12-04T16:07:29Z ===
+## 1) 落盘新代理
+  字节=2040 含 think:false=1
+[1] 41289
+  proxy=200
+## 2) config 恢复 32K
+  num_ctx={'num_ctx': 32768} baseUrl=http://127.0.0.1:11435 agents=['model', 'workspace']
+  Config valid: /var/lib/openclaw/state/openclaw.json
+## 3) 重启 Ollama（清掉 8192 的 runner）+ 网关
+[1] 41373
+[1] 41386
+  tags=200 proxy=200 readyz=200
+## 4) 真跑一轮 agent（等同元宝 bot 链路）
+  Command exited with non-zero status 124
+    耗时=240.08 s
+## 5) 网关日志（确认无 stall / 无 400）
+  [90m2026-12-04T16:08:06.597+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=f9c0c5f5c6994f5bae87592f9c39c7a1 ✅[39m
+## 6) 公网
+  /k=200
+  /full=200
+  /guide=200
+=== A32_DONE ===
