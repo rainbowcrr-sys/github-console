@@ -190,12 +190,62 @@ ensure_tunnel() {
 primary() {
   local my cur
   my=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/cf_site.log 2>/dev/null | head -1 || true)
-  cur=$(curl -sS --max-time 12 \
-    "https://raw.githubusercontent.com/$REPO/main/state/services.json?v=$(date +%s)" 2>/dev/null \
-    | python3 -c 'import sys,json;print(json.load(sys.stdin).get("site",""))' 2>/dev/null || true)
-  if [ -n "$my" ] && [ "$my" = "$cur" ]; then echo 1; return; fi
+  [ -z "$my" ] && { echo 0; return; }
+  # 三源并发读主站状态，取 version 最大的那份；任何一个源里的 site 命中本机隧道就算主。
+  # 之前只读 raw.githubusercontent，被边缘策略挡住时会连判 7 分钟「预热机」，
+  # 导致 OpenClaw 状态迟迟不切到新 VM。
+  cur=$(GH_TOKEN="${GH_TOKEN:-}" REPO="$REPO" python3 - <<'PY' 2>/dev/null || true
+import os, json, time, urllib.request
+repo = os.environ.get('REPO', 'rainbowcrr-sys/github-console')
+tok = os.environ.get('GH_TOKEN', '')
+v = int(time.time())
+urls = [
+ 'https://api.github.com/repos/%s/contents/state/services.json?ref=main&t=%d' % (repo, v),
+ 'https://raw.githubusercontent.com/%s/main/state/services.json?v=%d' % (repo, v),
+ 'https://raw.githubusercontent.com/%s-status/main/services.json?v=%d' % (repo, v),
+]
+sites = []
+for u in urls:
+    try:
+        h = {'User-Agent': 'oc-primary', 'Cache-Control': 'no-cache'}
+        if 'api.github.com' in u and tok:
+            h['Authorization'] = 'Bearer ' + tok
+            h['Accept'] = 'application/vnd.github.raw'
+        with urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=12) as f:
+            raw = f.read()
+        d = json.loads(raw)
+        if 'content' in d and isinstance(d.get('content'), str):
+            import base64
+            d = json.loads(base64.b64decode(d['content']))
+        if isinstance(d.get('site'), str) and d['site']:
+            sites.append((int(d.get('version') or 0), d['site']))
+    except Exception:
+        pass
+sites.sort(reverse=True)
+print(' '.join(s for _, s in sites[:3]))
+PY
+)
+  if [ -n "$cur" ] && printf '%s' "$cur" | grep -qF "$my"; then echo 1; return; fi
+  # 三源全不可达：本机曾经是主就继续接管，避免因为读不到状态而把域名晾着
   if [ -z "$cur" ] && [ -f /tmp/oc_was_primary ]; then echo 1; return; fi
   echo 0
+}
+
+# Ollama 安装脚本可能把权重放到系统目录；统一归到 Actions 缓存覆盖的目录，
+# 这样换 VM 命中缓存就秒起，没命中才需要重新 pull。
+normalize_models_dir() {
+  local src
+  for src in /usr/share/ollama/.ollama/models /root/.ollama/models /var/lib/ollama/models; do
+    [ -d "$src/blobs" ] || continue
+    [ "$src" = "$MODELS_DIR" ] && continue
+    if [ ! -d "$MODELS_DIR/blobs" ]; then
+      sudo -n mkdir -p "$MODELS_DIR" 2>/dev/null || true
+      sudo -n cp -al "$src"/. "$MODELS_DIR"/ 2>/dev/null || \
+        sudo -n cp -a "$src"/. "$MODELS_DIR"/ 2>/dev/null || true
+      sudo -n chown -R "$USER_NAME":"$(id -gn)" "$MODELS_DIR" 2>/dev/null || true
+      log "模型权重已归集到 $MODELS_DIR"
+    fi
+  done
 }
 
 write_state() {
@@ -224,6 +274,7 @@ LAST_STATE=''
 while true; do
   ROUND=$((ROUND + 1))
   install_ollama
+  normalize_models_dir
   ensure_ollama
   MODEL_OK=0
   if ensure_model; then MODEL_OK=1; fi
@@ -262,5 +313,5 @@ while true; do
     [ -s "$GW_LOG" ] && persist "$GW_LOG" state/openclaw_gateway.log
     [ -s "$PULL_LOG" ] && persist "$PULL_LOG" state/openclaw_pull.log
   fi
-  sleep 30
+  sleep 20
 done
