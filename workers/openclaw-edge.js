@@ -194,7 +194,7 @@ async function siteState() {
   return SITE_CACHE.data;
 }
 
-function upstream(request, u0, s, path) {
+async function upstream(request, u0, s, path) {
   var t;
   // openclaw_services.json 用 url（网关 :18789）；services.json 用 site（nginx :80）。
   // oc-static.php 在 nginx 上，页面请求必须走 site 隧道，否则会被网关吐回 SPA。
@@ -214,9 +214,14 @@ function upstream(request, u0, s, path) {
   h.set('X-Forwarded-Proto', 'https');
   h.set('X-Forwarded-Host', u0.host);
   h.set('Host', t.host);
+  // 表单 POST：必须读成字符串再构造 Request。直接传 request.body（流）会触发
+  // "duplex option is required" 抛错，聊天表单会被误报成「正在恢复」503。
+  var body = undefined;
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    try { body = await request.text(); } catch (e) { body = undefined; }
+  }
   return new Request(u, {
-    method: request.method, headers: h, redirect: 'manual',
-    body: (request.method !== 'GET' && request.method !== 'HEAD') ? request.body : undefined
+    method: request.method, headers: h, redirect: 'manual', body: body
   });
 }
 
@@ -241,7 +246,7 @@ const GATE_HEADER = 'rainbowcrr-oc-static-v1';
 async function gatePass(request, u0) {
   var s = await siteState();
   if (!s || !s.site) return recovering('网站服务未就绪，请稍后刷新');
-  var req = upstream(request, u0, s, STATIC_PATH);
+  var req = await upstream(request, u0, s, STATIC_PATH);
   if (!req) return recovering('状态里的隧道地址异常');
   req.headers.set('X-OC-Gate', GATE_HEADER);
   try {
@@ -294,7 +299,7 @@ async function handle(request) {
   var path = isFull ? '/' : (isAsset ? undefined : STATIC_PATH);
   var target = (isFull || isAsset) ? s : await siteState();
   if (!target) return recovering('网站服务状态不可用');
-  var req = upstream(request, u0, target, path);
+  var req = await upstream(request, u0, target, path);
   if (!req) return recovering('状态里的隧道地址异常');
   if (!isFull && !isAsset) req.headers.set('X-OC-Gate', GATE_HEADER);
 
