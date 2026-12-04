@@ -1,13 +1,13 @@
 {
-  "status": "ready",
-  "site": "https://licensed-sonic-dot-reaction.trycloudflare.com",
-  "io": "https://strongly-stuffed-make-und.trycloudflare.com",
+  "status": "switching",
+  "site": "https://incident-median-particles-nebraska.trycloudflare.com",
+  "io": "https://domain-quantity-rise-andale.trycloudflare.com",
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796400541853,
+  "version": 1796400641255,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-04T15:00:54Z",
+  "updated_at": "2026-12-04T16:10:41Z",
   "ssh": {
     "host": "vaksz-3-42-157-141.run.pinggy-free.link",
     "port": 38083,
