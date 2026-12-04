@@ -1,0 +1,338 @@
+=== YC-DIAG 2026-12-04T11:26:27Z run=47324359538 ===
+PATH=/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+-- command -v openclaw --
+  (none)
+-- node/npm --
+/usr/local/bin/node
+/usr/local/bin/npm
+/home/runner/.openclaw-cli
+/home/runner/.openclaw-cli/lib/node_modules
+-- custom prefix tree --
+total 16
+drwxr-xr-x  4 runner runner 4096 Dec  4 11:23 .
+drwxr-x--- 17 runner runner 4096 Dec  4 11:23 ..
+drwxr-xr-x  2 runner runner 4096 Dec  4 11:21 bin
+drwxr-xr-x  3 runner runner 4096 Dec  4 11:23 lib
+  bin:
+total 8
+drwxr-xr-x 2 runner runner 4096 Dec  4 11:21 .
+drwxr-xr-x 4 runner runner 4096 Dec  4 11:23 ..
+lrwxrwxrwx 1 runner runner   41 Jan  1  1970 openclaw -> ../lib/node_modules/openclaw/openclaw.mjs
+  node_modules 顶层:
+openclaw
+-- package.json bin 字段 --
+  version 2026.12.2 bin {'openclaw': 'openclaw.mjs'}
+-- 全局 bin 目录 --
+  (无 claw 软链)
+-- 网关与状态 --
+  readyz=200
+  state_files=28
+-- 下载安装脚本 --
+  bytes=24650
+-- 脚本里和 openclaw 命令/安装路径相关的行 --
+1:#!/usr/bin/env bash
+2:# yuanbao plugin installer for OpenClaw
+4:# Supports two install modes:
+5:#   1. npm mode (default): installs via `openclaw plugins install` from npm
+6:#   2. tgz mode: when --tgz is provided, downloads/copies tgz and installs locally
+8:# Remote install (pipe from CDN):
+9:#   bash <(curl -fsSL https://cdn.yuanbao.com/yuanbao/install.sh) \
+13:#   bash install.sh --tgz /path/to/plugin.tgz --token <token>
+14:#   bash install.sh --tgz https://cdn.example.com/plugin.tgz --token <token>
+22:LOG_FILE="yuanbao-openclaw-install-${TIMESTAMP}.log"
+23:LOG_PATH="${PWD}/${LOG_FILE}"
+26:exec > >(tee -a "$LOG_PATH")
+28:echo "Log file: $LOG_PATH"
+43:  cleanup_install_stage_dirs
+57:  if [ -f "$LOG_PATH" ]; then
+59:    log "Full log saved to: $LOG_PATH"
+69:OPENCLAW_BIN="${OPENCLAW_BIN:-openclaw}"
+72:PLUGIN_ID="openclaw-plugin-yuanbao"
+94:log()       { printf "[install] %s\n" "$*"; }
+95:log_error() { printf "[install] ERROR: %s\n" "$*" >&2; }
+129:# Auto-detect the openclaw version and pick the matching npm package spec.
+137:  NPM_PACKAGE="openclaw-plugin-yuanbao@latest"
+146:  #   NPM_PACKAGE="openclaw-plugin-yuanbao@latest"
+151:  #   NPM_PACKAGE="openclaw-plugin-yuanbao@1.0.11"
+152:  #   log "Using plugin package: $NPM_PACKAGE (OpenClaw <= 2026.3.13)"
+154:  #   NPM_PACKAGE="openclaw-plugin-yuanbao@latest"
+155:  #   log "Using plugin package: $NPM_PACKAGE (OpenClaw > 2026.3.13)"
+160:Usage: install.sh [options]
+161:  --tgz <path|url>           Plugin tgz file or URL (triggers tgz install mode)
+162:  --npm-package <spec>       npm package spec (auto-selected based on OpenClaw version)
+208:    command -v "$cmd" >/dev/null 2>&1 || { log_error "missing command: $cmd"; exit 1; }
+214:      command -v "$cmd" >/dev/null 2>&1 || { log_error "missing command: $cmd (required for tgz install)"; exit 1; }
+226:  BACKUP_DIR="${PWD}/.openclaw-yuanbao-backup"
+231:    CONFIG_BACKUP="$BACKUP_DIR/openclaw.json"
+245:    PLUGIN_BACKUP="$BACKUP_DIR/plugin"
+248:    log "  plugin backed up: $PLUGIN_BACKUP/$PLUGIN_ID"
+250:    log "  no plugin directory to backup"
+291:        log "  ✓ plugin restored to: $ext_dir/$PLUGIN_ID"
+293:        log_error "  ✗ failed to restore plugin"
+309:cleanup_install_stage_dirs() {
+320:  for d in "$ext_dir"/.openclaw-install-stage-*; do
+326:    log "cleanup: removed $count leftover .openclaw-install-stage-* directories"
+331:# Step 1: Uninstall previous version
+333:uninstall_previous() {
+337:  # Resolve extensions directory (from CONFIG_FILE, avoid CLI which may fail on invalid config)
+343:  # Remove config entries directly via node (avoid openclaw CLI errors on invalid config)
+345:    CLEANUP_CONFIG_PATH="$CONFIG_FILE" \
+349:      const configPath = process.env.CLEANUP_CONFIG_PATH;
+350:      const pluginId = process.env.CLEANUP_PLUGIN_ID;
+355:        if (cfg.plugins) {
+356:          if (cfg.plugins.entries && cfg.plugins.entries[pluginId]) { delete cfg.plugins.entries[pluginId]; changed = true; }
+357:          if (Array.isArray(cfg.plugins.allow)) {
+358:            const idx = cfg.plugins.allow.indexOf(pluginId);
+359:            if (idx !== -1) { cfg.plugins.allow.splice(idx, 1); changed = true; }
+367:  # Uninstall via CLI (auto-answer interactive prompts with 'yes')
+368:  log "  uninstalling via CLI..."
+369:  if command -v timeout >/dev/null 2>&1; then
+370:    yes | timeout 30 "$OPENCLAW_BIN" plugins uninstall "$PLUGIN_ID" --force >/dev/null 2>&1 || true
+372:    yes | "$OPENCLAW_BIN" plugins uninstall "$PLUGIN_ID" --force >/dev/null 2>&1 || true
+388:  log "step 2/5: fetching plugin package..."
+390:    command -v curl >/dev/null 2>&1 || { log_error "missing command: curl"; exit 1; }
+392:    curl -fsSL "$TGZ_SOURCE" -o "$TMP_DIR/plugin.tgz" --progress-bar
+396:    cp "$TGZ_SOURCE" "$TMP_DIR/plugin.tgz"
+399:  log "✓ package fetched ($(du -h "$TMP_DIR/plugin.tgz" | cut -f1))"
+403:# Step 2b (tgz mode): Extract & npm install
+405:prepare_plugin() {
+406:  log "step 3/5: extracting and installing dependencies..."
+410:  tar -xzf "$TMP_DIR/plugin.tgz" -C "$staged" --strip-components=1 --no-same-owner
+412:  # Read plugin id from manifest
+413:  PLUGIN_ID="$(INSTALL_STAGED="$staged" node -e "try{process.stdout.write(require(process.env.INSTALL_STAGED+'/openclaw.plugin.json').id)}catch{process.stdout.write('openclaw-plugin-yuanbao')}")"
+414:  log "  plugin id: $PLUGIN_ID"
+416:  # Remove peerDependencies so npm does not attempt to install/validate them
+417:  # (openclaw is provided by the host environment, not bundled with the plugin)
+429:  log "  installing npm dependencies..."
+431:    log "  using npm ci (lock file found)"
+432:    (cd "$staged" && "$NPM_BIN" ci --omit=dev --progress=false 2>&1 | grep -v "^npm WARN")
+434:    log "  using npm install (no lock file)"
+435:    (cd "$staged" && "$NPM_BIN" install --omit=dev --no-package-lock --progress=false 2>&1 | grep -v "^npm WARN")
+438:  log "✓ dependencies installed"
+442:# Step 2 (npm mode) / Step 4 (tgz mode): Install via openclaw CLI
+-- 脚本全文前 7000 字符 --
+#!/usr/bin/env bash
+# yuanbao plugin installer for OpenClaw
+#
+# Supports two install modes:
+#   1. npm mode (default): installs via `openclaw plugins install` from npm
+#   2. tgz mode: when --tgz is provided, downloads/copies tgz and installs locally
+#
+# Remote install (pipe from CDN):
+#   bash <(curl -fsSL https://cdn.yuanbao.com/yuanbao/install.sh) \
+#     --token <token>
+#
+# Install from tgz (local file or URL):
+#   bash install.sh --tgz /path/to/plugin.tgz --token <token>
+#   bash install.sh --tgz https://cdn.example.com/plugin.tgz --token <token>
+#
+set -euo pipefail
+
+# =====================================================
+# 日志文件配置
+# =====================================================
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+LOG_FILE="yuanbao-openclaw-install-${TIMESTAMP}.log"
+LOG_PATH="${PWD}/${LOG_FILE}"
+
+# 使用 exec 重定向所有输出到日志文件（同时保留屏幕输出）
+exec > >(tee -a "$LOG_PATH")
+exec 2>&1
+echo "Log file: $LOG_PATH"
+echo ""
+
+# Global exit handler: cleanup temp files + always print support link
+INSTALL_SUCCESS=false
+
+on_exit() {
+  local exit_code=$?
+  
+  # 如果安装失败且有备份，执行回滚
+  if [ "$exit_code" -ne 0 ] && [ "$INSTALL_SUCCESS" = false ] && [ "$BACKUP_CREATED" = true ]; then
+    rollback_on_failure
+  fi
+  
+  # 清理安装残留的 stage 临时目录
+  cleanup_install_stage_dirs
+  
+  # Cleanup temp directory
+  [ -n "${TMP_DIR:-}" ] && rm -rf "$TMP_DIR"
+  
+  if [ "$exit_code" -ne 0 ]; then
+    log_error ""
+    log_error "Installation failed (exit code: $exit_code)"
+  fi
+  log ""
+  log "Report issues or suggestions: "
+  log "https://support.qq.com/product/705132?auto_show_post_popup=1"
+  
+  # 打印日志文件位置
+  if [ -f "$LOG_PATH" ]; then
+    log ""
+    log "Full log saved to: $LOG_PATH"
+  fi
+}
+trap on_exit EXIT
+
+# =====================================================
+# Configuration
+# =====================================================
+NPM_PACKAGE="${NPM_PACKAGE:-}"
+TGZ_SOURCE="${TGZ_SOURCE:-}"
+OPENCLAW_BIN="${OPENCLAW_BIN:-openclaw}"
+NPM_BIN="${NPM_BIN:-npm}"
+
+PLUGIN_ID="openclaw-plugin-yuanbao"
+
+BOT_TOKEN="${BOT_TOKEN:-}"
+APP_KEY="${APP_KEY:-}"
+APP_SECRET="${APP_SECRET:-}"
+API_DOMAIN="${API_DOMAIN:-bot.yuanbao.tencent.com}"
+WS_URL="${WS_URL:-wss://bot-wss.yuanbao.tencent.com/wss/connection}"
+ROUTE_ENV="${ROUTE_ENV:-}"
+
+# Runtime
+TMP_DIR=""
+CONFIG_FILE=""
+
+# 备份相关变量
+BACKUP_DIR=""
+CONFIG_BACKUP=""
+PLUGIN_BACKUP=""
+BACKUP_CREATED=false
+
+# =====================================================
+# Helpers
+# =====================================================
+log()       { printf "[install] %s\n" "$*"; }
+log_error() { printf "[install] ERROR: %s\n" "$*" >&2; }
+
+# Run a step function and print its elapsed time
+run_step() {
+  local t0 t1 ms
+  t0=$(node -e "process.stdout.write(String(Date.now()))")
+  "$@"
+  t1=$(node -e "process.stdout.write(String(Date.now()))")
+  ms=$(( t1 - t0 ))
+  if [ "$ms" -lt 1000 ]; then
+    log "  └─ ${ms}ms"
+  else
+    log "  └─ $((ms / 1000))s"
+  fi
+}
+
+# Compare two dotted-numeric version strings (e.g. "2026.3.13").
+# Returns 0 (true) if v1 <= v2, 1 (false) if v1 > v2.
+version_lte() {
+  local v1="$1" v2="$2"
+  local IFS='.'
+  read -ra p1 <<< "$v1"
+  read -ra p2 <<< "$v2"
+  local i len
+  len=${#p1[@]}
+  [ ${#p2[@]} -gt "$len" ] && len=${#p2[@]}
+  for ((i = 0; i < len; i++)); do
+    local a=${p1[$i]:-0} b=${p2[$i]:-0}
+    if [ "$((10#$a))" -lt "$((10#$b))" ]; then return 0; fi
+    if [ "$((10#$a))" -gt "$((10#$b))" ]; then return 1; fi
+  done
+  return 0  # equal → lte
+}
+
+# Auto-detect the openclaw version and pick the matching npm package spec.
+# Skipped when NPM_PACKAGE is already set (env var or --npm-package flag).
+resolve_npm_package() {
+  if [ -n "$NPM_PACKAGE" ]; then
+    return
+  fi
+
+  # Version detection skipped — always use latest.
+  NPM_PACKAGE="openclaw-plugin-yuanbao@latest"
+  return
+
+  # ── version-based selection (kept for future re-enable) ──
+  # local raw version
+  # raw=$("$OPENCLAW_BIN" --version 2>&1 || true)
+  # version=$(printf '%s' "$raw" | grep -oE '[0-9]+(\.[0-9]+)+' | head -1 || true)
+  # if [ -z "$version" ]; then
+  #   log "Warning: could not detect OpenClaw version, defaulting to latest"
+  #   NPM_PACKAGE="openclaw-plugin-yuanbao@latest"
+  #   return
+  # fi
+  # log "Detected OpenClaw version: $version"
+  # if version_lte "$version" "2026.3.13"; then
+  #   NPM_PACKAGE="openclaw-plugin-yuanbao@1.0.11"
+  #   log "Using plugin package: $NPM_PACKAGE (OpenClaw <= 2026.3.13)"
+  # else
+  #   NPM_PACKAGE="openclaw-plugin-yuanbao@latest"
+  #   log "Using plugin package: $NPM_PACKAGE (OpenClaw > 2026.3.13)"
+  # fi
+}
+
+usage() { cat <<'EOF'
+Usage: install.sh [options]
+  --tgz <path|url>           Plugin tgz file or URL (triggers tgz install mode)
+  --npm-package <spec>       npm package spec (auto-selected based on OpenClaw version)
+  --token <token>            Bot token (format: "appKey:appSecret" or standalone)
+  --bot-token <token>        Same as --token (alias)
+  --app-key <key>            App key
+  --app-secret <s>           App secret
+  --api-domain <domain>      API domain
+  --ws-url <url>             WebSocket URL
+  --route-env <env>          Route environment (e.g., ci-677)
+  -h, --help
+EOF
+}
+
+# =====================================================
+# Argument Parsing
+# =====================================================
+parse_bot_token() {
+  if [ -n "$BOT_TOKEN" ] && [[ "$BOT_TOKEN" == *":"* ]]; then
+    [ -z "$APP_KEY" ]    && APP_KEY="${BOT_TOKEN%%:*}"
+    [ -z "$APP_SECRET" ] && APP_SECRET="${BOT_TOKEN#*:}"
+    BOT_TOKEN=""
+  fi
+}
+
+parse_arguments() {
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --tgz|--tgz-url)  TGZ_SOURCE="$2"; shift 2 ;;
+      --npm-package)     NPM_PACKAGE="$2"; shift 2 ;;
+      --token|--bot-token) BOT_TOKEN="$2";   shift 2 ;;
+      --app-key)         APP_KEY="$2";     shift 2 ;;
+      --app-secret)      APP_SECRET="$2";  shift 2 ;;
+      --api-domain)      API_DOMAIN="$2";  shift 2 ;;
+      --ws-url)          WS_URL="$2";      shift 2 ;;
+      --route-env)       ROUTE_ENV="$2";   shift 2 ;;
+      -h|--help)         usage; exit 0 ;;
+      *)                 log_error "unknown arg: $1"; usage; exit 1 ;;
+    esac
+  done
+  parse_bot_token
+}
+
+# =====================================================
+# Pre-flight Checks
+# =====================================================
+check_dependencies() {
+  for cmd in "$OPENCLAW_BIN" node; do
+    command -v "$cmd" >/dev/null 2>&1 || { log_error "missing command: $cmd"; exit 1; }
+  done
+
+  # tgz mode needs additional tools
+  if [ -n "$TGZ_SOURCE" ]; then
+    for cmd in "$NPM_BIN" tar; do
+      command -v "$cmd" >/dev/null 2>&1 || { log_error "missing command: $cmd (required for tgz install)"; exit 1; }
+    done
+  fi
+}
+
+# =====================================================
+# Backup: 备份配置文件和插件目录
+# =====================================================
+backup_current_state() {
+  log "backup: creating backup of current state..."
+ 
+=== YC_DIAG_DONE ===
