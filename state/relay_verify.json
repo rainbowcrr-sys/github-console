@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-04T11:24:50Z",
-  "vm_id": "47324359538",
-  "pass": 27,
+  "at": "2026-12-04T12:17:00Z",
+  "vm_id": "47327301161",
+  "pass": 25,
   "total": 27,
-  "ok": true,
+  "ok": false,
   "checks": [
     {
       "name": "网站.用户表",
@@ -33,7 +33,7 @@
     {
       "name": "OpenClaw.状态目录",
       "ok": true,
-      "detail": "28 个文件"
+      "detail": "33 个文件"
     },
     {
       "name": "OpenClaw.配置",
@@ -53,37 +53,37 @@
     {
       "name": "服务.nginx",
       "ok": true,
-      "detail": "19895 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+      "detail": "18572 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
     },
     {
       "name": "服务.php-fpm",
       "ok": true,
-      "detail": "19910 php-fpm: master process (/etc/php/8.5/fpm/php-fpm.conf)"
+      "detail": "18587 php-fpm: master process (/etc/php/8.5/fpm/php-fpm.conf)"
     },
     {
       "name": "服务.ollama",
       "ok": true,
-      "detail": "20703 /usr/local/bin/ollama serve"
+      "detail": "19481 /usr/local/bin/ollama serve"
     },
     {
       "name": "服务.OpenClaw 网关",
       "ok": true,
-      "detail": "20921 node /home/runner/.openclaw-cli/bin/openclaw gateway --port 18789"
+      "detail": "19787 node /home/runner/.openclaw-cli/bin/openclaw gateway --port 18789"
     },
     {
       "name": "服务.cloudflared 隧道",
       "ok": true,
-      "detail": "20963 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:80 --metrics 127.0.0.1:39281"
+      "detail": "19549 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:80 --metrics 127.0.0.1:39281"
     },
     {
       "name": "服务.OpenClaw 守护",
       "ok": true,
-      "detail": "20233 bash /tmp/openclaw_boot.sh"
+      "detail": "18904 bash /tmp/openclaw_boot.sh"
     },
     {
       "name": "服务.PTY 终端服务",
-      "ok": true,
-      "detail": "20273 python3 scripts/pty_bridge.py"
+      "ok": false,
+      "detail": "未运行"
     },
     {
       "name": "端口.网站",
@@ -102,13 +102,13 @@
     },
     {
       "name": "端口.PTY 终端",
-      "ok": true,
-      "detail": "HTTP 200"
+      "ok": false,
+      "detail": "HTTP 0"
     },
     {
       "name": "大模型.已加载",
       "ok": true,
-      "detail": "NAME        ID              SIZE      MODIFIED       \nqwen3:8b    500a1f067a9f    5.2 GB    34 seconds ago"
+      "detail": "NAME        ID              SIZE      MODIFIED      \nqwen3:8b    500a1f067a9f    5.2 GB    7 seconds ago"
     },
     {
       "name": "入口.网站 /guide/",
