@@ -175,3 +175,5 @@
 2026-12-04T00:11:46.557+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15913 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=7.9 projectionQueryMs=n/a->n/a limited=false
 [state/agent-db] agent database clean-close receipt: written; agent=main
 2026-12-04T00:26:46.683+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15913 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=8.7 projectionQueryMs=n/a->n/a limited=false
+2026-12-04T00:41:40.164+00:00 [health] Managed worktree cleanup completed: removed 0; deleted 0 orphans; retired 0 orphan records; pruned 0 snapshots; scratch (24 h): removed 0 entries / 0 bytes, skipped-live 0, deferred 0; eligible 0; deferred 0; failed 0; protected 0; limits satisfied.
+2026-12-04T00:41:46.802+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15913 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=8.6 projectionQueryMs=n/a->n/a limited=false
