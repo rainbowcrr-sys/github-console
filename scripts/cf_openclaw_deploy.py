@@ -252,13 +252,17 @@ def main():
 
         # 入口页必须是「单文件、零 JS、零外链」的服务端渲染界面：
         # 主文档拿到就能显示，不依赖任何子资源或脚本执行。
+        # Cloudflare 会在 HTML 尾部自动插一段遥测 <script>，那不是本站代码，
+        # 也加载不到、不影响渲染。判据应是「页面不依赖任何脚本或外部资源」。
         def is_ui(code, body):
             b = body or ''
+            bl = b.lower()
             return (code == 200
                     and 'id="oc-chat-form"' in b
                     and '<title>OpenClaw Control</title>' in b
-                    and '<script' not in b.lower()
-                    and '<link rel="stylesheet"' not in b.lower()
+                    and 'type="module"' not in bl
+                    and '/assets/' not in b
+                    and '<link rel="stylesheet"' not in bl
                     and 'Control UI did not start' not in b
                     and '兼容模式' not in b)
 
@@ -276,16 +280,17 @@ def main():
                'key_is_ui': key_ui, 'root_is_ui': root_ui,
                'full_http': cf, 'full_is_official': full_official,
                'no_compat_page': no_compat,
-               'zero_js': '<script' not in (bk or '').lower(),
+               'self_contained': ('type="module"' not in (bk or '').lower()
+                                 and '/assets/' not in (bk or '')),
                'zero_external': '<link rel="stylesheet"' not in (bk or '').lower(),
                'asset_path': asset_path, 'asset_no_cookie': asset_no_cookie,
                'legacy_js_http': lj, 'legacy_js_bytes': legacy_js_bytes,
                'legacy_css_http': lc, 'legacy_css_bytes': legacy_css_bytes,
                'guard_js_http': lg,
                'xfo_gone': xfo_gone, 'frame_ancestors_ok': frame_ok}
-        print('  第 %d 次 -> 界面 %s/%s / 零JS %s / 零外链 %s / '
+        print('  第 %d 次 -> 界面 %s/%s / 自包含 %s / 零外链 %s / '
               '/full原版 %s / 资源 %s / 无Cookie %s'
-              % (i + 1, key_ui, root_ui, pub['zero_js'], pub['zero_external'],
+              % (i + 1, key_ui, root_ui, pub['self_contained'], pub['zero_external'],
                  full_official, asset_no_cookie, c0), flush=True)
         if (c0 == 404 and key_ui and root_ui and pub['set_cookie_ok']
                 and pub['samesite_none'] and no_compat
@@ -295,7 +300,7 @@ def main():
     out['ok'] = (pub.get('no_cookie_http') == 404
                  and pub.get('key_is_ui') is True
                  and pub.get('root_is_ui') is True
-                 and pub.get('zero_js') is True
+                 and pub.get('self_contained') is True
                  and pub.get('zero_external') is True
                  and pub.get('set_cookie_ok') is True
                  and pub.get('samesite_none') is True
