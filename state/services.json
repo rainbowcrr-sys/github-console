@@ -5,9 +5,9 @@
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796392495780,
+  "version": 1796392498426,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-04T13:54:55Z",
+  "updated_at": "2026-12-04T13:54:58Z",
   "ssh": {
     "host": "imfgc-9-169-198-90.run.pinggy-free.link",
     "port": 40915,
