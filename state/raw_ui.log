@@ -1,0 +1,10 @@
+=== RAW-UI 2026-12-04T13:04:12Z ===
+  bytes=20436
+  官方标记=4  自造兼容=0  自造输入框=0
+  注入shim=1  浏览器门槛=0
+  script标签数=3
+  /c=404
+  /guide=200
+  readyz=200
+  version=OpenClaw 2026.9.37 (81da850)
+=== RAW_UI_DONE ===
