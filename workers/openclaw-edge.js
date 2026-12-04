@@ -2,8 +2,10 @@
 //
 // 私有入口：/k?=口令（也兼容 /k?k=口令 与 /?k=口令）
 //   → 校验通过种一年 HttpOnly Cookie → 跳到 / → 之后所有请求凭 Cookie 放行
-//   → 透传到 OpenClaw 官方 Web 界面（不再弹浏览器 Basic 框、不再返回纯文本）
-// 没带 Cookie 的请求一律 404，不暴露入口存在。
+//
+// 旧设备兜底：官方 UI 需要 ES modules + importmap + Popover/Anchor Positioning。
+//   内嵌 WebView 内核不够时会派发 unsupported-browser 事件，我们监听它自动跳 /c；
+//   /c 是纯 ES5 兼容界面，走 /oc/* 桥接，照样能聊天。
 //
 // 仓库里只有模板：盐 / 摘要 / Cookie 值三个占位符由部署脚本在 runner 里
 // 从 Actions Secret 算出后替换。口令明文、摘要、Cookie 值都不进仓库、不出现在页面或 URL。
@@ -15,8 +17,58 @@ const COOKIE = 'oc_gate';
 const API_STATE = 'https://api.github.com/repos/rainbowcrr-sys/github-console/contents/state/openclaw_services.json?ref=main&t=';
 const RAW_STATE = 'https://raw.githubusercontent.com/rainbowcrr-sys/github-console/main/state/openclaw_services.json?v=';
 const MIRROR_STATE = 'https://raw.githubusercontent.com/rainbowcrr-sys/github-console-status/main/openclaw_services.json?v=';
+const SITE_API = 'https://api.github.com/repos/rainbowcrr-sys/github-console/contents/state/services.json?ref=main&t=';
+const SITE_RAW = 'https://raw.githubusercontent.com/rainbowcrr-sys/github-console/main/state/services.json?v=';
 
 let CACHE = { at: 0, data: null };
+let SITE_CACHE = { at: 0, data: null };
+
+// ---------------------------------------------------------------- 兼容界面
+const COMPAT_HTML = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">' +
+'<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">' +
+'<title>OpenClaw · 兼容模式</title><style>' +
+'*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#24292f;font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}' +
+'.hd{position:sticky;top:0;z-index:2;background:#fff;border-bottom:1px solid #d1d9e0;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}' +
+'.hd b{font-size:16px}.hd .sp{flex:1}.hd .m{color:#59636e;font-size:12px}' +
+'.btn{border:1px solid #d1d9e0;background:#f6f8fa;color:#24292f;border-radius:6px;padding:6px 11px;font-size:13px;cursor:pointer;min-height:36px}' +
+'.btn.pri{background:#0969da;color:#fff;border-color:#0969da}' +
+'#log{max-width:820px;margin:0 auto;padding:16px 14px 120px}' +
+'.row{margin:0 0 14px;display:flex;gap:9px}.who{flex:0 0 34px;height:34px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;background:#d1d9e0;color:#24292f}' +
+'.u .who{background:#0969da;color:#fff}.txt{flex:1;min-width:0;background:#fff;border:1px solid #d1d9e0;border-radius:8px;padding:9px 12px;white-space:pre-wrap;word-break:break-word}' +
+'.u .txt{background:#ddf4ff;border-color:#b6e3ff}.meta{color:#59636e;font-size:11px;margin-top:5px}' +
+'.ft{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #d1d9e0;padding:10px 14px}' +
+'.ft .in{max-width:820px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}' +
+'#q{flex:1;min-height:44px;max-height:130px;resize:vertical;border:1px solid #d1d9e0;border-radius:6px;padding:10px;font:16px/1.5 inherit;outline:none}' +
+'#q:focus{border-color:#0969da}.note{max-width:820px;margin:0 auto;color:#59636e;font-size:12px;padding:0 14px 6px}' +
+'@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.hd,.ft{background:#161b22;border-color:#3d444d}.txt,.btn{background:#21262d;border-color:#3d444d;color:#e6edf3}.u .txt{background:#0c2d6b;border-color:#1f6feb}.who{background:#30363d;color:#e6edf3}#q{background:#0d1117;color:#e6edf3;border-color:#3d444d}}' +
+'</style></head><body>' +
+'<div class="hd"><b>OpenClaw</b><span class="m">兼容模式 · qwen3:8b</span><span class="sp"></span>' +
+'<span class="m" id="cnt">0 条</span><button class="btn" onclick="clr()">清空</button>' +
+'<a class="btn" href="/">完整界面</a></div>' +
+'<div id="log"></div>' +
+'<div class="note" id="st">正在读取历史…</div>' +
+'<div class="ft"><div class="in"><textarea id="q" rows="1" placeholder="说点什么…"></textarea>' +
+'<button class="btn pri" id="go" onclick="send()">发送</button></div></div>' +
+'<script>' +
+'function esc(s){var d=document.createElement("div");d.appendChild(document.createTextNode(String(s)));return d.innerHTML}' +
+'function paint(a){var L=document.getElementById("log"),h="";for(var i=0;i<a.length;i++){var m=a[i],u=m.role==="user";' +
+'h+="<div class=\\"row "+(u?"u":"a")+"\\"><div class=\\"who\\">"+(u?"我":"AI")+"</div><div class=\\"txt\\">"+esc(m.content)+"</div></div>"}' +
+'L.innerHTML=h;document.getElementById("cnt").textContent=a.length+" 条";window.scrollTo(0,document.body.scrollHeight)}' +
+'function xhr(method,url,body,cb){var x=new XMLHttpRequest();x.open(method,url,true);x.timeout=600000;' +
+'if(body)x.setRequestHeader("Content-Type","application/json");' +
+'x.onreadystatechange=function(){if(x.readyState===4){var d={};try{d=JSON.parse(x.responseText)}catch(e){}cb(x.status,d)}};' +
+'x.onerror=function(){cb(0,{})};x.ontimeout=function(){cb(0,{error:"超时"})};x.send(body||null)}' +
+'function load(){xhr("GET","/oc/history?t="+Date.now(),null,function(s,d){paint(d.messages||[]);document.getElementById("st").textContent="历史在服务器，换机器也在"})}' +
+'function clr(){if(!confirm("清空全部聊天记录？"))return;xhr("POST","/oc/clear?t="+Date.now(),"{}",function(){load()})}' +
+'function send(){var q=document.getElementById("q"),v=q.value.replace(/^\\s+|\\s+$/g,"");if(!v)return;' +
+'q.value="";var g=document.getElementById("go");g.disabled=true;document.getElementById("st").textContent="正在生成…首次可能要几分钟，别关页面";' +
+'var L=document.getElementById("log");L.innerHTML+="<div class=\\"row u\\"><div class=\\"who\\">我</div><div class=\\"txt\\">"+esc(v)+"</div></div>";window.scrollTo(0,document.body.scrollHeight);' +
+'xhr("POST","/oc/chat?t="+Date.now(),JSON.stringify({message:v}),function(s,d){g.disabled=false;' +
+'if(d.ok){document.getElementById("st").textContent="完成";load()}else{document.getElementById("st").textContent="失败："+(d.error||("HTTP "+s));' +
+'L.innerHTML+="<div class=\\"row a\\"><div class=\\"who\\">AI</div><div class=\\"txt\\">"+esc(d.detail||d.error||"没拿到回复")+"</div></div>"}})}' +
+'document.getElementById("q").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send()}});' +
+'load();' +
+'<\/script></body></html>';
 
 function notFound() {
   return new Response('Not Found\n', {
@@ -27,19 +79,15 @@ function notFound() {
 function switching() {
   return new Response('OpenClaw 正在切换机器，请 10 秒后刷新\n', {
     status: 503,
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Refresh': '10', 'Retry-After': '10', 'Cache-Control': 'no-store'
-    }
+    headers: { 'Content-Type': 'text/plain; charset=utf-8',
+      'Refresh': '10', 'Retry-After': '10', 'Cache-Control': 'no-store' }
   });
 }
 function recovering(msg) {
   return new Response('OpenClaw 正在恢复：' + String(msg || '源站未就绪') + '\n', {
     status: 503,
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Refresh': '10', 'Retry-After': '10', 'Cache-Control': 'no-store'
-    }
+    headers: { 'Content-Type': 'text/plain; charset=utf-8',
+      'Refresh': '10', 'Retry-After': '10', 'Cache-Control': 'no-store' }
   });
 }
 
@@ -57,12 +105,9 @@ function timingSafeEq(a, b) {
   return d === 0;
 }
 
-// 兼容 /k?=zyr201560（空参数名）与 /k?k=zyr201560 以及 /?k=zyr201560
 async function keyOk(u) {
   var cand = [];
-  try {
-    u.searchParams.forEach(function (v, k) { if (v) cand.push(v); });
-  } catch (e) {}
+  try { u.searchParams.forEach(function (v, k) { if (v) cand.push(v); }); } catch (e) {}
   var mm = (u.search || '').match(/[?&][^=&]*=([^&]*)/g) || [];
   for (var j = 0; j < mm.length; j++) {
     var v = mm[j].slice(mm[j].indexOf('=') + 1);
@@ -73,35 +118,32 @@ async function keyOk(u) {
   }
   return false;
 }
-
 async function gateOk(request) {
   var c = request.headers.get('Cookie') || '';
   var m = c.match(/(?:^|;\s*)oc_gate=([a-f0-9]{64})(?:;|$)/i);
   return !!m && timingSafeEq(m[1], GATE);
 }
-
 function gatePass() {
   return new Response(null, {
     status: 302,
-    headers: {
-      'Location': '/',
+    headers: { 'Location': '/',
       'Set-Cookie': COOKIE + '=' + GATE +
         '; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax',
-      'Cache-Control': 'no-store',
-      'Content-Type': 'text/plain; charset=utf-8'
-    }
+      'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8' }
+  });
+}
+function compat() {
+  return new Response(COMPAT_HTML, {
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }
   });
 }
 
-async function state() {
-  if (CACHE.data && Date.now() - CACHE.at < 5000) return CACHE.data;
-  var urls = [API_STATE + Date.now(), RAW_STATE + Date.now(), MIRROR_STATE + Date.now()];
+async function fetchState(urls, cache) {
+  if (cache.data && Date.now() - cache.at < 5000) return cache.data;
   var rs = await Promise.allSettled(urls.map(async function (u) {
-    var r = await fetch(u, {
-      cf: { cacheTtl: 0, cacheEverything: false },
+    var r = await fetch(u, { cf: { cacheTtl: 0, cacheEverything: false },
       headers: { 'Accept': 'application/vnd.github.raw',
-                 'User-Agent': 'openclaw-edge', 'Cache-Control': 'no-cache' }
-    });
+                 'User-Agent': 'openclaw-edge', 'Cache-Control': 'no-cache' } });
     if (!r.ok) throw new Error('http ' + r.status);
     var d = await r.json();
     if (!d || typeof d.status !== 'string') throw new Error('bad shape');
@@ -111,25 +153,69 @@ async function state() {
              .map(function (x) { return x.value; });
   if (ok.length) {
     ok.sort(function (a, b) { return (Number(b.version) || 0) - (Number(a.version) || 0); });
-    CACHE = { at: Date.now(), data: ok[0] };
-    return ok[0];
+    cache = { at: Date.now(), data: ok[0] };
+    return cache.data;
   }
-  return CACHE.data;
+  return cache.data;
+}
+async function state() {
+  var d = await fetchState([API_STATE + Date.now(), RAW_STATE + Date.now(), MIRROR_STATE + Date.now()], CACHE);
+  if (d) CACHE = { at: Date.now(), data: d };
+  return d;
+}
+async function siteState() {
+  var d = await fetchState([SITE_API + Date.now(), SITE_RAW + Date.now()], SITE_CACHE);
+  if (d) SITE_CACHE = { at: Date.now(), data: d };
+  return d;
+}
+
+// 官方 UI 判「浏览器不支持」时会派发这个事件；抢在它渲染提示页之前跳兼容界面。
+const FALLBACK_SHIM = '<script>(function(){function f(){' +
+  'if(location.pathname!=="/c"&&location.pathname!=="/c/")location.replace("/c?from=ui")}' +
+  'window.addEventListener("openclaw-control-ui-unsupported-browser",f,{once:true});' +
+  'window.addEventListener("openclaw-control-ui-unsupported-browser-failed",f,{once:true});' +
+  '})();<\/script>';
+
+function injectShim(text) {
+  var i = text.indexOf('<head>');
+  if (i < 0) return text;
+  return text.slice(0, i + 6) + FALLBACK_SHIM + text.slice(i + 6);
 }
 
 async function handle(request) {
   var u0 = new URL(request.url);
   var isKeyPath = (u0.pathname === '/k' || u0.pathname === '/k/');
 
-  // 私有链接：验 k → 种 Cookie → 落到官方界面
   if ((isKeyPath || u0.pathname === '/') && u0.search && await keyOk(u0)) return gatePass();
   if (isKeyPath) return notFound();
   if (!await gateOk(request)) return notFound();
+  if (u0.pathname === '/c' || u0.pathname === '/c/') return compat();
+
+  // /oc/* 走主站隧道（nginx 80 → PHP 桥），不经过 OpenClaw 网关
+  if (u0.pathname.indexOf('/oc/') === 0) {
+    var ss = await siteState();
+    if (!ss || ss.status !== 'ready' || !ss.site) return switching();
+    var st;
+    try { st = new URL(ss.site); } catch (e) { return recovering('主站隧道异常'); }
+    var su = new URL(request.url);
+    su.protocol = st.protocol; su.host = st.host;
+    var sh = new Headers(request.headers);
+    sh.delete('authorization'); sh.delete('cookie');
+    sh.set('Host', st.host);
+    sh.set('X-Forwarded-Proto', 'https');
+    sh.set('X-Forwarded-Host', u0.host);
+    var sinit = { method: request.method, headers: sh, redirect: 'manual' };
+    if (request.method !== 'GET' && request.method !== 'HEAD') sinit.body = request.body;
+    try {
+      var sresp = await fetch(new Request(su, sinit));
+      return new Response(sresp.body, {
+        status: sresp.status, headers: sresp.headers
+      });
+    } catch (e) { return recovering('桥接不可达：' + String(e && e.message || e).slice(0, 80)); }
+  }
 
   var s = await state();
   if (!s || s.status !== 'ready' || !s.url) return switching();
-  // 守护每 5 分钟写一次心跳。超过 12 分钟没更新，说明旧 VM 已死、
-  // 状态是残留，别把流量打到那条已经断掉的隧道。
   var ageMs = Date.now() - Date.parse(s.updated_at || '');
   if (!isFinite(ageMs) || ageMs > 12 * 60 * 1000) {
     return recovering('状态心跳超时，等待新 VM 接管');
@@ -137,14 +223,10 @@ async function handle(request) {
 
   var t;
   try { t = new URL(s.url); } catch (e) { return recovering('状态里的隧道地址异常'); }
-
   var u = new URL(request.url);
-  u.protocol = t.protocol;
-  u.host = t.host;
+  u.protocol = t.protocol; u.host = t.host;
   var h = new Headers(request.headers);
-  h.delete('authorization');                 // 边缘不放行任何外部凭据，交给官方界面自己处理
-  // 网关要求「代理必须重建客户端归属头」：客户端带的转发头一律剥掉，
-  // 只保留 Cloudflare 边缘注入、无法伪造的客户端 IP，再由可信代理重写。
+  h.delete('authorization');
   ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-host', 'x-forwarded-port',
    'x-forwarded-scheme', 'x-forwarded-user', 'x-real-ip', 'forwarded',
    'cf-connecting-ip', 'cf-ipcountry', 'cf-ray', 'cf-visitor',
@@ -154,7 +236,7 @@ async function handle(request) {
   h.set('X-Forwarded-For', clientIp);
   h.set('X-Forwarded-Proto', 'https');
   h.set('X-Forwarded-Host', u0.host);
-  h.set('Host', t.host);                     // 隧道按域名回源
+  h.set('Host', t.host);
   var init = { method: request.method, headers: h, redirect: 'manual' };
   if (request.method !== 'GET' && request.method !== 'HEAD') init.body = request.body;
 
@@ -168,6 +250,14 @@ async function handle(request) {
       return recovering('WebSocket 升级被源站拒绝（HTTP ' + resp.status + '）');
     }
     if (resp.status >= 500) return recovering('源站 HTTP ' + resp.status);
+    var ct = (resp.headers.get('Content-Type') || '').toLowerCase();
+    if (ct.indexOf('text/html') >= 0 && (u0.pathname === '/' || u0.pathname === '/index.html')) {
+      var body = await resp.text();
+      return new Response(injectShim(body), {
+        status: resp.status,
+        headers: resp.headers
+      });
+    }
     return resp;
   } catch (e) { return recovering(String(e && e.message || e).slice(0, 90)); }
 }
