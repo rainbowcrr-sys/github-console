@@ -1,0 +1,9 @@
+=== FORCE-HEAL 2026-12-04T13:59:08Z run=47346487738 ===
+  readyz=200
+[1] 21506
+  隧道已拉起
+  URL=https://latitude-dropped-wholesale-system.trycloudflare.com
+persist ok: state/openclaw_services.json 200
+  persist_rc=0
+  /k=200
+=== HEAL2_DONE ===
