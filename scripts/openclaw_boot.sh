@@ -283,6 +283,32 @@ PY
   persist /tmp/oc_services.json state/openclaw_services.json
 }
 
+# ---------- 6.5 元宝频道归属：同一个 bot token 只允许一台 VM 连 WS ----------
+# 预热机也起网关，若它也连元宝 WS，服务端会以 4014 instanceid conflict 把主踢掉。
+# 按 primary() 结果开关 channels.yuanbao.enabled，变化时重启网关让 WS 重连。
+LAST_CH_OWNER=''
+sync_channel_owner() {
+  local want="$1" cur
+  [ -f "$STATE_DIR/openclaw.json" ] || return 0
+  cur=$(python3 - "$STATE_DIR/openclaw.json" <<'PY' 2>/dev/null || true
+import json, sys
+d = json.load(open(sys.argv[1]))
+print('1' if ((d.get('channels') or {}).get('yuanbao') or {}).get('enabled') else '0')
+PY
+)
+  if [ "$cur" = "$want" ]; then return 0; fi
+  python3 - "$STATE_DIR/openclaw.json" "$want" <<'PY' 2>/dev/null || true
+import json, sys
+p, want = sys.argv[1], sys.argv[2] == '1'
+d = json.load(open(p))
+ch = d.setdefault('channels', {}).setdefault('yuanbao', {})
+ch['enabled'] = want
+json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2)
+PY
+  log "元宝频道归属切换：enabled=$want（重启网关重连 WS）"
+  pkill -f 'openclaw gateway' 2>/dev/null || true
+}
+
 # ---------- 主循环 ----------
 ROUND=0
 LAST_STATE=''
@@ -306,6 +332,11 @@ while true; do
   URL=$(ensure_tunnel)
 
   P=$(primary)
+  # 只有当前主 VM 连元宝 WS；身份变化时同步一次并重启网关
+  if [ "$P" != "$LAST_CH_OWNER" ]; then
+    sync_channel_owner "$P"
+    LAST_CH_OWNER="$P"
+  fi
   if [ "$P" = "1" ]; then
     : > /tmp/oc_was_primary
     if [ -n "$URL" ] && [ "$GW_OK" = "1" ] && [ "$MODEL_OK" = "1" ]; then
