@@ -167,7 +167,7 @@ def probe_full(url, headers=None, follow=True, timeout=25):
         opener = urllib.request.build_opener(NoRedirect)
     try:
         with opener.open(urllib.request.Request(url, headers=h), timeout=timeout) as f:
-            return f.status, dict(f.headers), f.read(2000).decode('utf-8', 'replace')
+            return f.status, dict(f.headers), f.read(30000).decode('utf-8', 'replace')
     except urllib.error.HTTPError as e:
         return e.code, dict(e.headers), e.read(400).decode('utf-8', 'replace')
     except Exception as e:
