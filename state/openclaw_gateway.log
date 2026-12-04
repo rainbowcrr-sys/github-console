@@ -178,3 +178,7 @@
 2026-12-04T02:29:00.234+00:00 [health] Managed worktree cleanup completed: removed 0; deleted 0 orphans; retired 0 orphan records; pruned 0 snapshots; scratch (24 h): removed 0 entries / 0 bytes, skipped-live 0, deferred 0; eligible 0; deferred 0; failed 0; protected 0; limits satisfied.
 2026-12-04T02:29:13.640+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15587 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=8.6 projectionQueryMs=n/a->n/a limited=false
 2026-12-04T02:44:13.793+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15586 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=8.5 projectionQueryMs=n/a->n/a limited=false
+2026-12-04T02:59:13.947+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15587 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=8.6 projectionQueryMs=n/a->n/a limited=false
+2026-12-04T03:00:02.156+00:00 [plugins] memory-core: dreaming promotion complete (workspaces=1, candidates=0, applied=0, failed=0, degraded=0, narrativesPending=0).
+[state/agent-db] agent database clean-close receipt: active-leases; agent=main; blockingLeaseId=396e12ef-0eb2-4105-9a83-12540b9868dc; ownerPid=21287
+2026-12-04T03:01:01.502+00:00 [cron/maintenance] Session registry maintenance completed
