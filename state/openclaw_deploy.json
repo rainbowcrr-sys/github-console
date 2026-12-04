@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T11:20:12Z",
+  "at": "2026-12-04T11:22:18Z",
   "steps": [
     {
       "name": "upload_openclaw-edge",
@@ -46,7 +46,7 @@
     }
   ],
   "zone_id": "a982eb1e2711eac5e01dbad248abaf9e",
-  "script_bytes": 15239,
+  "script_bytes": 15198,
   "placeholders_left": 0,
   "uploaded": true,
   "public": {
