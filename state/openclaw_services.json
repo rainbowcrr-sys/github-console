@@ -1,11 +1,11 @@
 {
-  "status": "ready",
-  "url": "https://alto-clients-soonest-years.trycloudflare.com",
-  "vm_id": "47315463442",
+  "status": "switching",
+  "url": "",
+  "vm_id": "47324359538",
   "model": "qwen3:8b",
   "context_tokens": 32768,
-  "model_ready": true,
-  "version": 1796383424817,
-  "updated_at": "2026-12-04T11:23:44Z",
+  "model_ready": false,
+  "version": 1796383494814,
+  "updated_at": "2026-12-04T11:24:54Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
