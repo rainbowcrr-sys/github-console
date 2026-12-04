@@ -44,8 +44,7 @@ const COMPAT_HTML = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-
 '@media (prefers-color-scheme:dark){body{background:#0d1117;color:#e6edf3}.hd,.ft{background:#161b22;border-color:#3d444d}.txt,.btn{background:#21262d;border-color:#3d444d;color:#e6edf3}.u .txt{background:#0c2d6b;border-color:#1f6feb}.who{background:#30363d;color:#e6edf3}#q{background:#0d1117;color:#e6edf3;border-color:#3d444d}}' +
 '</style></head><body>' +
 '<div class="hd"><b>OpenClaw</b><span class="m">兼容模式 · qwen3:8b</span><span class="sp"></span>' +
-'<span class="m" id="cnt">0 条</span><button class="btn" onclick="clr()">清空</button>' +
-'<a class="btn" href="/full">完整界面</a></div>' +
+'<span class="m" id="cnt">0 条</span><button class="btn" onclick="clr()">清空</button></div>' +
 '<div id="log"></div>' +
 '<div class="note" id="st">正在读取历史…</div>' +
 '<div class="ft"><div class="in"><textarea id="q" rows="1" placeholder="说点什么…"></textarea>' +
