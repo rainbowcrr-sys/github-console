@@ -196,9 +196,11 @@ function stripLayer(t) {
   }
   return out;
 }
+// CSS 必须从原始 assets 目录读：SRC 里只放了预处理过的 .js，
+// 从 SRC 读 .css 会得到 0 字节（旧版 bug：legacy 界面无样式）。
 let css = '';
-for (const f of fs.readdirSync(SRC).filter(x => x.endsWith('.css')).sort()) {
-  css += '/* ' + f + ' */\n' + stripLayer(fs.readFileSync(path.join(SRC, f), 'utf8')) + '\n';
+for (const f of fs.readdirSync(D).filter(x => x.endsWith('.css') && !x.startsWith('openclaw-legacy')).sort()) {
+  css += '/* ' + f + ' */\n' + stripLayer(fs.readFileSync(path.join(D, f), 'utf8')) + '\n';
 }
 fs.writeFileSync(path.join(D, 'openclaw-legacy.css'), css);
 console.log('legacy built: js=' + fs.statSync(outJs).size + 'B css=' + css.length + 'B layer_left=' + (css.match(/@layer/g) || []).length);
