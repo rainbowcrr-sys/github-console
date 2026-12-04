@@ -1,13 +1,13 @@
 {
-  "status": "ready",
+  "status": "switching",
   "site": "https://savannah-pressure-mega-finest.trycloudflare.com",
   "io": "https://widespread-organ-podcast-bookmarks.trycloudflare.com",
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796380193988,
+  "version": 1796380196904,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-04T10:29:53Z",
+  "updated_at": "2026-12-04T10:29:56Z",
   "ssh": {
     "host": "efbvj-20-168-95-21.run.pinggy-free.link",
     "port": 39319,
