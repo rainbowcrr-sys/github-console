@@ -269,6 +269,8 @@ def main():
                      and 'Control UI did not start' not in (bk or ''))
 
         pub = {'no_cookie_http': c0, 'no_cookie_body': b0[:120].replace('\n', ' '),
+               'key_body_head': (bk or '')[:280].replace('\n', ' '),
+               'root_body_head': (b1 or '')[:280].replace('\n', ' '),
                'key_http': ck, 'set_cookie_ok': (COOKIE + '=' in setck),
                'samesite_none': ('SameSite=None' in setck),
                'key_is_ui': key_ui, 'root_is_ui': root_ui,
