@@ -157,3 +157,31 @@ legacy built: js=41425142B css=1315736B layer_left=0
 [oc 2026-12-04T15:52:59Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
 [oc 2026-12-04T15:53:01Z] 写状态 status=ready url=https://customize-shakespeare-abstract-vessel.trycloudflare.com model=1 gw=1 take=0
 [oc 2026-12-04T15:53:23Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:53:51Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:54:14Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:54:37Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:55:00Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:55:23Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:55:46Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:55:46Z] 隧道 URL 已失活（readyz=503），重建：https://customize-shakespeare-abstract-vessel.trycloudflare.com
+[oc 2026-12-04T15:55:46Z] 隧道进程在但日志无 URL，重建专用隧道
+[oc 2026-12-04T15:55:54Z] 写状态 status=ready url=https://great-directly-jill-outline.trycloudflare.com model=1 gw=1 take=1
+[oc 2026-12-04T15:56:16Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:56:17Z] 隧道 URL 已失活（readyz=503），重建：https://great-directly-jill-outline.trycloudflare.com
+[oc 2026-12-04T15:56:17Z] 隧道进程在但日志无 URL，重建专用隧道
+[oc 2026-12-04T15:57:01Z] 写状态 status=switching url=空 model=1 gw=1 take=1
+[oc 2026-12-04T15:57:22Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:57:22Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T15:57:28Z] 拉起 OpenClaw 专用隧道
+[oc 2026-12-04T15:58:08Z] 隧道进程在但日志无 URL，重建专用隧道
+[oc 2026-12-04T15:58:52Z] 写状态 status=switching url=空 model=1 gw=0 take=1
+[oc 2026-12-04T15:59:14Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:59:14Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T15:59:20Z] 拉起 OpenClaw 专用隧道
+[oc 2026-12-04T16:00:00Z] 隧道进程在但日志无 URL，重建专用隧道
+[oc 2026-12-04T16:00:10Z] 写状态 status=switching url=https://donors-gifts-charlie-conf.trycloudflare.com model=1 gw=0 take=1
+[oc 2026-12-04T16:00:32Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T16:00:32Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T16:00:38Z] 隧道 URL 已失活（readyz=502），重建：https://donors-gifts-charlie-conf.trycloudflare.com
+[oc 2026-12-04T16:00:38Z] 隧道进程在但日志无 URL，重建专用隧道
+[oc 2026-12-04T16:00:46Z] 写状态 status=switching url=https://reach-communicate-ideas-varies.trycloudflare.com model=1 gw=0 take=1
