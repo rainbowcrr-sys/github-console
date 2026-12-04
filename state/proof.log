@@ -1,9 +1,0 @@
-=== PROOF 2026-12-04T16:24:40Z run=47358964452 ===
-  model=qwen3:8b    500a1f067a9f    5.2 GB    About an hour ago    
-  proxy=200 readyz=200
-## agent 实测（限时 200s）
-  收到
-    耗时=49.46 s
-## 网关日志
-  [90m2026-12-04T16:23:18.733+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=3ced8763f8484db3bf25faa62613ae45 ✅[39m
-=== PF_DONE ===
