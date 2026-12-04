@@ -5,7 +5,7 @@
   "model": "qwen3:8b",
   "context_tokens": 32768,
   "model_ready": true,
-  "version": 1796345720307,
-  "updated_at": "2026-12-04T00:55:20Z",
+  "version": 1796346028201,
+  "updated_at": "2026-12-04T01:00:28Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
