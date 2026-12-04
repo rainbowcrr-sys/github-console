@@ -1,11 +1,11 @@
 {
   "status": "ready",
-  "url": "/tmp/cf_openclaw.log:https://customize-shakespeare-abstract-vessel.trycloudflare.com",
+  "url": "https://customize-shakespeare-abstract-vessel.trycloudflare.com",
   "vm_id": "47358964452",
   "model": "qwen3:8b",
   "context_tokens": 32768,
   "model_ready": true,
-  "version": 1796396572770,
-  "updated_at": "2026-12-04T15:02:52Z",
+  "version": 1796396608172,
+  "updated_at": "2026-12-04T15:03:28Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
