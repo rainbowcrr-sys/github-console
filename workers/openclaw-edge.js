@@ -170,10 +170,16 @@ async function siteState() {
 }
 
 // 官方 UI 判「浏览器不支持」时会派发这个事件；抢在它渲染提示页之前跳兼容界面。
-const FALLBACK_SHIM = '<script>(function(){function f(){' +
+const FALLBACK_SHIM = '<script>(function(){' +
+  'var done=false;function jump(){if(done)return;done=true;' +
   'if(location.pathname!=="/c"&&location.pathname!=="/c/")location.replace("/c?from=ui")}' +
-  'window.addEventListener("openclaw-control-ui-unsupported-browser",f,{once:true});' +
-  'window.addEventListener("openclaw-control-ui-unsupported-browser-failed",f,{once:true});' +
+  'window.addEventListener("openclaw-control-ui-unsupported-browser",jump,{once:true});' +
+  'window.addEventListener("openclaw-control-ui-unsupported-browser-failed",jump,{once:true});' +
+  'window.addEventListener("openclaw-control-ui-rendered",function(){done=true},{once:true});' +
+  'setTimeout(function(){if(done)return;' +
+  'var t=(document.body&&document.body.innerText)||"";' +
+  'if(/请更新浏览器|update your browser|not supported/i.test(t))jump();' +
+  'else setTimeout(function(){if(!done)jump()},6000);},2500);' +
   '})();<\/script>';
 
 function injectShim(text) {
