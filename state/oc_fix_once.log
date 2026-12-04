@@ -1,7 +1,0 @@
-config: mode=local trustedProxies=loopback allowedOrigins=ok
-gateway: restarted
-readyz wait 5s <urlopen error [Errno 111] Connection refused>
-readyz wait 10s <urlopen error [Errno 111] Connection refused>
-readyz wait 15s HTTP Error 503: Service Unavailable
-readyz=200 at 20s
-=== OC_FIX_ONCE_DONE ===
