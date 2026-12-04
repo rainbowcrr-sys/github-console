@@ -1,11 +1,11 @@
 {
   "status": "switching",
-  "url": "https://reach-communicate-ideas-varies.trycloudflare.com",
+  "url": "https://trace-instruction-random-clicks.trycloudflare.com",
   "vm_id": "47358964452",
   "model": "qwen3:8b",
   "context_tokens": 32768,
   "model_ready": true,
-  "version": 1796400045385,
-  "updated_at": "2026-12-04T16:00:45Z",
+  "version": 1796400086087,
+  "updated_at": "2026-12-04T16:01:26Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
