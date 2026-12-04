@@ -1,0 +1,24 @@
+=== UI-DIAG 2026-12-04T10:56:16Z run=47315463442 ===
+html_bytes=56108
+-- 首页 HTML 前 2600 字符 --
+<!DOCTYPE html><html data-openclaw-control-ui-base-path="" data-openclaw-terminal-enabled="true" data-openclaw-control-ui-build-id="2026.12.2-release-8c9b2cb02e83-2026-12-03T14-13-20.456Z-3d94c4cd4dc8ac911bfaffd6ca4d70be29b00815b966b1de20fb653d2b86423d" lang="en"><head><script data-cfasync="false" id="openclaw-control-ui-build-info">globalThis.OPENCLAW_CONTROL_UI_BUILD_INFO={"version":"2026.12.2","commit":"8c9b2cb02e839b61a73c9ed0c605fb02f49f51c7","builtAt":"2026-12-03T14:13:20.456Z","release":true,"commitAt":"2026-12-03T10:08:19.000Z","branch":"release-ci/c267cb67d891-17300352377367502711796306578913","dirty":true,"buildId":"2026.12.2-release-8c9b2cb02e83-2026-12-03T14-13-20.456Z"};</script><script type="importmap" data-cfasync="false">{"imports":{"/assets/_0________________________________.js":"/assets/composer-invocation-menus-hT4D-QQC.js","/assets/_1____________________________________.js":"/assets/control-ui-boot-shared-styles-D726N4oe.js","/assets/_2_____________________________.js":"/assets/control-ui-boot-shared-BxHRgX3d.js","/assets/_3_____________________________.js":"/assets/control-ui-boot-shared-DsegYo6K.js","/assets/_4____________________________.js":"/assets/control-ui-connection-CG52Zfdh.js","/assets/_5_________________________.js":"/assets/navigation-helpers-DLw1svmj.js","/assets/_6____________________.js":"/assets/solid-runtime-DF6WABxQ.js","/assets/_0____________________________________.css":"/assets/control-ui-boot-shared-styles-CTZTGzSE.css","/assets/_1____________________________.css":"/assets/control-ui-connection-BeY1YHCW.css"}}</script> <script data-cfasync="false">(()=>{const[o,l,c,s]=[["en","zh-CN","zh-TW","pt-BR","de","es","ja-JP","ko","fr","hi","ar","it","tr","uk","id","pl","th","vi","nl","fa","ru","sv","ca"],[["^zh.*-hant(?:-|$)","zh-TW"],["^zh.*-hans(?:-|$)","zh-CN"],["^zh.*-(?:tw|hk|mo)(?:-|$)","zh-TW"],["^zh","zh-CN"],["^pt","pt-BR"],["^de","de"],["^es","es"],["^ja","ja-JP"],["^ko","ko"],["^fr","fr"],["^hi","hi"],["^ar","ar"],["^it","it"],["^tr","tr"],["^uk","uk"],["^id","id"],["^pl","pl"],["^th","th"],["^vi","vi"],["^nl","nl"],["^fa","fa"],["^ru","ru"],["^sv","sv"],["^ca","ca"]],["ar","fa"],"en"];let n;try{n=localStorage.getItem("openclaw.i18n.locale")}catch{}const i=(navigator.language||"").toLowerCase(),t=o.includes(n)?n:l.find(([a])=>new RegExp(a).test(i))?.[1]||s;document.documentElement.dir=c.includes(t)?"rtl":"ltr",document.addEventListener("readystatechange",()=>{const a=document.documentElement.getAttribute("data-openclaw-control-ui-base-path")||"";if(t!==s&&(location.pathname===a+"/chat"||location.pathname.start
+-- script 标签 --
+<script data-cfasync="false" id="openclaw-control-ui-build-info">
+<script type="importmap" data-cfasync="false">
+<script data-cfasync="false">
+<script data-cfasync="false">
+<script data-cfasync="false" type="module" crossorigin="" src="/assets/index-vKjuDasa.js">
+<script data-cfasync="false">
+<script data-cfasync="false">
+<script data-cfasync="false" nomodule="">
+-- inline 检测关键词 --
+      1 nomodule
+      2 unsupported
+-- 找 JS bundle --
+first_js=/assets/index-vKjuDasa.js
+bundle_bytes=146
+-- bundle 检测关键词 --
+-- 检测代码上下文（第一处）--
+-- 检测代码上下文（update your browser）--
+-- 检测代码上下文（showPopover / anchor）--
+=== UI_DIAG_DONE ===
