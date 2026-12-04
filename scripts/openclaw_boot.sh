@@ -120,6 +120,95 @@ install_openclaw() {
   fi
 }
 
+# ---------- 3.5 官方 Control UI 的 classic 等价构建 ----------
+# 部分 App 内嵌内核（腾讯 X5 等）不执行 <script type="module">，官方 HTML 壳
+# 能出来但 DOM 永不挂载，表现就是全白。这里把【同一份官方前端源码】用
+# OpenClaw 自带的 esbuild 重打成 classic IIFE + 去掉 @layer 的 CSS，
+# 由边缘 Worker 在检测到 DOM 未挂载时才加载。不是自造页面、不是替身界面。
+# 产物落在网关静态目录，随每次 install_openclaw 幂等重建，换 VM 不丢。
+build_legacy_assets() {
+  local D=/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets
+  [ -d "$D" ] || return 0
+  if [ -s "$D/openclaw-legacy.js" ] && [ "$(stat -c%s "$D/openclaw-legacy.js" 2>/dev/null || echo 0)" -gt 1000000 ] \
+     && [ -s "$D/openclaw-legacy.css" ] && [ "$(stat -c%s "$D/openclaw-legacy.css" 2>/dev/null || echo 0)" -gt 100000 ]; then
+    return 0
+  fi
+  cat > /tmp/oc_legacy_build.mjs <<'NODE'
+import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
+
+const D = '/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets';
+const EB = '/home/runner/.openclaw-cli/lib/node_modules/openclaw/node_modules/esbuild/bin/esbuild';
+const SRC = path.join(os.tmpdir(), 'ocsrc');
+const TMP = os.tmpdir();
+const SITE = 'https://openclaw.rainbowcrrsys.de5.net/assets/';
+
+if (!fs.existsSync(EB)) throw new Error('esbuild not found: ' + EB);
+fs.rmSync(SRC, { recursive: true, force: true });
+fs.mkdirSync(SRC, { recursive: true });
+for (const f of fs.readdirSync(D)) {
+  if (!f.endsWith('.js') || f.startsWith('openclaw-legacy')) continue;
+  let s = fs.readFileSync(path.join(D, f), 'utf8');
+  s = s.replace(/import\.meta/g, '({url:' + JSON.stringify(SITE) + ',env:{BASE_URL:"/",MODE:"production",DEV:false,PROD:true}})');
+  s = s.replace(/import\s*["'][^"']*\.css["'];?/g, '');
+  fs.writeFileSync(path.join(SRC, f), s);
+}
+const entry = fs.readdirSync(SRC).find(f => /^index-.*\.js$/.test(f));
+if (!entry) throw new Error('no control-ui entry chunk');
+
+const bundle = path.join(TMP, 'oc-bundle.mjs');
+execFileSync(EB, [path.join(SRC, entry), '--bundle', '--format=esm',
+  '--splitting=false', '--target=esnext', '--platform=browser',
+  '--loader:.css=empty', '--loader:.webp=empty', '--loader:.png=empty',
+  '--loader:.svg=empty', '--loader:.jpg=empty', '--loader:.woff2=empty',
+  '--log-level=error', '--outfile=' + bundle], { stdio: 'inherit' });
+
+let s = fs.readFileSync(bundle, 'utf8');
+s = s.replace(/^\s*export\s*\{[^}]*\};?\s*$/gm, '');
+s = s.replace(/^\s*export\s+default\s+/gm, '');
+const wrapped = path.join(TMP, 'oc-legacy-raw.js');
+fs.writeFileSync(wrapped, '(async function(){\n' + s + '\n})().catch(function(e){console.error("[openclaw legacy]",e);});\n');
+
+const outJs = path.join(D, 'openclaw-legacy.js');
+execFileSync(EB, [wrapped, '--format=iife', '--target=es2017',
+  '--platform=browser', '--minify', '--legal-comments=none',
+  '--log-level=error', '--outfile=' + outJs], { stdio: 'inherit' });
+
+function stripLayer(t) {
+  let out = '', i = 0;
+  while (i < t.length) {
+    const m = /^@layer\s+[^{;]*\{/.exec(t.slice(i));
+    if (m) {
+      let j = i + m[0].length, depth = 1, k = j;
+      while (k < t.length && depth > 0) {
+        if (t[k] === '{') depth++;
+        else if (t[k] === '}') depth--;
+        k++;
+      }
+      out += stripLayer(t.slice(j, k - 1)); i = k; continue;
+    }
+    const m2 = /^@layer\s+[^;]*;/.exec(t.slice(i));
+    if (m2) { i += m2[0].length; continue; }
+    out += t[i]; i++;
+  }
+  return out;
+}
+let css = '';
+for (const f of fs.readdirSync(SRC).filter(x => x.endsWith('.css')).sort()) {
+  css += '/* ' + f + ' */\n' + stripLayer(fs.readFileSync(path.join(SRC, f), 'utf8')) + '\n';
+}
+fs.writeFileSync(path.join(D, 'openclaw-legacy.css'), css);
+console.log('legacy built: js=' + fs.statSync(outJs).size + 'B css=' + css.length + 'B layer_left=' + (css.match(/@layer/g) || []).length);
+NODE
+  if node /tmp/oc_legacy_build.mjs >> "$BOOT_LOG" 2>&1; then
+    log "官方 UI classic 等价构建完成（legacy.js / legacy.css）"
+  else
+    log "legacy 构建失败，下轮重试：$(tail -n 3 "$BOOT_LOG" | tr '\n' ' ')"
+  fi
+}
+
 # ---------- 4. 网关配置（只写一次，之后用户在 UI 里改的都保留） ----------
 write_config() {
   if [ -s "$STATE_DIR/openclaw.json" ]; then return 0; fi
@@ -320,6 +409,7 @@ while true; do
   MODEL_OK=0
   if ensure_model; then MODEL_OK=1; fi
   install_openclaw
+  build_legacy_assets
   write_config
   ensure_gateway
   GW_OK=0
