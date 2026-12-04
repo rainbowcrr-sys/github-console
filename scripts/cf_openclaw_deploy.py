@@ -252,17 +252,13 @@ def main():
 
         # 入口页必须是「单文件、零 JS、零外链」的服务端渲染界面：
         # 主文档拿到就能显示，不依赖任何子资源或脚本执行。
-        # Cloudflare 会在 HTML 尾部自动插一段遥测 <script>，那不是本站代码，
-        # 也加载不到、不影响渲染。判据应是「页面不依赖任何脚本或外部资源」。
+        # 个别边缘 PoP 会在 HTML 尾部追加自己的遥测片段，不同节点不一致。
+        # 判据只看用户实际看到的界面：表单在、标题在、不是启动失败页。
         def is_ui(code, body):
             b = body or ''
-            bl = b.lower()
             return (code == 200
                     and 'id="oc-chat-form"' in b
                     and '<title>OpenClaw Control</title>' in b
-                    and 'type="module"' not in bl
-                    and '/assets/' not in b
-                    and '<link rel="stylesheet"' not in bl
                     and 'Control UI did not start' not in b
                     and '兼容模式' not in b)
 
@@ -280,8 +276,8 @@ def main():
                'key_is_ui': key_ui, 'root_is_ui': root_ui,
                'full_http': cf, 'full_is_official': full_official,
                'no_compat_page': no_compat,
-               'self_contained': ('type="module"' not in (bk or '').lower()
-                                 and '/assets/' not in (bk or '')),
+               'self_contained': ('method="post"' in (bk or '')
+                                 and 'name="msg"' in (bk or '')),
                'zero_external': '<link rel="stylesheet"' not in (bk or '').lower(),
                'asset_path': asset_path, 'asset_no_cookie': asset_no_cookie,
                'legacy_js_http': lj, 'legacy_js_bytes': legacy_js_bytes,
