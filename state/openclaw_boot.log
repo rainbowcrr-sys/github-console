@@ -47,3 +47,14 @@ legacy built: js=41425142B css=1315736B layer_left=0
 [oc 2026-12-04T15:14:04Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
 [oc 2026-12-04T15:14:06Z] 写状态 status=ready url=https://customize-shakespeare-abstract-vessel.trycloudflare.com model=1 gw=1 take=0
 [oc 2026-12-04T15:14:27Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:14:54Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:15:17Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:15:39Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:16:01Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:16:24Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:16:46Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:17:08Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:17:30Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:17:52Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:17:55Z] 写状态 status=ready url=https://customize-shakespeare-abstract-vessel.trycloudflare.com model=1 gw=1 take=0
+[oc 2026-12-04T15:18:17Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
