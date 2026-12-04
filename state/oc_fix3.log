@@ -1,0 +1,60 @@
+=== OC-FIX3 2026-12-04T12:32:43Z run=47324359538 ===
+-- 现状 --
+  readyz=000
+  tunnel=https://narrative-nursery-epson-netscape.trycloudflare.com
+  via_tunnel=502
+  canonical_db=1
+  legacy_db=6
+-- 精确杀干净 boot / gateway 进程（保留 cloudflared 隧道）--
+  killed 0
+-- 再确认 db 不在 canonical 路径 --
+  canonical_left=0
+-- 重新生成去锁版 boot（单实例）--
+  lock_removed= True OC_VER_fixed= True
+-- 起单实例 --
+[1] 34851
+  try1 readyz=200
+-- boot 日志尾 --
+[oc 2026-12-04T12:32:46Z] boot start run=47324359538 model=qwen3:8b ctx=32768
+[oc 2026-12-04T12:32:47Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:32:55Z] 本机为预热/旧机，不写状态（等主站切到本台）
+persist retry 0 409 is at d94e7da8522513f9b97385ecbc94278324c27232 but expected f18514ca4a54e03ad6c18c0fef584587fb9d3d8e
+-- 网关日志尾 --
+[90m2026-12-04T12:32:56.031+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] initializing WebSocket client {"connection":{"gatewayUrl":"wss://bot-wss.yuanbao.tencent.com/wss/connection","auth":{"bizId":"ybBot","uid":"bot_97fe233666eb46fcbf62ac3052ae68eb","source":"web","token":"***"}},"config":{"maxReconnectAttempts":100}}[39m
+[90m2026-12-04T12:32:56.032+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: connecting[39m
+[90m2026-12-04T12:32:56.032+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] connecting to wss://bot-wss.yuanbao.tencent.com/wss/connection[39m
+[90m2026-12-04T12:32:56.580+00:00[39m [36m[gateway][39m [36mupdate available (extended-stable): v2026.10.34 (current v2026.9.37). Run: openclaw update[39m
+[90m2026-12-04T12:32:57.031+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] WebSocket connected, sending auth...[39m
+[90m2026-12-04T12:32:57.032+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: authenticating[39m
+[90m2026-12-04T12:32:57.039+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] sending auth-bind request...[39m
+[90m2026-12-04T12:32:57.326+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] auth success: connectId=65c5540188da445abf698fa3f41f6dd7[39m
+[90m2026-12-04T12:32:57.326+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS state: connected[39m
+[90m2026-12-04T12:32:57.328+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=65c5540188da445abf698fa3f41f6dd7 ✅[39m
+[90m2026-12-04T12:32:57.331+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [sync] sending SyncInformation request {"syncType":1,"botVersion":"2026.9.37","pluginVersion":"2.18.3"}[39m
+[90m2026-12-04T12:32:57.614+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] bot owner cached: ownerId=uJp0b2XRp1urntRj9BqGgjDiIdqVQ1b49/K7XSaY27gwVFC1HLHzx5qq7AG0zjPq[39m
+-- reload 插件 --
+  rc=0
+openclaw-plugin-yuanbao: Selected entry: /var/lib/openclaw/state/npm/projects/openclaw-plugin-yuanbao/node_modules/openclaw-plugin-yuanbao/dist/index.js. Rebuild compiled output after source edits.
+Reloaded plugin "openclaw-plugin-yuanbao" (generation 3).
+  plugin_rows=2
+-- 状态写回 ready（用当前隧道）--
+  url= https://narrative-nursery-epson-netscape.trycloudflare.com status=ready
+persist retry 0 409 is at 716286945b1e04377de3475029e85631b0a4c93d but expected 0f8773be9a28d5334860ba50971f4b0320dd39e7
+persist ok: state/openclaw_services.json 200
+-- 全链路 --
+  /k http=200
+  /k official=5  compat=0  browser_gate=0  bytes=21204
+  /guide=200
+  /oc/history=404
+  readyz=200  model=1
+  version=OpenClaw 2026.9.37 (81da850)
+  MEMORY=/var/lib/openclaw/state/workspace/MEMORY.md
+  legacy_files=8
+-- 重打加密包 --
+  pack_rc=0
+vault: packed 2 dirs / 12615919 bytes plain -> 12615936 bytes cipher
+vault: pushed data.bin (12615936 bytes)
+vault: pushed data.mac (32 bytes)
+vault: pushed meta.json (441 bytes)
+-- 清理 --
+=== OC_FIX3_DONE ===
