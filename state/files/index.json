@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261204T110052Z",
+  "updated_at": "20261204T111211Z",
   "count": 400,
   "files": [
     {
@@ -400,11 +400,11 @@
     },
     {
       "name": "var/www/html/index.php",
-      "size": 24683
+      "size": 24952
     },
     {
       "name": "var/www/html/oc-bridge.php",
-      "size": 2999
+      "size": 3309
     },
     {
       "name": "var/www/html/privacy/index.html",
@@ -788,7 +788,7 @@
     },
     {
       "name": "etc/nginx/sites-enabled/default",
-      "size": 2815
+      "size": 2101
     },
     {
       "name": "etc/nginx/snippets/fastcgi-php.conf",

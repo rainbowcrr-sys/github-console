@@ -10,11 +10,6 @@ server {
     # 精确匹配优先级高于正则，必须放在 \.php$ 之前，否则旧 .php 入口会被
     # php 块截走、因文件已删而返回 404，301 永远不生效。
     
-# >>> oc-bridge >>>
-location = /oc/history { root /var/www/html; include fastcgi_params; fastcgi_param SCRIPT_FILENAME /var/www/html/oc-bridge.php; fastcgi_param QUERY_STRING act=history&$query_string; fastcgi_pass unix:/run/php/php8.5-fpm.sock; }
-location = /oc/chat { root /var/www/html; include fastcgi_params; fastcgi_param SCRIPT_FILENAME /var/www/html/oc-bridge.php; fastcgi_param QUERY_STRING act=chat&$query_string; fastcgi_pass unix:/run/php/php8.5-fpm.sock; }
-location = /oc/clear { root /var/www/html; include fastcgi_params; fastcgi_param SCRIPT_FILENAME /var/www/html/oc-bridge.php; fastcgi_param QUERY_STRING act=clear&$query_string; fastcgi_pass unix:/run/php/php8.5-fpm.sock; }
-# <<< oc-bridge <<<
 location = /community/register.php { return 301 /register; }
     location = /community/login.php    { return 301 /login; }
     location = /community/logout.php   { return 301 /logout; }
@@ -52,7 +47,7 @@ location / { try_files $uri $uri/ /index.php?$query_string; }
         fastcgi_param PHP_VALUE "post_max_size=256M
 memory_limit=512M
 max_input_time=300";
-        fastcgi_read_timeout 300;
+        fastcgi_read_timeout 900;
     }
     location ~ /\. { deny all; }
     client_max_body_size 64m;
