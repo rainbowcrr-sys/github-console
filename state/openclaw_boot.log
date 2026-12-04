@@ -1,20 +1,4 @@
-[oc 2026-12-04T13:54:47Z] boot start run=47346487738 model=qwen3:8b ctx=32768
-[oc 2026-12-04T13:54:47Z] 安装 Ollama
-[oc 2026-12-04T13:55:39Z] Ollama 安装完成
-[oc 2026-12-04T13:55:39Z] 拉起 ollama serve
-[oc 2026-12-04T13:55:43Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
-[oc 2026-12-04T13:55:43Z] 安装/切换 OpenClaw CLI 到 2026.9.37（当前 未安装，Node v24.22.3）
-[oc 2026-12-04T13:56:08Z] OpenClaw CLI 2026.9.37 就绪
-legacy built: js=41425142B css=0B layer_left=0
-[oc 2026-12-04T13:58:05Z] 官方 UI classic 等价构建完成（legacy.js / legacy.css，已分发全部静态目录）
-[oc 2026-12-04T13:58:05Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T13:58:11Z] 拉起 OpenClaw 专用隧道
-[oc 2026-12-04T13:58:52Z] 元宝频道归属切换：enabled=1（重启网关重连 WS）
-[oc 2026-12-04T13:58:53Z] 写状态 status=switching url=空 model=0 gw=0
-legacy built: js=41425142B css=0B layer_left=0
-[oc 2026-12-04T13:59:24Z] 官方 UI classic 等价构建完成（legacy.js / legacy.css，已分发全部静态目录）
-[oc 2026-12-04T14:00:07Z] 写状态 status=switching url=空 model=1 gw=1
-legacy built: js=41425142B css=0B layer_left=0
-[oc 2026-12-04T14:00:33Z] 官方 UI classic 等价构建完成（legacy.js / legacy.css，已分发全部静态目录）
-[oc 2026-12-04T14:08:27Z] 写状态 status=switching url=空 model=1 gw=1
-[oc 2026-12-04T14:19:00Z] 写状态 status=switching url=空 model=1 gw=1
+[oc 2026-12-04T14:20:14Z] boot start run=47346487738 model=qwen3:8b ctx=32768
+[oc 2026-12-04T14:20:17Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T14:20:57Z] 隧道进程在但日志无 URL，重建专用隧道
+[oc 2026-12-04T14:21:05Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
