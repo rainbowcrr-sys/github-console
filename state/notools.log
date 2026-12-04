@@ -1,30 +1,22 @@
 === NOTOOLS 2026-12-04T16:14:50Z ===
   代理字节=2319 删tools=1
-[1] 19583
+[1] 42694
   config ctx=16384 valid-keys=['model', 'workspace']
   Config valid: /var/lib/openclaw/state/openclaw.json
 ## 重启 Ollama + 网关
-[1] 19681
-[1] 19694
+[1] 42760
+[1] 42807
   tags=200 proxy=200 readyz=200
 ## 1) 代理裸测（不带 tools）
-  content='' thinking='' ms=0
+  content='收到' thinking='' ms=12418
 ## 2) 真跑 agent（限时 150s）
-  The selected model was not found by the provider. Check the model id or choose a different model. | 404
-  Command exited with non-zero status 1
-    耗时=3.42 s
+  Command exited with non-zero status 124
+    耗时=150.08 s
 ## 3) 网关日志
-  [90m2026-12-04T16:15:31.258+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=787390e527724e339f79a507d8060588 ✅[39m
-  [90m2026-12-04T16:15:40.261+00:00[39m [32m[yuanbao][39m [33m[yuanbao:2.18.3][ws] heartbeat timeout (4003ms no ack), 1/2, 1 more before reconnect[39m
-  [90m2026-12-04T16:15:40.458+00:00[39m [32m[yuanbao][39m [31m[yuanbao:2.18.3][ws] [default] WS error: Connection closed with non-retryable code=4014: instanceid conflict[39m
-  [90m2026-12-04T16:15:41.713+00:00[39m [32m[yuanbao][39m [33membedded run agent end: runId=ad85b728-3700-4435-9bd4-72858caca1d5 isError=true model=qwen3:8b provider=ollama error=The selected model was not found by the provider. Check the model id or choose a different model. rawError=404 {"error":"model 'qwen3:8b' not found"}[39m
-  [90m2026-12-04T16:15:41.746+00:00[39m [33m[agent/embedded][39m [33membedded run failover decision: runId=ad85b728-3700-4435-9bd4-72858caca1d5 stage=assistant decision=surface_error reason=model_not_found attempt=1 retry=0 rotations=0 from=ollama/qwen3:8b profile=- rawError=404 {"error":"model 'qwen3:8b' not found"}[39m
-  [90m2026-12-04T16:15:41.753+00:00[39m [31m[diagnostic][39m [31mlane task error: lane=main durationMs=1323 error="The selected model was not found by the provider. Check the model id or choose a different model." errorName=FailoverError taskKind=turn sessionKey=agent:main:main runId=ad85b728-3700-4435-9bd4-72858caca1d5[39m
-  [90m2026-12-04T16:15:41.755+00:00[39m [31m[diagnostic][39m [31mlane task error: lane=session:agent:main:main durationMs=1327 error="The selected model was not found by the provider. Check the model id or choose a different model." errorName=FailoverError taskKind=turn sessionKey=agent:main:main runId=ad85b728-3700-4435-9bd4-72858caca1d5[39m
-  [90m2026-12-04T16:15:41.760+00:00[39m [34m[model-fallback/decision][39m [33mmodel fallback decision: decision=candidate_failed requested=ollama/qwen3:8b candidate=ollama/qwen3:8b reason=model_not_found next=none detail=404 {"error":"model 'qwen3:8b' not found"}[39m
-  [90m2026-12-04T16:15:41.857+00:00[39m [36m[ws][39m [36m⇄ res ✗ agent errorCode=UNAVAILABLE errorMessage=The selected model was not found by the provider. Check the model id or choose a different model. | 404 runId=ad85b728-3700-4435-9bd4-72858caca1d5 error=The selected model was not found by the provider. Check the model id or choose a different model. | 404 conn=89a3ac16…e88f id=2:d109a272-d…f6d2[39m
+  [90m2026-12-04T16:15:40.236+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=2e490a5eed7544ceb81214e22e46bf3d ✅[39m
+  [90m2026-12-04T16:17:53.399+00:00[39m [32m[yuanbao][39m [31m[yuanbao:2.18.3][ws] [default] WS error: Connection closed with non-retryable code=4014: instanceid conflict[39m
 ## 4) 公网
   /k=200
-  /full=200
+  /full=503
   /guide=200
 === NT_DONE ===
