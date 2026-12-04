@@ -1,94 +1,14 @@
-[oc 2026-12-04T14:20:14Z] boot start run=47346487738 model=qwen3:8b ctx=32768
-[oc 2026-12-04T14:20:17Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:20:57Z] 隧道进程在但日志无 URL，重建专用隧道
-[oc 2026-12-04T14:21:05Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T14:21:31Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:21:54Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:22:18Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:22:41Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:23:03Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:23:26Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:23:50Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:24:13Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:24:36Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:24:36Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T14:24:43Z] 写状态 status=switching url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=0
-[oc 2026-12-04T14:25:06Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:25:08Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T14:25:34Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:25:57Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:26:20Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:26:44Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:27:07Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:27:30Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:27:53Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:28:16Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:28:39Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:28:41Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T14:29:03Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:29:31Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:29:54Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:30:17Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:30:40Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:31:03Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:31:26Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:31:49Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:32:12Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:32:36Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:32:37Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T14:33:00Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:33:27Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:33:50Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:34:13Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:34:36Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:34:59Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:35:22Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:35:45Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:36:08Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:36:31Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:36:33Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T14:36:55Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:37:27Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:37:50Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:38:13Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:38:36Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:38:59Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:39:22Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:39:45Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:40:08Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:40:31Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:40:33Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T14:40:56Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:41:23Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:41:46Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:42:09Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:42:32Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:42:55Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:43:18Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:43:41Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:44:04Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:44:28Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:44:29Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T14:44:52Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:45:22Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:45:45Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:46:08Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:46:31Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:46:54Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:47:17Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:47:40Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:48:04Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:48:27Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:48:28Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T14:48:51Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:49:18Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:49:41Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:50:04Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:50:27Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:50:50Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:51:13Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:51:36Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:51:59Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:52:22Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
-[oc 2026-12-04T14:52:24Z] 写状态 status=ready url=https://usc-arrive-closing-speed.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T14:52:47Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T14:58:00Z] boot start run=47358964452 model=qwen3:8b ctx=32768
+[oc 2026-12-04T14:58:01Z] 安装 Ollama
+[oc 2026-12-04T14:58:39Z] Ollama 安装完成
+[oc 2026-12-04T14:58:39Z] 拉起 ollama serve
+[oc 2026-12-04T14:58:43Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
+[oc 2026-12-04T14:58:43Z] 安装/切换 OpenClaw CLI 到 2026.9.37（当前 未安装，Node v24.22.3）
+[oc 2026-12-04T14:59:03Z] OpenClaw CLI 2026.9.37 就绪
+legacy built: js=41425142B css=1315736B layer_left=0
+[oc 2026-12-04T15:01:51Z] 静态资源已更新，重启 Gateway 刷新内存缓存
+[oc 2026-12-04T15:01:51Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T15:01:51Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T15:01:57Z] 拉起 OpenClaw 专用隧道
+[oc 2026-12-04T15:02:37Z] 隧道进程在但日志无 URL，重建专用隧道
+[oc 2026-12-04T15:02:46Z] 写状态 status=switching url=https://customize-shakespeare-abstract-vessel.trycloudflare.com model=0 gw=0 take=1
