@@ -1,11 +1,11 @@
 {
-  "status": "switching",
+  "status": "ready",
   "url": "https://narrative-nursery-epson-netscape.trycloudflare.com",
   "vm_id": "47324359538",
   "model": "qwen3:8b",
   "context_tokens": 32768,
   "model_ready": true,
-  "version": 1796383865267,
-  "updated_at": "2026-12-04T11:31:05Z",
+  "version": 1796383887334,
+  "updated_at": "2026-12-04T11:31:27Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
