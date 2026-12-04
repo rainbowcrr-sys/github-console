@@ -1,0 +1,12 @@
+=== BODY-CHECK 2026-12-04T13:17:03Z ===
+-- 公网无 Cookie --
+  bytes=60
+  head=import{t as e}from"./control-ui-foundation-Cl3tD5X6.js";e();
+content-type: application/javascript; charset=utf-8
+-- 源站直取 --
+  bytes=60
+  head=import{t as e}from"./control-ui-foundation-Cl3tD5X6.js";e();
+  一致=yes
+-- CSS --
+  bytes=314750  head=@layer wa-native;@layer wa-base{wa-page :is(*){scroll-margin-top:var(--scroll-margin-top)}wa-page[vi
+=== BODY_DONE ===
