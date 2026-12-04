@@ -1,12 +1,4 @@
-[oc 2026-12-04T13:42:29Z] boot start run=47324359538 model=qwen3:8b ctx=32768
-[oc 2026-12-04T13:42:30Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T13:43:04Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T13:43:25Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T13:43:45Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T13:44:06Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T13:44:26Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T13:44:47Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T13:45:07Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T13:45:28Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T13:45:48Z] 本机为预热/旧机，不写状态（等主站切到本台）
-[oc 2026-12-04T13:46:09Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T13:42:29Z] boot start run=47327301161 model=qwen3:8b ctx=32768
+[oc 2026-12-04T13:42:31Z] 写状态 status=ready url=https://latin-forecast-yarn-bill.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T13:45:46Z] 写状态 status=ready url=https://latin-forecast-yarn-bill.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T13:49:16Z] 写状态 status=ready url=https://latin-forecast-yarn-bill.trycloudflare.com model=1 gw=1
