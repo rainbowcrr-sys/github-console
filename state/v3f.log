@@ -1,0 +1,20 @@
+=== V3-FINAL 2026-12-04T14:21:15Z run=47346487738 ===
+  readyz=200
+  tunnel=cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18789 --metrics 127.0.0.1:39285
+  URL=https://usc-arrive-closing-speed.trycloudflare.com
+  隧道 readyz=000
+persist ok: state/openclaw_services.json 200
+  persist_rc=0
+-- 公网 HTML 结构 --
+  /k=200
+  bytes=9172
+  内联script=0  module=0
+  guard=1  位置在fallback之后=True
+  fallback无hidden=True
+  noscript标记=1  body class=4
+  官方标记=2  自造兼容=0
+  /assets/openclaw-guard.js -> 200 781
+  /assets/openclaw-legacy.js -> 200 41425142
+  /assets/openclaw-legacy.css -> 200 0
+  /guide=200
+=== V3F_DONE ===
