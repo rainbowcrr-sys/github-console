@@ -1,1 +1,38 @@
 === NOW 2026-12-04T23:21:29Z run=47444905079 ===
+## 进程
+  openclaw-gateway=0
+0
+  ollama serve=1
+  llama-server=0
+0
+  ollama-proxy.mjs=1
+  cloudflared=2
+  openclaw-boot.sh=0
+0
+## 端口
+  11434=200 11435=200 18789=000
+## config
+  yuanbao.enabled=False baseUrl=http://127.0.0.1:11435 ctx=16384 params={'num_ctx': 16384}
+## 网关日志关键字
+  字节=0
+    WS ready=0
+    4014=0
+    stalled=0
+    服务器开小差=0
+    embedded run agent end=0
+    dispatch-reply=0
+    model_not_found=0
+    error=0
+  --- 尾部 12 行 ---
+## 强制：本机就是主 VM，打开 bot 频道并重启网关
+  enabled=true 已写
+[1] 20460
+  readyz=503
+  WS:
+## 模型探活（关 thinking）
+  耗时=10.43 s
+  content='收到' thinking='' ms=10418
+## 公网
+  /k=200
+  /guide=200
+=== N_DONE ===
