@@ -245,8 +245,13 @@ def main():
         # 官方源码的 classic 等价构建（内嵌内核兜底），必须真实可达且体积正常
         lj, hj2, bj2 = probe_full(base + '/assets/openclaw-legacy.js?v=' + v)
         lc, hc2, bc2 = probe_full(base + '/assets/openclaw-legacy.css?v=' + v)
+        lg, hg2, bg2 = probe_full(base + '/assets/openclaw-guard.js?v=' + v)
         legacy_js_bytes = int(hj2.get('Content-Length') or hj2.get('content-length') or 0)
         legacy_css_bytes = int(hc2.get('Content-Length') or hc2.get('content-length') or 0)
+        csp_val = hk.get('Content-Security-Policy') or hk.get('content-security-policy') or ''
+        xfo_gone = not (hk.get('X-Frame-Options') or hk.get('x-frame-options'))
+        frame_ok = "frame-ancestors 'none'" not in csp_val
+        inline_script_gone = 'setTimeout(function(){if(!ready())' not in (bk or '')
 
         pub = {'no_cookie_http': c0, 'no_cookie_body': b0[:120].replace('\n', ' '),
                'key_http': ck, 'set_cookie_ok': (COOKIE + '=' in setck),
@@ -260,17 +265,20 @@ def main():
                'asset_path': asset_path, 'asset_no_cookie': asset_no_cookie,
                'legacy_js_http': lj, 'legacy_js_bytes': legacy_js_bytes,
                'legacy_css_http': lc, 'legacy_css_bytes': legacy_css_bytes,
-               'guard_in_html': ('openclaw-legacy.js' in (bk or ''))}
-        print('  第 %d 次 -> 无Cookie %s / 私有链接 %s(原版 %s,种Cookie %s,None %s)'
-              ' / 根域原版 %s / full %s / 资源无Cookie %s / legacy %s,%s(%sB) / 巡检 %s'
-              % (i + 1, c0, ck, pub['key_is_official'], pub['set_cookie_ok'],
-                 pub['samesite_none'], pub['root_is_official'], cf,
-                 asset_no_cookie, lj, lc, legacy_js_bytes,
-                 pub['guard_in_html']), flush=True)
+               'guard_js_http': lg,
+               'guard_in_html': ('openclaw-guard.js' in (bk or '')),
+               'no_inline_guard': inline_script_gone,
+               'xfo_gone': xfo_gone, 'frame_ancestors_ok': frame_ok}
+        print('  第 %d 次 -> 无Cookie %s / 原版 %s / 资源 %s / legacy %s,%s / '
+              '巡检 %s(%s) / XFO去除 %s / frame %s'
+              % (i + 1, c0, pub['key_is_official'], asset_no_cookie,
+                 lj, lc, pub['guard_in_html'], lg, xfo_gone, frame_ok), flush=True)
         if (c0 == 404 and pub['key_is_official'] and pub['set_cookie_ok']
                 and pub['samesite_none'] and pub['root_is_official']
                 and cf in (200, 503) and asset_no_cookie == 200
-                and lj == 200 and lc == 200 and pub['guard_in_html']):
+                and lj == 200 and lc == 200 and lg == 200
+                and pub['guard_in_html'] and pub['no_inline_guard']
+                and xfo_gone and frame_ok):
             break
     out['public'] = pub
     out['ok'] = (pub.get('no_cookie_http') == 404
@@ -282,7 +290,11 @@ def main():
                  and pub.get('asset_no_cookie') == 200
                  and pub.get('legacy_js_http') == 200
                  and pub.get('legacy_css_http') == 200
+                 and pub.get('guard_js_http') == 200
                  and pub.get('guard_in_html') is True
+                 and pub.get('no_inline_guard') is True
+                 and pub.get('xfo_gone') is True
+                 and pub.get('frame_ancestors_ok') is True
                  and pub.get('full_http') in (200, 503))
     save_result()
     print('  OPENCLAW_DEPLOY_DONE ok=%s' % out['ok'], flush=True)
