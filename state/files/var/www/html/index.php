@@ -1,5 +1,12 @@
 <?php
 declare(strict_types=1);
+/* OpenClaw 兼容界面桥：旧 WebView 跑不了官方 ESM UI，走极简 ES5 页 */
+if (preg_match('#^/oc/(history|chat|clear)(?:[?#]|$)#', $_SERVER['REQUEST_URI'] ?? '', $__ocm)) {
+    $_GET['act'] = $__ocm[1];
+    require __DIR__ . '/oc-bridge.php';
+    exit;
+}
+
 /* 前端控制器：所有非静态请求由 nginx try_files 转到这里。 */
 require __DIR__ . '/community/lib.php';
 require __DIR__ . '/community/ui.php';
