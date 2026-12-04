@@ -6,13 +6,6 @@
   [route_openclaw.rainbowcrrsys.de5.net] HTTP 200 success=True 
   [dns_openclaw.rainbowcrrsys.de5.net] HTTP 200 success=True 
   等边缘生效并实测私有链接…
-  第 1 次 -> 界面 False/False / 自包含 False / 零外链 True / /full原版 True / 资源 200 / 无Cookie 404
-  第 2 次 -> 界面 False/False / 自包含 False / 零外链 True / /full原版 True / 资源 200 / 无Cookie 404
-  第 3 次 -> 界面 False/False / 自包含 False / 零外链 True / /full原版 True / 资源 200 / 无Cookie 404
-  第 4 次 -> 界面 False/False / 自包含 False / 零外链 True / /full原版 True / 资源 200 / 无Cookie 404
-  第 5 次 -> 界面 False/False / 自包含 False / 零外链 True / /full原版 True / 资源 200 / 无Cookie 404
-  第 6 次 -> 界面 False/False / 自包含 False / 零外链 True / /full原版 True / 资源 200 / 无Cookie 404
-  第 7 次 -> 界面 False/False / 自包含 False / 零外链 True / /full原版 True / 资源 200 / 无Cookie 404
-  第 8 次 -> 界面 False/False / 自包含 False / 零外链 True / /full原版 True / 资源 200 / 无Cookie 404
+  第 1 次 -> 界面 True/True / 自包含 True / 零外链 True / /full原版 True / 资源 200 / 无Cookie 404
   结果入库 OK
-  OPENCLAW_DEPLOY_DONE ok=False
+  OPENCLAW_DEPLOY_DONE ok=True
