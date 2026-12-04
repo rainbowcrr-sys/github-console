@@ -256,7 +256,7 @@ def main():
         # 官方 ESM 入口也必须移除，否则 recovery 永远判定失败。
         inline_official = re.findall(r'<script\b(?![^>]*\bsrc\s*=)[^>]*>', bk or '', re.I)
         official_inline_removed = (len(inline_official) == 0)
-        module_entry_removed = not re.search(r'<script\b[^>]*type\s*=\s*["\']module["\']', bk or '', re.I)
+        module_entry_removed = not re.search(r'type\s*=\s*["\']module["\']', bk or '', re.I)
         guard_at_body_end = (bk or '').rfind('openclaw-guard.js') > (bk or '').find('openclaw-mount-fallback')
         # 官方 mount-fallback 默认 hidden 是纯白屏根因：必须已去掉
         fb = re.search(r'<section[^>]*id="openclaw-mount-fallback"[^>]*>', bk or '', re.S)
