@@ -1,16 +1,11 @@
-=== TUNNEL-FIX 2026-12-04T13:57:23Z run=47324359538 ===
+=== TUNNEL-FIX 2026-12-04T13:57:23Z run=47346487738 ===
 -- å…¨éƒ¨ cloudflared --
-    20963 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:80 --metrics 127.0.0.1:39281
-    21051 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8088 --metrics 127.0.0.1:39283
-    21640 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18789 --metrics 127.0.0.1:39285
+    19600 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:80 --metrics 127.0.0.1:39281
+    19665 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8088 --metrics 127.0.0.1:39283
 -- éš§é“ URL æ–‡ä»¶ --
-  /tmp/ssh_tunnel.log: Warning: Permanently added '[free.pinggy.io]:443' (RSA) to the list of known hosts. Allocated port 7 for remote forward to localhost:22 You are not authenticated. Your tunnel will expire in 60 minut
-bash: warning: command substitution: ignored null byte in input
-  /tmp/ocsrc/gateway-websocket-url-_anAyOEl.js.gz: ‹u’OOƒ@Å¿ÊÚÙM(^<•¬Œñ ÑÄjz…âPĞeg‡ !|w¡MªöÏõÍoç½ÉÛªnˆ¥G•yCÁTÏ¢K&çŞ¨Ã9·(Uó›Ç§ÕçÕ}½ûY\´˜KE¨DC(vãh¹—²ò‘£<›&IT2¦w  -B§^Ÿ´$É	v‹†ç—Ä5LB99kmZŠ4‹4ù#¦_¤‹cjTƒ@ÿGÍÄS*Ş§‚M\šOÙğ¡Ÿ±á#›ğWº°»×A
+  /tmp/ssh_tunnel.log: Warning: Permanently added '[free.pinggy.io]:443' (RSA) to the list of known hosts. Allocated port 5 for remote forward to localhost:22 You are not authenticated. Your tunnel will expire in 60 minut
   /tmp/ocsrc/gateway-websocket-url-_anAyOEl.js: import{n as e}from"./rolldown-runtime-CNOWq4Kh.js";function t(e,t=globalThis.location?.href){let n=new URL(t??globalThis.location.href,globalThis.location?.href);n.protocol===`http:`?n.protocol=`ws:`:
-bash: warning: command substitution: ignored null byte in input
-  /tmp/ocsrc/gateway-websocket-url-_anAyOEl.js.br: dÿıó§5uná	òú”ö3÷¨ĞÔ9_ªÿM¥´C  ¨':Áh¶Ù:¦y]•Iwb”˜{1¸è³Ù gsšòÆ@qúO™îbyTåéWöÇ„«˜!‹”¶uH:;£:û®àÍì—¦“xı‘®3İ`¿™¡m6ùéÖ0äW9ûÁÑ¨/ÿêõºS=ŞĞi.,pn¦âT8Iš‰Çq]UÉpmSšC¢VÔD4XÒÓJ¨0ÅüÍ~iyƒ¾ÖR£3t-İÜ
-  /tmp/ssh_tunnel_daemon.log: ssh_tunnel: å®ˆæŠ¤å¯åŠ¨ï¼ˆçœŸ SSH â†’ VM:22ï¼‰ ssh: published wnykq-20-106-23-243.run.pinggy-free.link:33491 ssh: ç»­æœŸé‡è¿ï¼ˆå·²è·‘ 50 åˆ†é’Ÿï¼‰ ssh: published kduwg-20-106-23-243.run.pinggy-free
+  /tmp/ssh_tunnel_daemon.log: ssh_tunnel: å®ˆæŠ¤å¯åŠ¨ï¼ˆçœŸ SSH â†’ VM:22ï¼‰ ssh: published imfgc-9-169-198-90.run.pinggy-free.link:40915 
   /tmp/ssh_tunnel.py: """çœŸ SSH æ¥å…¥å®ˆæŠ¤ï¼šæŠŠ VM çš„ sshd(22) é€šè¿‡å…è´¹ TCP éš§é“æš´éœ²åˆ°å…¬ç½‘ã€‚  æ‰‹æœºç”¨ Termius / JuiceSSH ç­‰ SSH å®¢æˆ·ç«¯è¿ï¼Œèµ°çš„æ˜¯æ ‡å‡† SSH åè®®åˆ°çœŸå® sshdï¼Œ ä¸æ˜¯ç½‘é¡µç»ˆ
 -- boot è„šæœ¬ä¸»å¾ªç¯/çŠ¶æ€å†™å…¥ä½ç½® --
   17:GW_PORT=18789
@@ -18,15 +13,15 @@ bash: warning: command substitution: ignored null byte in input
   58:# ---------- 1. persist.py å¤‡ç”¨ï¼ˆå†™çŠ¶æ€æ–‡ä»¶ç”¨ï¼‰ ----------
   60:  curl -fsS "${A[@]}" "$BASE/scripts/persist.py?ref=main" -o "$PERSIST" 2>/dev/null || true
   62:persist() {
-  249:    "port": 18789,
-  399:  persist /tmp/oc_services.json state/openclaw_services.json
-  475:    persist "$BOOT_LOG" state/openclaw_boot.log
-  476:    [ -s "$GW_LOG" ] && persist "$GW_LOG" state/openclaw_gateway.log
-  477:    [ -s "$PULL_LOG" ] && persist "$PULL_LOG" state/openclaw_pull.log
+  252:    "port": 18789,
+  402:  persist /tmp/oc_services.json state/openclaw_services.json
+  478:    persist "$BOOT_LOG" state/openclaw_boot.log
+  479:    [ -s "$GW_LOG" ] && persist "$GW_LOG" state/openclaw_gateway.log
+  480:    [ -s "$PULL_LOG" ] && persist "$PULL_LOG" state/openclaw_pull.log
 -- å½“å‰å„ç«¯å£ --
   80=302
   8088=404
-  18789=200
+  18789=000
   11434=200
 -- æ—§éš§é“åŸŸåæ˜¯å¦è¿˜é€š --
   old=530
