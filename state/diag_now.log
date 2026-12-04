@@ -1,0 +1,29 @@
+=== DIAG NOW 2026-12-04T10:19:20Z run=47313405249 ===
+-- 本机主站隧道 --
+https://epa-upload-construction-insert.trycloudflare.com
+-- 仓库 services.site --
+site=https://epa-upload-construction-insert.trycloudflare.com status=ready version=1796379397730
+-- 网站数据 --
+users=1 articles=0 threads=0 sessions=1
+-- OpenClaw 数据 --
+state_files=27
+memory=## 换机验证：这条记忆在 2026-12-03 写入，应能跨 VM 保留
+config_mode=local
+-- 服务 --
+  port 80 = 302
+  port 11434 = 200
+  port 18789 = 200
+  port 8088 = 404
+  nginx=5 php=3 ollama=0
+0 gw=1 cf=3
+-- 模型 --
+NAME        ID              SIZE      MODIFIED      
+qwen3:8b    500a1f067a9f    5.2 GB    5 minutes ago    
+  models_dir=4.0K
+-- 本机 HTTP --
+  / -> 302
+  /guide/ -> 200
+  /articles -> 200
+  /login -> 200
+-- 公网（VM 出口） --
+  site / -> 302  site /guide/ -> 200  site /login -> 200  oc 无口令 -> 401  oc 有口令 -> 200=== DIAG_NOW_DONE ===
