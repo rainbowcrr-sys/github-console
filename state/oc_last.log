@@ -1,0 +1,15 @@
+=== LAST 2026-12-04T11:10:58Z ===
+cookie=yes
+-- 官方首页是否带自动分流 shim --
+  ui_bytes=56769  shim=2  jump=1
+-- 兼容界面 --
+  http=200 bytes=4812 es5=1 zh=1
+-- 兼容桥（经 Worker）--
+  history -> 200  {"ok":true,"messages":[{"role":"user","content":"只回复两个字：收到","at":"2026-12-04T11:10:22+00:00"},{"role":
+  chat    -> 200  {"ok":true,"reply":"收到","model":"qwen3:8b","ctx":2048}
+-- 清掉测试记录 --
+{"ok":true}
+{"ok":true,"messages":[]}
+-- 保险箱目录 --
+['/var/www/community-data', '/var/lib/openclaw/state']
+=== LAST_DONE ===
