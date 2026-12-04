@@ -1,0 +1,12 @@
+=== YC-RESCUE 2026-12-04T11:53:46Z run=47324359538 ===
+  readyz_before=200
+  readyz_final=200
+  /k=200
+  /guide=200
+  config_keys=['agents', 'gateway', 'meta', 'models']
+  yuanbao_left=0
+  pack_rc=0
+vault: pushed data.bin (419872 bytes)
+vault: pushed data.mac (32 bytes)
+vault: pushed meta.json (437 bytes)
+=== YC_RESCUE_DONE ===
