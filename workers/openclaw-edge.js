@@ -3,10 +3,10 @@
 // 私有入口：/k?=口令（也兼容 /k?k=口令 与 /?k=口令）
 //   → 校验通过种一年 HttpOnly Cookie → 跳到 / → 之后所有请求凭 Cookie 放行
 //
-// 受限设备优先：官方 UI 需要 ES modules + importmap + Popover/Anchor Positioning，
-//   旧内核连它的检测脚本都跑不完整，靠页面内跳转根本来不及。
-//   所以私有链接 /k 打开【直接 200 返回纯 ES5 兼容界面】，不二次跳转、不依赖任何
-//   官方脚本事件；官方完整界面退到 /full，想用新浏览器时手点进去。
+// 宿主锁在 2026.9.37：它的 Control UI 没有「请更新浏览器」门槛。
+// 私有链接 /k 一次请求就直出官方 Control UI；源站没就绪时退回纯 ES5 兼容界面。
+// 注入的 shim 用「DOM 有没有渲染出来」做定时判断，不依赖官方事件：
+// 旧 WebView 跑不动 ES modules 时 6 秒后自动跳 /c，设备受限也照样能用。
 //
 // 仓库里只有模板：盐 / 摘要 / Cookie 值三个占位符由部署脚本在 runner 里
 // 从 Actions Secret 算出后替换。口令明文、摘要、Cookie 值都不进仓库、不出现在页面或 URL。
@@ -123,10 +123,10 @@ async function gateOk(request) {
   var m = c.match(/(?:^|;\s*)oc_gate=([a-f0-9]{64})(?:;|$)/i);
   return !!m && timingSafeEq(m[1], GATE);
 }
-function gatePass() {
-  // 不再 302 再请求一次：受限 WebView / 预览服务可能丢掉第二次请求或吃缓存。
-  // 直接把界面本体随私有链接一起返回，一次请求就能用。
-  return new Response(COMPAT_HTML, {
+async function gatePass(request, u0) {
+  // 一次请求就把界面给回来：优先官方 Control UI，源站没就绪时退回兼容界面。
+  var html = await officialHtml(request, u0);
+  return new Response(html || COMPAT_HTML, {
     status: 200,
     headers: {
       'Set-Cookie': COOKIE + '=' + GATE +
@@ -180,12 +180,13 @@ const FALLBACK_SHIM = '<script>(function(){' +
   'var done=false;function jump(){if(done)return;done=true;' +
   'if(location.pathname!=="/c"&&location.pathname!=="/c/")location.replace("/c?from=ui")}' +
   'window.addEventListener("openclaw-control-ui-unsupported-browser",jump,{once:true});' +
-  'window.addEventListener("openclaw-control-ui-unsupported-browser-failed",jump,{once:true});' +
   'window.addEventListener("openclaw-control-ui-rendered",function(){done=true},{once:true});' +
-  'setTimeout(function(){if(done)return;' +
-  'var t=(document.body&&document.body.innerText)||"";' +
-  'if(/请更新浏览器|update your browser|not supported/i.test(t))jump();' +
-  'else setTimeout(function(){if(!done)jump()},6000);},2500);' +
+  'function ready(){var r=document.getElementById("root")||document.getElementById("app");' +
+  'if(r)return (r.children.length>0||(r.innerHTML||"").length>200);' +
+  'var b=document.body;if(!b)return false;' +
+  'return b.querySelectorAll("div,header,main,section,button,input,table,nav").length>2}' +
+  'setTimeout(function(){if(done)return;if(ready()){done=true;return}' +
+  'setTimeout(function(){if(!done&&!ready())jump();else done=true},3500)},2500);' +
   '})();<\/script>';
 
 function injectShim(text) {
@@ -194,15 +195,43 @@ function injectShim(text) {
   return text.slice(0, i + 6) + FALLBACK_SHIM + text.slice(i + 6);
 }
 
+// 私有链接一次请求直出官方 Control UI；源站没就绪返回 null，由调用方退回兼容界面。
+async function officialHtml(request, u0) {
+  var s = await state();
+  if (!s || s.status !== 'ready' || !s.url) return null;
+  var t;
+  try { t = new URL(s.url); } catch (e) { return null; }
+  var u = new URL(request.url);
+  u.protocol = t.protocol; u.host = t.host; u.pathname = '/';
+  var h = new Headers(request.headers);
+  h.delete('authorization');
+  ['x-forwarded-for','x-forwarded-proto','x-forwarded-host','x-forwarded-port',
+   'x-forwarded-scheme','x-forwarded-user','x-real-ip','forwarded',
+   'cf-connecting-ip','cf-ipcountry','cf-ray','cf-visitor',
+   'tailscale-user-login','tailscale-user-name'].forEach(function(n){h.delete(n)});
+  var ip = request.headers.get('CF-Connecting-IP') ||
+           (request.cf && request.cf.ip) || '127.0.0.1';
+  h.set('X-Forwarded-For', ip);
+  h.set('X-Forwarded-Proto', 'https');
+  h.set('X-Forwarded-Host', u0.host);
+  h.set('Host', t.host);
+  try {
+    var r = await fetch(new Request(u, { method: 'GET', headers: h, redirect: 'manual' }));
+    if (r.status !== 200) return null;
+    if ((r.headers.get('Content-Type') || '').toLowerCase().indexOf('text/html') < 0) return null;
+    return injectShim(await r.text());
+  } catch (e) { return null; }
+}
+
 async function handle(request) {
   var u0 = new URL(request.url);
   var isKeyPath = (u0.pathname === '/k' || u0.pathname === '/k/');
 
-  if ((isKeyPath || u0.pathname === '/') && u0.search && await keyOk(u0)) return gatePass();
+  if ((isKeyPath || u0.pathname === '/') && u0.search && await keyOk(u0)) return await gatePass(request, u0);
   if (isKeyPath) return notFound();
   if (!await gateOk(request)) return notFound();
-  // 根域与 /c 都是兼容界面：默认就是能用的那个，不再赌官方 UI 能不能跑起来。
-  if (u0.pathname === '/' || u0.pathname === '/c' || u0.pathname === '/c/') return compat();
+  // /c 保留纯 ES5 兜底；根域与 /full 走官方 Control UI（2026.9.37 无浏览器门槛）。
+  if (u0.pathname === '/c' || u0.pathname === '/c/') return compat();
 
   // /oc/* 走主站隧道（nginx 80 → PHP 桥），不经过 OpenClaw 网关
   if (u0.pathname.indexOf('/oc/') === 0) {
@@ -271,7 +300,7 @@ async function handle(request) {
     if (resp.status >= 500) return recovering('源站 HTTP ' + resp.status);
     var ct = (resp.headers.get('Content-Type') || '').toLowerCase();
     if (ct.indexOf('text/html') >= 0 &&
-        (u0.pathname === '/full' || u0.pathname === '/full/' || u0.pathname === '/index.html')) {
+        (u0.pathname === '/' || u0.pathname === '/full' || u0.pathname === '/full/' || u0.pathname === '/index.html')) {
       var body = await resp.text();
       var hh = new Headers(resp.headers);
       hh.set('Cache-Control', 'no-store');
