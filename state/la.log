@@ -1,18 +1,18 @@
-=== LEGACY-APPLY 2026-12-04T13:36:30Z run=47327301161 ===
+=== LEGACY-APPLY 2026-12-04T13:36:29Z run=47324359538 ===
 -- 已有试验产物 --
 -rw-r--r-- 1 runner runner  1263512 Dec  4 13:31 /tmp/openclaw-legacy.css
 -rw-r--r-- 1 runner runner 41416407 Dec  4 13:31 /tmp/openclaw-legacy.js
 -- 分发到所有官方 UI 静态目录 --
-  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets  js=41416407 css=1263512
   /tmp/ocsrc  js=41416407 css=1263512
   /var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets  js=41416407 css=1263512
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets  js=41416407 css=1263512
 -- 网关直取 --
   /assets/openclaw-legacy.js = 200 41416407
   /assets/openclaw-legacy.css = 200 1263512
 -- 换新版守护（去锁单实例）--
   killed=1
 [1]+  Terminated                 nohup bash /tmp/oc_boot_once.sh > /tmp/oc_boot_last.log 2>&1
-[1] 34911
+[1] 44226
   new_boot_fn=2
   readyz=200
   /guide=200
