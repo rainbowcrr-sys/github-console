@@ -46,15 +46,18 @@ function recovering(msg) {
   });
 }
 
-// 官方网关的 CSP 是 script-src 'self' 加两个固定 sha256，禁止任意内联脚本。
-// 所以巡检必须是【同源外链】脚本，不能内联；同时去掉会拒绝 App 内嵌容器的
-// X-Frame-Options / frame-ancestors 'none'（这是私有入口，仅本人可进）。
+// 真因（截图实证）：官方两个内联脚本里有一段 mount recovery —— 只要
+// type="module" 没挂载，就按 1/2/4/8s 反复 location.reload() 重试。
+// 于是默认展开的启动失败面板「闪一下就没了」，外链 guard 的定时器也
+// 每次被重置、永远加载不到兼容包。所以这里直接移除官方内联脚本与 ESM
+// 入口，界面改由【同一份官方源码】重打成的 classic bundle 挂载。
+// CSP 仍是 script-src 'self'（允许同源外链），guard 必须外链、不能内联；
+// 同时去掉会拒绝 App 内嵌容器的 X-Frame-Options / frame-ancestors 'none'。
 const LEGACY_GUARD = '<script data-cfasync="false" src="/assets/openclaw-guard.js"><\/script>';
 
-// 官方 HTML 里 openclaw-mount-fallback 默认带 hidden，只有 JS 在 12 秒后
-// 判定 app 没挂载才会显示。App 内嵌 WebView 不执行任何 JS 时，这个面板
-// 永远藏着 → 用户看到纯白。这里把它默认展开（仍是官方原版自带内容），
-// 官方脚本一旦成功启动会自己 hideFallback()，正常浏览器零影响。
+// 官方 HTML 里 openclaw-mount-fallback 默认带 hidden。这里默认展开它作为
+// 「正在加载」提示（仍是官方原版自带 DOM/CSS，不是自造页面），classic
+// bundle 挂载成功后由 guard 收起。
 const DIAG_TAG = '2026-12-04-noscript-ok';
 const NOSCRIPT = '<noscript>' +
   '<div style="max-width:680px;margin:32px auto;padding:16px 20px;' +
@@ -80,13 +83,23 @@ function revealFallback(html) {
   return html;
 }
 
+function stripOfficialScripts(html) {
+  // 1) 所有不带 src 的内联 <script>：主题初始化 + mount recovery。
+  html = html.replace(/<script\b(?![^>]*\bsrc\s*=)[^>]*>[\s\S]*?<\/script>/gi, '');
+  // 2) 官方 ESM 入口（带 type="module" 的外链脚本）。
+  html = html.replace(/<script\b[^>]*\btype\s*=\s*["']module["'][^>]*>\s*<\/script>/gi, '');
+  return html;
+}
+
 function injectGuard(html) {
+  html = stripOfficialScripts(html);
   html = revealFallback(html);
-  // noscript 放在 body 开头：JS 启用时完全不渲染，原版界面一个字节不受影响
+  // noscript 放在 body 开头：JS 启用时完全不渲染
   html = html.replace(/<body\b[^>]*>/i, function (m) { return m + NOSCRIPT; });
-  var i = html.indexOf('</head>');
-  if (i >= 0) return html.slice(0, i) + LEGACY_GUARD + html.slice(i);
-  return LEGACY_GUARD + html;
+  // guard 必须放在 body 末尾：立即执行时 DOM 元素已全部存在
+  var j = html.lastIndexOf('</body>');
+  if (j >= 0) return html.slice(0, j) + LEGACY_GUARD + html.slice(j);
+  return html + LEGACY_GUARD;
 }
 function relaxHeaders(hh) {
   hh.delete('x-frame-options');
