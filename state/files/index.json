@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261204T103047Z",
+  "updated_at": "20261204T110052Z",
   "count": 400,
   "files": [
     {
@@ -403,6 +403,10 @@
       "size": 24683
     },
     {
+      "name": "var/www/html/oc-bridge.php",
+      "size": 2999
+    },
+    {
       "name": "var/www/html/privacy/index.html",
       "size": 3557
     },
@@ -784,7 +788,7 @@
     },
     {
       "name": "etc/nginx/sites-enabled/default",
-      "size": 2100
+      "size": 2815
     },
     {
       "name": "etc/nginx/snippets/fastcgi-php.conf",
@@ -1596,10 +1600,6 @@
     },
     {
       "name": "etc/php/8.5/mods-available/dba.ini",
-      "size": 66
-    },
-    {
-      "name": "etc/php/8.5/mods-available/dom.ini",
       "size": 66
     }
   ],
