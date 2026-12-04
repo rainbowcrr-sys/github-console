@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T13:03:31Z",
+  "at": "2026-12-04T13:15:23Z",
   "steps": [
     {
       "name": "upload_openclaw-edge",
@@ -46,7 +46,7 @@
     }
   ],
   "zone_id": "a982eb1e2711eac5e01dbad248abaf9e",
-  "script_bytes": 7868,
+  "script_bytes": 8602,
   "placeholders_left": 0,
   "uploaded": true,
   "public": {
@@ -54,11 +54,14 @@
     "no_cookie_body": "Not Found ",
     "key_http": 200,
     "set_cookie_ok": true,
+    "samesite_none": true,
     "key_is_official": true,
     "root_is_official": true,
     "full_http": 200,
     "full_is_official": true,
-    "no_compat_page": true
+    "no_compat_page": true,
+    "asset_path": "/assets/index-ST8aIxf9.js",
+    "asset_no_cookie": 200
   },
   "ok": true
 }
