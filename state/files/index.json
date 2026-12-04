@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261204T121939Z",
+  "updated_at": "20261204T122723Z",
   "count": 400,
   "files": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "name": "home/runner/.openclaw-cli/bin/openclaw",
-      "size": 24880
+      "size": 24736
     },
     {
       "name": "home/runner/.profile",
