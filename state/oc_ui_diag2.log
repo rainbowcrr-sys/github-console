@@ -1,0 +1,30 @@
+=== UI-DIAG2 2026-12-04T10:57:00Z ===
+-- nomodule 段（前后 900）--
+
+-- unsupported 上下文 --
+ntListener("load",t,{once:!0}),e.addEventListener("error",t,{once:!0})):t()},{once:!0});function C(){r=!0,window.clearTimeout(w),k(),I()}window.addEventListener("openclaw-control-ui-rendered",C,{once:!0}),window.addEventListener("openclaw-control-ui-unsupported-browser",C,{once:!0}),window.addEventListener("openclaw-control-ui-unsupported-browser-failed",function(){v.textContent="Browser guidance didn’t load",l("Check your connection, then reload the page."),document.getElementById("openclaw-mount-help").h
+
+-- 是否含中文提示 --
+0
+-- HTML 尾部 1400 --
+preventScroll:!0})}catch{u.focus()}}function T(){window.clearTimeout(w),w=window.setTimeout(M,b)}T(),document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("openclaw-boot-styles");function t(){e&&(e.removeEventListener("load",t),e.removeEventListener("error",t)),a=!0,r||T()}e&&e.media==="print"?(e.addEventListener("load",t,{once:!0}),e.addEventListener("error",t,{once:!0})):t()},{once:!0});function C(){r=!0,window.clearTimeout(w),k(),I()}window.addEventListener("openclaw-control-ui-rendered",C,{once:!0}),window.addEventListener("openclaw-control-ui-unsupported-browser",C,{once:!0}),window.addEventListener("openclaw-control-ui-unsupported-browser-failed",function(){v.textContent="Browser guidance didn’t load",l("Check your connection, then reload the page."),document.getElementById("openclaw-mount-help").hidden=!0,n.hidden=!1,document.body.replaceChildren(document.getElementById("openclaw-wordmark-letters").ownerSVGElement,n),document.body.classList.add("openclaw-mount-fallback-active"),i(!0),y.focus()},{once:!0}),y.addEventListener("click",function(){k(),window.location.reload()})})();</script> <script data-cfasync="false" nomodule="">document.body.innerHTML='<main style="padding:24px;color:#f4f4f5"><h1>This browser is not supported</h1><p>Open OpenClaw in an up-to-date browser, or update your system WebView.</p></main>';</script> </body></html>
+-- assets 真实响应（加 Host）--
+  /assets/index-vKjuDasa.js -> 200 146B
+import{n as e}from"./rolldown-runtime-CNOWq4Kh.js";import{t}from"./_4____________________________.js";function n(){return(n=e((()=
+  /assets/control-ui-boot-shared-BxHRgX3d.js -> 200 1864567B
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./_1____________________________.css","./control-ui-boot-chat-styles-BIw
+-- 网关常见端点探测 --
+  /readyz                  200  {"ready":true,"coreReady":true,"failing":[],"uptimeMs":1757544,"eventLoop":{"degraded":fal
+  /health                  200  {"ok":true,"status":"live"}
+  /api/health              404  Not Found
+  /api/status              404  Not Found
+  /v1/models               404  Not Found
+  /api/models              404  Not Found
+  /api/sessions            404  Not Found
+  /api/chat                404  Not Found
+  /v1/chat/completions     404  Not Found
+  /api/conversations       404  Not Found
+  /api/agents              404  Not Found
+-- openclaw 包里的路由线索 --
+  pkg=/home/runner/.openclaw-cli/lib/node_modules/openclaw
+=== UI_DIAG2_DONE ===
