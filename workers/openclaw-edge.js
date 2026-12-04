@@ -46,20 +46,10 @@ function recovering(msg) {
   });
 }
 
-// 官方 UI 没挂载时才加载的「同源码 classic 构建」巡检。
-// 只判断 DOM，不判断 UA、不替换界面、不写任何可见内容。
-const LEGACY_GUARD = '<script data-cfasync="false">' +
-  '(function(){var fired=false;' +
-  'function ready(){var b=document.body;if(!b)return false;' +
-  'if(b.querySelector("wa-app,openclaw-app,#app,#root,[data-openclaw-root]"))return true;' +
-  'return String(b.innerText||"").replace(/\\s/g,"").length>40;}' +
-  'function go(){if(fired)return;fired=true;' +
-  'var c=document.createElement("link");c.rel="stylesheet";' +
-  'c.href="/assets/openclaw-legacy.css";document.head.appendChild(c);' +
-  'var s=document.createElement("script");s.src="/assets/openclaw-legacy.js";' +
-  'document.head.appendChild(s);}' +
-  'setTimeout(function(){if(!ready())go();},3500);' +
-  '})();<\/script>';
+// 官方网关的 CSP 是 script-src 'self' 加两个固定 sha256，禁止任意内联脚本。
+// 所以巡检必须是【同源外链】脚本，不能内联；同时去掉会拒绝 App 内嵌容器的
+// X-Frame-Options / frame-ancestors 'none'（这是私有入口，仅本人可进）。
+const LEGACY_GUARD = '<script data-cfasync="false" src="/assets/openclaw-guard.js"><\/script>';
 
 function injectGuard(html) {
   var i = html.indexOf('</head>');
@@ -67,6 +57,14 @@ function injectGuard(html) {
   var j = html.indexOf('<body');
   if (j >= 0) return html.slice(0, j) + LEGACY_GUARD + html.slice(j);
   return LEGACY_GUARD + html;
+}
+function relaxHeaders(hh) {
+  hh.delete('x-frame-options');
+  var csp = hh.get('content-security-policy');
+  if (csp) {
+    hh.set('content-security-policy',
+      csp.replace(/frame-ancestors\s+'none'\s*;?/gi, '').replace(/\s{2,}/g, ' ').trim());
+  }
 }
 async function hex(bytes) {
   return Array.from(new Uint8Array(bytes))
@@ -173,6 +171,7 @@ async function gatePass(request, u0) {
     var html = injectGuard(await r.text());
     var hh = new Headers(r.headers);
     hh.delete('content-length'); hh.delete('content-encoding');
+    relaxHeaders(hh);
     var extra = gateHeaders();
     Object.keys(extra).forEach(function (k) { hh.set(k, extra[k]); });
     return new Response(html, { status: 200, headers: hh });
@@ -222,6 +221,7 @@ async function handle(request) {
       var html = injectGuard(await resp.text());
       var hh = new Headers(resp.headers);
       hh.delete('content-length'); hh.delete('content-encoding');
+      relaxHeaders(hh);
       hh.set('Cache-Control', 'no-store');
       return new Response(html, { status: resp.status, headers: hh });
     }
