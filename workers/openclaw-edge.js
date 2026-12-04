@@ -51,11 +51,41 @@ function recovering(msg) {
 // X-Frame-Options / frame-ancestors 'none'（这是私有入口，仅本人可进）。
 const LEGACY_GUARD = '<script data-cfasync="false" src="/assets/openclaw-guard.js"><\/script>';
 
+// 官方 HTML 里 openclaw-mount-fallback 默认带 hidden，只有 JS 在 12 秒后
+// 判定 app 没挂载才会显示。App 内嵌 WebView 不执行任何 JS 时，这个面板
+// 永远藏着 → 用户看到纯白。这里把它默认展开（仍是官方原版自带内容），
+// 官方脚本一旦成功启动会自己 hideFallback()，正常浏览器零影响。
+const DIAG_TAG = '2026-12-04-noscript-ok';
+const NOSCRIPT = '<noscript>' +
+  '<div style="max-width:680px;margin:32px auto;padding:16px 20px;' +
+  'border:1px solid #d1d9e0;border-radius:8px;background:#fff;color:#24292f;' +
+  'font:15px/1.6 -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">' +
+  '<strong>OpenClaw Control UI</strong><br>' +
+  '页面已送达，但当前环境未启用 JavaScript，控制台界面无法挂载。<br>' +
+  '<span style="color:#57606a;font-size:12px">诊断标记 ' + DIAG_TAG + '</span>' +
+  '</div><\/noscript>';
+
+function revealFallback(html) {
+  html = html.replace(
+    /(<section\b[^>]*\bid="openclaw-mount-fallback"[^>]*?)\s+hidden\b/i,
+    '$1'
+  );
+  html = html.replace(/<body\b([^>]*)>/i, function (m, attrs) {
+    if (/\bclass\s*=/i.test(attrs)) {
+      return m.replace(/\bclass\s*=\s*"([^"]*)"/i,
+        'class="$1 openclaw-mount-fallback-active"');
+    }
+    return '<body' + attrs + ' class="openclaw-mount-fallback-active">';
+  });
+  return html;
+}
+
 function injectGuard(html) {
+  html = revealFallback(html);
+  // noscript 放在 body 开头：JS 启用时完全不渲染，原版界面一个字节不受影响
+  html = html.replace(/<body\b[^>]*>/i, function (m) { return m + NOSCRIPT; });
   var i = html.indexOf('</head>');
   if (i >= 0) return html.slice(0, i) + LEGACY_GUARD + html.slice(i);
-  var j = html.indexOf('<body');
-  if (j >= 0) return html.slice(0, j) + LEGACY_GUARD + html.slice(j);
   return LEGACY_GUARD + html;
 }
 function relaxHeaders(hh) {
