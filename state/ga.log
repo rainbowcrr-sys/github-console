@@ -1,12 +1,12 @@
-=== GUARD-APPLY 2026-12-04T13:42:25Z ===
+=== GUARD-APPLY 2026-12-04T13:42:24Z ===
   guard_bytes=620
-  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets guard=621
   /var/lib/openclaw/state/cache/control-ui-assets/18b38de6dc56b7f9fe3121d57ce4b929ea5824f3070181d62986096dae4bb46e/assets guard=621
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets guard=621
   网关 /assets/openclaw-guard.js = 200
 -- 重启新版守护 --
   killed=1
 [1]+  Terminated                 nohup bash /tmp/oc_boot_once.sh > /tmp/oc_boot_legacy.log 2>&1
-[1] 35904
+[1] 45250
   readyz=200
   /guide=200
 === GUARD_DONE ===
