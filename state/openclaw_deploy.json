@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T14:31:08Z",
+  "at": "2026-12-04T15:18:46Z",
   "steps": [
     {
       "name": "upload_openclaw-edge",
@@ -46,7 +46,7 @@
     }
   ],
   "zone_id": "a982eb1e2711eac5e01dbad248abaf9e",
-  "script_bytes": 11344,
+  "script_bytes": 12364,
   "placeholders_left": 0,
   "uploaded": true,
   "public": {
@@ -55,25 +55,20 @@
     "key_http": 200,
     "set_cookie_ok": true,
     "samesite_none": true,
-    "key_is_official": true,
-    "root_is_official": true,
+    "key_is_ui": false,
+    "root_is_ui": false,
     "full_http": 200,
     "full_is_official": true,
-    "no_compat_page": true,
-    "asset_path": "/assets/rolldown-runtime-CNOWq4Kh.js",
+    "no_compat_page": false,
+    "zero_js": false,
+    "zero_external": false,
+    "asset_path": "/assets/index-ST8aIxf9.js",
     "asset_no_cookie": 200,
     "legacy_js_http": 200,
-    "legacy_js_bytes": 41416497,
+    "legacy_js_bytes": 41425142,
     "legacy_css_http": 200,
     "legacy_css_bytes": 1316157,
     "guard_js_http": 200,
-    "guard_in_html": true,
-    "no_inline_guard": true,
-    "official_inline_removed": true,
-    "module_entry_removed": false,
-    "guard_at_body_end": true,
-    "fallback_visible": true,
-    "noscript_ok": true,
     "xfo_gone": true,
     "frame_ancestors_ok": true
   },
