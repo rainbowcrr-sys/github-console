@@ -1,1 +1,31 @@
 === FIX-BOT4 2026-12-04T16:00:07Z ===
+## 0) 网关为什么没起来
+  端口 18789:
+  网关日志尾:
+    OpenClaw config is invalid
+    File: /var/lib/openclaw/state/openclaw.json
+    Problem:
+      - openclaw.json:51 — agents.defaults: Unrecognized key: "maxTokens"
+    
+    Inspect: openclaw config validate
+    Audit, status, health, logs, and doctor commands still run with invalid config.
+    Run "openclaw doctor --fix" to repair the config, then retry.
+## 1) 落盘强制关 thinking 的代理
+[1] 38664
+  proxy_log=ollama-proxy ready on 11435
+  proxy_tags=200
+## 2) 代理验证：请求不带 think，也必须回 content
+  content='收到'
+  thinking=''
+  total_ms=5030
+## 3) config：baseUrl 指向代理 + thinking off
+  baseUrl=http://127.0.0.1:11435 thinking=off num_ctx={'num_ctx': 8192}
+## 4) 重启网关
+[1] 39570
+  gw_ps=0
+0
+  readyz=000
+  网关日志尾:
+## 5) 把代理脚本存进仓库
+persist ok: scripts/ollama-proxy.mjs 201
+=== FB4_DONE ===
