@@ -1,11 +1,11 @@
 {
   "status": "ready",
-  "url": "https://eos-concrete-relate-algorithms.trycloudflare.com",
-  "vm_id": "47238013330",
+  "url": "https://providers-briefly-mouse-opened.trycloudflare.com",
+  "vm_id": "47313405249",
   "model": "qwen3:8b",
   "context_tokens": 32768,
   "model_ready": true,
-  "version": 1796357876793,
-  "updated_at": "2026-12-04T04:17:56Z",
+  "version": 1796379561193,
+  "updated_at": "2026-12-04T10:19:21Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
