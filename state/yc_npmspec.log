@@ -1,0 +1,50 @@
+=== YC-NPMSPEC 2026-12-04T11:48:08Z ===
+-- 清掉半装状态 --
+  uninstall_rc=0
+Plugin: YuanBao (openclaw-plugin-yuanbao)
+Will remove: install record, directory: /var/lib/openclaw/state/extensions/openclaw-plugin-yuanbao
+Uninstalled plugin "openclaw-plugin-yuanbao". Removed: plugin settings, install record, directory.
+-- npm: 源直装 --
+  install_rc=0
+Plugin runtime compatibility: [host-patch] openclaw-plugin-yuanbao@2.18.3 dist/src/access/ws/runtime.js:3:9 (globalThis.*): Changes process-wide behavior; use api.logger, local wrappers, or documented provider and diagnostic hooks. Compiled-host support depends on the host's retained writers.
+Plugin runtime compatibility: [host-patch] openclaw-plugin-yuanbao@2.18.3 dist/src/business/trace/diagnostic-trace.js:117:9 (globalThis.*): Changes process-wide behavior; use api.logger, local wrappers, or documented provider and diagnostic hooks. Compiled-host support depends on the host's retained writers.
+Plugin runtime compatibility: [host-patch] openclaw-plugin-yuanbao@2.18.3 dist/src/business/trace/inbound-channel.js:43:5 (globalThis.*): Changes process-wide behavior; use api.logger, local wrappers, or documented provider and diagnostic hooks. Compiled-host support depends on the host's retained writers.
+Plugin runtime compatibility: [runtime-code-generation] protobufjs@8.8.1 dist/light/protobuf.js:6667:24 (Function.apply): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] protobufjs@8.8.1 dist/light/protobuf.js:6669:20 (Function): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] protobufjs@8.8.1 dist/light/protobuf.min.js:7:65652 (Function.apply): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] protobufjs@8.8.1 dist/light/protobuf.min.js:7:65696 (Function): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] protobufjs@8.8.1 dist/protobuf.js:8643:24 (Function.apply): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] protobufjs@8.8.1 dist/protobuf.js:8645:20 (Function): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] protobufjs@8.8.1 dist/protobuf.min.js:7:79591 (Function.apply): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] protobufjs@8.8.1 dist/protobuf.min.js:7:79635 (Function): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] protobufjs@8.8.1 src/util/codegen.js:53:24 (Function.apply): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Plugin runtime compatibility: [runtime-code-generation] protobufjs@8.8.1 src/util/codegen.js:55:20 (Function): Generates code at runtime; prefer emitted JavaScript or a parser. Compiled hosts may interpret or disallow generated code.
+Installed plugin: openclaw-plugin-yuanbao
+Applied in Gateway generation 7.
+-- enable / reload --
+  enable_rc=1
+[openclaw] The CLI command failed.
+[openclaw] Reason: Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-sdk/command-auth (built with OpenClaw unknown; running core 2026.12.2); run `openclaw plugins update openclaw-plugin-yuanbao` (SyntaxError: The requested module 'openclaw/plugin-sdk/command-auth' does not provide an export named 'listChatCommandsForConfig')
+Gateway generation 8: replacement not applied.
+[openclaw] For help, run `openclaw doctor`.
+  reload_rc=1
+[openclaw] The CLI command failed.
+[openclaw] Reason: Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-sdk/command-auth (built with OpenClaw unknown; running core 2026.12.2); run `openclaw plugins update openclaw-plugin-yuanbao` (SyntaxError: The requested module 'openclaw/plugin-sdk/command-auth' does not provide an export named 'listChatCommandsForConfig')
+Gateway generation 10: replacement not applied.
+[openclaw] For help, run `openclaw doctor`.
+-- 最近 5 条插件错误（截断）--
+/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"plugins\"}","1":"[plugins] openclaw-plugin-yuanbao failed during register from /var/lib/openclaw/state/npm/projects/openclaw-plugin-yuanbao/node_modules/openclaw-plugin-yuanbao/dist/index.js: Plugin openclaw-plugin-yuanbao c
+/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"gateway/reload\"}","1":"config reload failed: PluginRuntimeApplicationError: Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-
+/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"plugins\"}","1":"[plugins] openclaw-plugin-yuanbao failed during register from /var/lib/openclaw/state/npm/projects/openclaw-plugin-yuanbao/node_modules/openclaw-plugin-yuanbao/dist/index.js: Plugin openclaw-plugin-yuanbao c
+/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"gateway/ws\"}","1":"⇄ res ✗ plugins.reload 1224ms errorCode=UNAVAILABLE errorMessage=Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw
+/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"[openclaw] Reason: Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-sdk/command-auth (built with OpenClaw unknown; running core 2026.12.2); run
+-- config 摘要 --
+  allow: None
+  installs: []
+  entries: ['openclaw-plugin-yuanbao']
+  channels: []
+-- 网关/入口 --
+  readyz=200
+  /k=200
+  /guide=200
+=== YC_NPMSPEC_DONE ===
