@@ -1,1 +1,42 @@
 === FIX-BOT2 2026-12-04T15:57:19Z run=47358964452 ===
+## 1) 杀净所有 ollama / llama-server（含残留 runner）
+  残留进程:
+      18861       58:43  0.4 /usr/local/bin/ollama serve
+      36137       01:01  113 /usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f --port 38467 --host 127.0.0.1 --no-webui --offline -c 32768 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 1024 -ub 1024 --context-shift --keep 4
+      37193       00:00  0.0 grep -iE [o]llama|llama-server
+## 2) 模型目录
+  /home/runner/ollama-models blobs=0 manifests=0
+  /usr/share/ollama/.ollama/models blobs=6 manifests=1
+  /var/lib/ollama/models blobs=0 manifests=0
+  选用=/usr/share/ollama/.ollama/models
+## 3) 重启 Ollama（单并发 / 常驻）
+[1] 37217
+  tags=200
+## 4) qwen3 thinking 验证（同一提示，分别带/不带 think:false）
+  -- with_think --
+    耗时=26.10 s
+    content=''
+    thinking='好的，用户让我只回复两个字：“收到”。我需要确认是否理解正确。用户可能是在测试我的回复能力，或者想简洁地确认信息。要确保回复准确，不添加多余内容。直接回复“收到”即可，保持简洁。检查是否有其他潜在需求'
+    eval_count=64 total_ms=26104
+  -- no_think --
+    耗时=0.86 s
+    content='收到'
+    thinking=''
+    eval_count=2 total_ms=860
+## 5) openclaw ollama provider 是否透传 think / options
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/server-start-DGvY8n6N.mjs
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/node-inference-C2Dhi8wQ.mjs
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/gateway-image-loader-BUX8IPme.mjs
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets/control-ui-boot-shared-CGiGKZVU.js
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/control-ui/assets/openclaw-legacy.js
+   body, transcriptBody, cfg, configuredThinkingCatalog, agentCfg, thinkOverride, thinkOnce, verboseOverride, sessionId, sessionKey, sessionStore, storePath, isNewSess
+  ive agent workspace. They are the canonical definitions of who you are, how you think and work, and the human you work alongside. Internalize and follow them accordi
+  ssionId=${params.sessionId} provider=${params.provider} model=${params.modelId} thinking=${params.thinkLevel} messageChannel=${params.messageChannel ?? params.messag
+  econnectResumeRequested && explicitOrigin === void 0 && p.deliver !== true && p.thinking === void 0 && p.fastMode === void 0 && p.fastAutoOnSeconds === void 0 && p.t
+  Result.value !== void 0 || p.deliver === true || p.toolBindings !== void 0 || p.thinking !== void 0 || p.fastMode !== void 0 || p.fastAutoOnSeconds !== void 0 || p.t
+  Id, agentDir, provider, contextConfigProvider, modelId, preparedHarnessRuntime, thinkLevel, runtimeModel, apiKeyInfo, resolvedRuntimeAuthPlan, hasRuntimeAuthExchange
+## 6) 网关状态 / readyz
+  gw_ps=0
+0
+  readyz=000
+=== FB2_DONE ===
