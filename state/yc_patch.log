@@ -1,0 +1,26 @@
+=== YC-PATCH 2026-12-04T11:38:42Z ===
+-- 三个缺失 SDK 在 dist 里是否真有文件 --
+  command-auth               不存在
+  channel-reply-pipeline     不存在
+  config-runtime             不存在
+-- 近似文件候选 --
+command-auth-native.d.ts
+command-auth-native.js
+directory-config-runtime.js
+gateway-config-runtime.js
+native-command-config-runtime.d.ts
+native-command-config-runtime.js
+plugin-config-runtime.d.ts
+plugin-config-runtime.js
+talk-config-runtime.js
+-- 补 exports 别名（只加不存在的 key）--
+  added ./plugin-sdk/command-auth -> dist/plugin-sdk/command-auth-native.js
+  added ./plugin-sdk/channel-reply-pipeline -> dist/plugin-sdk/reply-dispatch-runtime.js
+  added ./plugin-sdk/config-runtime -> dist/plugin-sdk/plugin-config-runtime.js
+-- reload --
+  rc=0
+Reloaded plugin "openclaw-plugin-yuanbao" (generation 4).
+-- plugins doctor --
+-- readyz --
+  200
+=== YC_PATCH_DONE ===
