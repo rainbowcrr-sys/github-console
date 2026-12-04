@@ -1,1 +1,68 @@
 === FIX-BOT3 2026-12-04T15:58:45Z ===
+## 1) 源码里 thinking 配置键
+  e4)]), params.systemPrompt, params.prompt, model.id, params.thinkLevel === void 0 ? {} : { effort: resolveAgentsApiReasoningEffort
+  	const effort = (resolveOpenAIReasoningEffortMapping(params.thinkLevel, resolveOpenAIReasoningEffortMap(params.model)) ?? modelMap
+  {params.provider} model=${params.modelId} thinking=${params.thinkLevel} messageChannel=${params.messageChannel ?? params.messagePr
+  ders, params.signal, effectiveInstructions, summary, params.thinkingLevel, params.streamFn, params.usageSink, params.summaryPrompt), 
+  = "text_delta" ? "text" : delta.type === "thinking_delta" ? "thinking" : delta.type === "input_json_delta" ? "partial_json" : void
+  requiresClaudeMandatoryAdaptiveThinking({ id: modelId }) || thinkingLevel !== "off" && resolveClaudeHaiku55ModelIdentity({ id: modelI
+  er, contextConfigProvider, modelId, preparedHarnessRuntime, thinkLevel, runtimeModel, apiKeyInfo, resolvedRuntimeAuthPlan, hasRunt
+  iKey, headers, signal, customInstructions, previousSummary, thinkingLevel, streamFn, runtime) : ok(preservedPreviousSummary ?? "No pr
+  t thinkingCatalog = params.thinkingCatalog?.length ? params.thinkingCatalog : allowedModelCatalog.length > 0 ? allowedModelCatalog : vo
+  return rejectModelTransaction(`Thinking level "${directives.thinkLevel}" is not supported for ${resolvedProvider}/${resolvedModel}
+  nkDirective && directives.thinkLevel) parts.push(directives.thinkLevel === "off" ? "Thinking disabled." : `Thinking level set to $
+   "text" && typeof block.text === "string" || block.type === "thinking" && typeof block.thinking === "string" || (block.type === "t
+  ToAgent(agent, cfg, provider, modelId, extraParamsOverride, thinkingLevel, agentId, workspaceDir, model, agentDir, resolvedTransport,
+  nst hasTurnOrSessionThinkLevel = normalizeThinkLevel(params.thinkingLevelOverride) !== void 0 || params.directives.thinkLevel !== voi
+  licitlySet = thinkingLevelOverride !== void 0 || directives.thinkLevel !== void 0 || sessionThinkLevel !== void 0 || configuredThi
+  bled, elevatedAllowed, elevatedFailures, defaultActivation, thinkingCatalog, resolveModelLevels, resolvedVerboseLevel, resolvedElevated
+  olicyProvider, [PREPARED_THINKING_POLICY]: _thinkingPolicy, thinkingLevelMap: _thinkingLevelMap, input: _input, params: _params, comp
+  eMoonshotThinkingType(params.configuredThinking) ?? (params.thinkingLevel ? params.thinkingLevel === "off" ? "disabled" : "enabled" :
+  ngProfile: ({ provider, modelId, agentRuntime, api, compat, thinkingLevelMap }) => normalizeProviderId(provider) === PROVIDER_ID ? re
+  onst { model: _model, utilityModel, agentRuntime: _runtime, thinkingLevels: _levels, thinkingOptions: _options, thinkingDefault: _thi
+  olicyProvider, [PREPARED_THINKING_POLICY]: _thinkingPolicy, thinkingLevelMap: _thinkingLevelMap, input: _input, params: _params, comp
+  "error" && message.content?.every((block) => block.type === "thinking" || block.type === "text" && block.text.length === 0) === tr
+  ot = type === "text" && key === "textSignature" || type === "thinking" && (key === "thinkingSignature" || key === "thought_signatu
+  turn type === "text" && key === "textSignature" || type === "thinking" && (key === "thinkingSignature" || key === "signature" || k
+  tomProviderRoute(currentAssistantRoute)) && source.type === "thinking" && key === "thinkingSignature" && typeof item === "string")
+grep: write error: Broken pipe
+## 2) config schema 里 thinking 相关
+   (!((event.kind === "assistant" || event.kind === "thinking") && event.payload.text.length > MAX_LIVE_EVENT_BYTES) && liveEventBytes(event) 
+   typeof block.text === "string" || block.type === "thinking" && typeof block.thinking === "string" || (block.type === "tool_use" || block.ty
+  n "model" in payload || "fallbacks" in payload || "thinking" in payload || "timeoutSeconds" in payload || typeof payload.lightContext === "b
+   message.content?.every((block) => block.type === "thinking" || block.type === "text" && block.text.length === 0) === true && safeParseJsonR
+  === "text" && key === "textSignature" || type === "thinking" && (key === "thinkingSignature" || key === "thought_signature") || type === "to
+  === "text" && key === "textSignature" || type === "thinking" && (key === "thinkingSignature" || key === "signature" || key === "thought_sign
+  n "model" in payload || "fallbacks" in payload || "thinking" in payload || "timeoutSeconds" in payload || typeof payload.lightContext === "b
+   typeof block.text === "string" || block.type === "thinking" && typeof block.thinking === "string" || (block.type === "tool_use" || block.ty
+  		if (role === "assistant" && typedBlock.type === "thinking" && typeof typedBlock.thinking === "string" && typedBlock.thinking) replayChunks
+  === "text" && key === "textSignature" || type === "thinking" && (key === "thinkingSignature" || key === "thought_signature") || type === "to
+  === "text" && key === "textSignature" || type === "thinking" && (key === "thinkingSignature" || key === "signature" || key === "thought_sign
+  .filter((part) => isRecord(part) && part.type === "thinking" && typeof part.thinking === "string" && !part.redacted).map((part) => part.thin
+## 3) ollama provider 构造 /api/chat body
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/chat-assistant-content-BfhkoOlm.mjs:13:const MANAGED_OUTGOING_MEDIA_PATH_PREFIX = "/api/chat/media/outgoing/";
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/embedded-image-loader-CQ4Vq1Oo.mjs:27:	const managed = request.source.startsWith("/api/chat/media/outgoing/") ? parseManagedOutgoingRoute(request.source) : null;
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/gateway-image-loader-BUX8IPme.mjs:90:		const managed = request.source.startsWith("/api/chat/media/outgoing/") ? parseManagedOutgoingRoute(request.source) : null;
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/gateway-image-loader-BUX8IPme.mjs:97:		if (!download?.startsWith("/api/chat/media/outgoing/") || result.artifact.id !== artifactId || result.artifact.type !== "image" || downloadedRoute?.attachmentId !== managed.attachmentId || downloadedRout
+  /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/managed-image-attachments-DgQ14KFs.mjs:184:const OUTGOING_IMAGE_ROUTE_PREFIX = "/api/chat/media/outgoing";
+## 4) 显式杀净残留（按 PID）
+  kill -9 18861
+  kill -9 37268
+  kill -9 38354
+  残留:
+      18861    01:00:11  0.4 /usr/local/bin/ollama serve
+      37268       01:19 53.3 /usr/local/lib/ollama/llama-server --model /usr/share/ollama/.ollama/models/blobs/sha256-a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f --port 39585 --host 127.0.0.1 --no-webui --offline -c 2048 -np 1 --log-verbosity 4 --no-log-prefix --no-log-timestamps --no-jinja --chat-template chatml --load-mode none --flash-attn auto -b 512 -ub 512 --context-shift --keep 4
+      38369       00:00  0.0 grep -E [o]llama|llama-server
+## 5) 用正确模型目录重启 Ollama
+[1] 38372
+  tags=200
+  think:false 复测='收到'
+## 6) 拉起网关
+[1] 38393
+  gw_ps=0
+0  readyz=000
+## 7) 当前 config 完整 models / agents 段
+  models= {"providers": {"ollama": {"baseUrl": "http://127.0.0.1:11434", "apiKey": "ollama-local", "api": "ollama", "timeoutSeconds": 300, "models": [{"id": "qwen3:8b", "name": "本地中型模型（大上下文）", "input": ["text"], "contextTokens": 32768, "maxTokens": 1024, "params": {"num_ctx": 8192}}]}}}
+  agents= {"defaults": {"model": {"primary": "ollama/qwen3:8b"}, "workspace": "/var/lib/openclaw/state/workspace", "maxTokens": 1024}}
+  meta= {"migrations": {"modelPolicyAllowlist": true, "utilityModelSeparation": true}, "lastTouchedVersion": "2026.9.37"}
+=== FB3_DONE ===
