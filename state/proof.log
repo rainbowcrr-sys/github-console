@@ -1,8 +1,0 @@
-=== PROOF 2026-12-04T16:24:40Z run=47372067420 ===
-  model=qwen3:8b    500a1f067a9f    5.2 GB    7 minutes ago    
-  proxy=200 readyz=200
-## agent 实测（限时 200s）
-  Command exited with non-zero status 124
-    耗时=200.08 s
-## 网关日志
-=== PF_DONE ===
