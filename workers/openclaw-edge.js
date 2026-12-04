@@ -200,21 +200,32 @@ function gateHeaders() {
   };
 }
 
+// 零 JS、零外链：主文档一个响应就是完整界面。内嵌 WebView 不加载子资源、
+// 不执行脚本时，官方 SPA 永远停在 "Control UI did not start"。这里把入口
+// 回源到 VM 上的 oc-static.php（服务端渲染 + 表单聊天），物理上必定可见。
+// 真·原版 SPA 仍保留在 /full，能跑现代浏览器的设备手输即可。
+const STATIC_PATH = '/oc-static.php';
+const GATE_HEADER = 'rainbowcrr-oc-static-v1';
+
 async function gatePass(request, u0) {
   var s = await state();
   if (!s || s.status !== 'ready' || !s.url) return recovering('源站未就绪，请稍后刷新');
-  var req = upstream(request, u0, s, '/');
+  var req = upstream(request, u0, s, STATIC_PATH);
   if (!req) return recovering('状态里的隧道地址异常');
+  req.headers.set('X-OC-Gate', GATE_HEADER);
   try {
     var r = await fetch(req);
     if (r.status !== 200) return recovering('源站 HTTP ' + r.status);
     if ((r.headers.get('Content-Type') || '').toLowerCase().indexOf('text/html') < 0) {
       return recovering('源站未返回页面');
     }
-    var html = injectGuard(await r.text());
+    var html = await r.text();
     var hh = new Headers(r.headers);
     hh.delete('content-length'); hh.delete('content-encoding');
     relaxHeaders(hh);
+    hh.set('Content-Security-Policy',
+      "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; " +
+      "form-action 'self'; base-uri 'none'; object-src 'none'");
     var extra = gateHeaders();
     Object.keys(extra).forEach(function (k) { hh.set(k, extra[k]); });
     return new Response(html, { status: 200, headers: hh });
@@ -243,11 +254,15 @@ async function handle(request) {
     return recovering('状态心跳超时，等待新 VM 接管');
   }
 
-  if (!isOfficialAsset(u0.pathname) && !await gateOk(request)) return notFound();
+  var isFull = (u0.pathname === '/full' || u0.pathname === '/full/');
+  var isAsset = isOfficialAsset(u0.pathname);
+  if (!isAsset && !isFull && !await gateOk(request) && !await keyOk(u0)) return notFound();
 
-  var path = (u0.pathname === '/full' || u0.pathname === '/full/') ? '/' : undefined;
+  // /full = 真·原版 SPA（原样透传，不注入）；其余页面 = 零 JS 服务端渲染版
+  var path = isFull ? '/' : (isAsset ? undefined : STATIC_PATH);
   var req = upstream(request, u0, s, path);
   if (!req) return recovering('状态里的隧道地址异常');
+  if (!isFull && !isAsset) req.headers.set('X-OC-Gate', GATE_HEADER);
 
   var upgrade = (request.headers.get('Upgrade') || '').toLowerCase();
   try {
@@ -261,12 +276,18 @@ async function handle(request) {
     if (resp.status >= 500) return recovering('源站 HTTP ' + resp.status);
     var ct = (resp.headers.get('Content-Type') || '').toLowerCase();
     if (ct.indexOf('text/html') >= 0) {
-      var html = injectGuard(await resp.text());
       var hh = new Headers(resp.headers);
       hh.delete('content-length'); hh.delete('content-encoding');
       relaxHeaders(hh);
       hh.set('Cache-Control', 'no-store');
-      return new Response(html, { status: resp.status, headers: hh });
+      if (isFull) {
+        // 真·原版，一个字节不改
+        return new Response(resp.body, { status: resp.status, headers: hh });
+      }
+      hh.set('Content-Security-Policy',
+        "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; " +
+        "form-action 'self'; base-uri 'none'; object-src 'none'");
+      return new Response(await resp.text(), { status: resp.status, headers: hh });
     }
     // module 脚本默认走 CORS 模式：补一个同源许可，避免 X5 内核静默拦掉
     if (isOfficialAsset(u0.pathname) && /\.(js|mjs|css)$/i.test(u0.pathname.split('?')[0])) {
