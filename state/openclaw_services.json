@@ -1,11 +1,11 @@
 {
   "status": "switching",
-  "url": "https://narrative-nursery-epson-netscape.trycloudflare.com",
-  "vm_id": "47324359538",
+  "url": "https://latin-forecast-yarn-bill.trycloudflare.com",
+  "vm_id": "47327301161",
   "model": "qwen3:8b",
   "context_tokens": 32768,
   "model_ready": true,
-  "version": 1796386943763,
-  "updated_at": "2026-12-04T12:22:23Z",
+  "version": 1796387075740,
+  "updated_at": "2026-12-04T12:24:35Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
