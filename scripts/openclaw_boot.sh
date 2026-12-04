@@ -319,6 +319,22 @@ ensure_tunnel() {
     [ -n "$url" ] && break
     sleep 2
   done
+  # 进程已存在但本次日志没留 URL（外部拉起、日志被清、隧道重连）：
+  # 否则会永远返回空 → 主循环写 switching/url空 → 边缘 503。杀掉重建。
+  if [ -z "$url" ]; then
+    log "隧道进程在但日志无 URL，重建专用隧道"
+    pkill -f "cloudflared.*127.0.0.1:$GW_PORT" 2>/dev/null || true
+    sleep 2
+    : > "$CF_LOG"
+    nohup setsid cloudflared tunnel --no-autoupdate \
+      --url "http://127.0.0.1:$GW_PORT" --metrics 127.0.0.1:39285 \
+      </dev/null >"$CF_LOG" 2>&1 & disown 2>/dev/null || true
+    for i in $(seq 1 20); do
+      url=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' "$CF_LOG" 2>/dev/null | head -1)
+      [ -n "$url" ] && break
+      sleep 2
+    done
+  fi
   echo "$url"
 }
 
