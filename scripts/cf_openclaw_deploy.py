@@ -1,10 +1,10 @@
 """在 GitHub Actions runner 内部署 openclaw-edge。
 
 - 从仓库取 Worker 模板（只有占位符）
-- 用 Actions Secret 里的账号口令算出加盐摘要，替换占位符后上传
+- 用 Actions Secret 里的口令算出加盐摘要与 Cookie 值，替换占位符后上传
 - 绑定 openclaw.rainbowcrrsys.de5.net
-- 实测：无口令 401 / 有口令可达
-- 只把状态码与计数写回仓库；口令、摘要都不落任何文件
+- 实测：无 Cookie 404 / 私有 /k 链接 302+Set-Cookie / 带 Cookie 可达官方界面
+- 只把状态码与计数写回仓库；口令、摘要、Cookie 值都不落任何文件
 
 沙盒直连 api.cloudflare.com 会被网络策略挡，必须借 runner + 仓库 Secrets。
 """
@@ -19,6 +19,7 @@ PASS = os.environ.get('OPENCLAW_PASSWORD', '')
 BASE = 'https://api.cloudflare.com/client/v4'
 HOST = 'openclaw.rainbowcrrsys.de5.net'
 SCRIPT = 'openclaw-edge'
+COOKIE = 'oc_gate'
 # 固定盐：公开在脚本里无妨，摘要与口令都不在仓库里，攻击者无法离线校验
 SALT = 'oc-edge-v1-8f3c21a7b9d4e6f0a2c5b7d1e3f9a0c6b'
 TPL = 'workers/openclaw-edge.js'
@@ -153,6 +154,26 @@ def probe(url, auth=None, timeout=25):
         return 0, str(e)[:120]
 
 
+def probe_full(url, headers=None, follow=True, timeout=25):
+    """返回 (status, headers_dict, body_head)；follow=False 时拿得到 302 的 Set-Cookie。"""
+    h = {'User-Agent': 'openclaw-edge-deploy', 'Cache-Control': 'no-cache'}
+    if headers: h.update(headers)
+    if follow:
+        opener = urllib.request.build_opener()
+    else:
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, hdrs, newurl):
+                return None
+        opener = urllib.request.build_opener(NoRedirect)
+    try:
+        with opener.open(urllib.request.Request(url, headers=h), timeout=timeout) as f:
+            return f.status, dict(f.headers), f.read(2000).decode('utf-8', 'replace')
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers), e.read(400).decode('utf-8', 'replace')
+    except Exception as e:
+        return 0, {}, str(e)[:120]
+
+
 def save_result():
     try:
         api = 'https://api.github.com/repos/%s/contents/state/openclaw_deploy.json' % REPO
@@ -184,8 +205,11 @@ def main():
         out['fatal'] = 'zone'; save_result(); return 1
 
     js = raw(TPL).decode('utf-8', 'replace')
-    digest = hashlib.sha256((SALT + USER + ':' + PASS).encode()).hexdigest()
-    js = js.replace('__OC_USER__', USER).replace('__OC_SALT__', SALT).replace('__OC_HASH__', digest)
+    digest = hashlib.sha256((SALT + ':' + PASS).encode()).hexdigest()
+    gate = hashlib.sha256(('gate:' + SALT + ':' + digest).encode()).hexdigest()
+    js = (js.replace('__OC_SALT__', SALT)
+            .replace('__OC_HASH__', digest)
+            .replace('__OC_GATE__', gate))
     out['script_bytes'] = len(js)
     out['placeholders_left'] = js.count('__OC_')
     print('  上传脚本 %d B，残留占位符 %d' % (len(js), out['placeholders_left']), flush=True)
@@ -195,20 +219,30 @@ def main():
     out['uploaded'] = j.get('success') is True
     bind(zid)
 
-    print('  等边缘生效并实测…', flush=True)
-    target = 'https://' + HOST + '/?v=' + str(int(time.time()))
+    print('  等边缘生效并实测私有链接…', flush=True)
+    base = 'https://' + HOST
     pub = {}
     for i in range(8):
         time.sleep(6)
-        c0, b0 = probe(target)
-        basic = 'Basic ' + base64.b64encode((USER + ':' + PASS).encode()).decode()
-        c1, b1 = probe(target + '&auth=1', basic)
-        pub = {'no_auth_http': c0, 'no_auth_body': b0,
-               'with_auth_http': c1, 'with_auth_body': b1}
-        print('  第 %d 次 -> 无口令 %s / 有口令 %s' % (i + 1, c0, c1), flush=True)
-        if c0 == 401 and c1 in (200, 503): break
+        v = str(int(time.time()))
+        c0, h0, b0 = probe_full(base + '/?v=' + v)                       # 无 Cookie → 404
+        ck, hk, bk = probe_full(base + '/k?=' + PASS + '&v=' + v,
+                                follow=False)                             # 私有链接 → 302
+        setck = hk.get('Set-Cookie') or hk.get('set-cookie') or ''
+        c1, h1, b1 = probe_full(base + '/?v=' + v,
+                                {'Cookie': COOKIE + '=' + gate})          # 带 Cookie → 官方界面
+        pub = {'no_cookie_http': c0, 'no_cookie_body': b0[:120].replace('\n', ' '),
+               'key_http': ck, 'set_cookie_ok': (COOKIE + '=' in setck),
+               'with_cookie_http': c1,
+               'with_cookie_body': b1[:200].replace('\n', ' ')}
+        print('  第 %d 次 -> 无Cookie %s / 私有链接 %s(种Cookie %s) / 带Cookie %s'
+              % (i + 1, c0, ck, pub['set_cookie_ok'], c1), flush=True)
+        if c0 == 404 and ck == 302 and pub['set_cookie_ok'] and c1 in (200, 503):
+            break
     out['public'] = pub
-    out['ok'] = (pub.get('no_auth_http') == 401 and pub.get('with_auth_http') in (200, 503))
+    out['ok'] = (pub.get('no_cookie_http') == 404 and pub.get('key_http') == 302
+                 and pub.get('set_cookie_ok') is True
+                 and pub.get('with_cookie_http') in (200, 503))
     save_result()
     print('  OPENCLAW_DEPLOY_DONE ok=%s' % out['ok'], flush=True)
     return 0
