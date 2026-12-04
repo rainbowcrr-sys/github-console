@@ -199,6 +199,11 @@ async function handle(request) {
     try { st = new URL(ss.site); } catch (e) { return recovering('主站隧道异常'); }
     var su = new URL(request.url);
     su.protocol = st.protocol; su.host = st.host;
+    // 直接落到真实 .php 文件：nginx 的 location ~ \.php$ 一定接得住，
+    // 不再依赖前端控制器路由或精确 location 的优先级。
+    var act = (u0.pathname.split('/')[2] || 'history').split('?')[0];
+    su.pathname = '/oc-bridge.php';
+    su.search = '?act=' + encodeURIComponent(act) + '&t=' + Date.now();
     var sh = new Headers(request.headers);
     sh.delete('authorization'); sh.delete('cookie');
     sh.set('Host', st.host);
