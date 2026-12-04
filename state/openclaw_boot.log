@@ -1,45 +1,10 @@
-[oc 2026-12-03T23:37:11Z] boot start run=47228531818 model=qwen3:8b ctx=32768
-[oc 2026-12-03T23:37:12Z] 安装 Ollama
-[oc 2026-12-03T23:37:55Z] Ollama 安装完成
-[oc 2026-12-03T23:37:55Z] 拉起 ollama serve
-[oc 2026-12-03T23:37:59Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
-[oc 2026-12-03T23:37:59Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
-[oc 2026-12-03T23:37:59Z] npm 安装未完成，下轮重试: npm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator. npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-03T23_37_59_266Z-debug-0.log 
-[oc 2026-12-03T23:37:59Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:38:05Z] 拉起 OpenClaw 专用隧道
-[oc 2026-12-03T23:38:11Z] 写状态 status=switching url=https://conversations-things-indicator-explicitly.trycloudflare.com model=0 gw=0
-[oc 2026-12-03T23:38:46Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
-[oc 2026-12-03T23:38:46Z] npm 安装未完成，下轮重试: npm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator. npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-03T23_38_46_573Z-debug-0.log 
-[oc 2026-12-03T23:38:46Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:38:54Z] 写状态 status=switching url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=0
-[oc 2026-12-03T23:39:24Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
-[oc 2026-12-03T23:39:25Z] npm 安装未完成，下轮重试: npm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator. npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-03T23_39_24_887Z-debug-0.log 
-[oc 2026-12-03T23:39:25Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:40:01Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
-[oc 2026-12-03T23:40:01Z] npm 安装未完成，下轮重试: npm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator. npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-03T23_40_01_293Z-debug-0.log 
-[oc 2026-12-03T23:40:01Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:40:37Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
-[oc 2026-12-03T23:40:37Z] npm 安装未完成，下轮重试: npm error If you believe this might be a permissions issue, please double-check the permissions of the file and its containing directories, or try running the command again as root/Administrator. npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-03T23_40_37_711Z-debug-0.log 
-[oc 2026-12-03T23:40:37Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:41:14Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
-[oc 2026-12-03T23:41:32Z] OpenClaw CLI 安装完成
-[oc 2026-12-03T23:41:32Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-03T23:42:09Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-03T23:43:41Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-03T23:48:52Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-03T23:53:59Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-03T23:59:06Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:04:13Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:09:19Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:14:26Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:19:32Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:24:39Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:29:47Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:34:54Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:40:01Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:45:07Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:50:15Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T00:55:22Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T01:00:29Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T01:05:36Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
-[oc 2026-12-04T01:10:43Z] 写状态 status=ready url=https://conversations-things-indicator-explicitly.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T01:25:33Z] boot start run=47238013330 model=qwen3:8b ctx=32768
+[oc 2026-12-04T01:25:34Z] 安装 Ollama
+[oc 2026-12-04T01:28:14Z] Ollama 安装完成
+[oc 2026-12-04T01:28:14Z] 拉起 ollama serve
+[oc 2026-12-04T01:28:18Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
+[oc 2026-12-04T01:28:18Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
+[oc 2026-12-04T01:28:50Z] OpenClaw CLI 安装完成
+[oc 2026-12-04T01:28:50Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T01:28:56Z] 拉起 OpenClaw 专用隧道
+[oc 2026-12-04T01:29:02Z] 写状态 status=switching url=https://eos-concrete-relate-algorithms.trycloudflare.com model=0 gw=0
