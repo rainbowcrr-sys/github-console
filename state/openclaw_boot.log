@@ -28,3 +28,15 @@
 [oc 2026-12-04T23:30:51Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
 [oc 2026-12-04T23:30:54Z] 写状态 status=ready url=https://referenced-close-improvement-seen.trycloudflare.com model=1 gw=1 take=0
 [oc 2026-12-04T23:31:18Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:32:34Z] Ollama 探活超时（000000），杀掉卡死的 runner 并重启
+[oc 2026-12-04T23:32:50Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:33:16Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:33:41Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:34:07Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:34:33Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:34:58Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:35:23Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:35:49Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:36:15Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
+[oc 2026-12-04T23:36:17Z] 写状态 status=ready url=https://referenced-close-improvement-seen.trycloudflare.com model=1 gw=1 take=0
+[oc 2026-12-04T23:36:42Z] 官方 UI classic 等价构建就绪（guard 每次刷新，js/css 幂等重建，已分发全部静态目录）
