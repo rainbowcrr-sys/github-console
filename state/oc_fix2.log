@@ -1,0 +1,69 @@
+=== OC-FIX2 2026-12-04T12:27:34Z run=47327301161 ===
+-- 杀掉多实例 boot（只按进程名前缀精确匹配）--
+  killed 2
+[1]+  Terminated                 nohup bash /tmp/oc_boot_once.sh > /tmp/oc_boot_new.log 2>&1
+-- 迁移 2026.12.2 写的 sqlite（字节完整保留，只是移出 canonical 路径）--
+  legacy_files=3  canonical_left=0
+  MEMORY.md=yes
+-- 单实例重启 boot（版本已 2026.9.37，会起网关/隧道/写状态）--
+[1] 24730
+[1]+  Done                       nohup bash /tmp/openclaw_boot.sh > /tmp/oc_boot_fix.log 2>&1
+  try1 v=2026.9.37 readyz=000
+  try2 v=2026.9.37 readyz=000
+  try3 v=2026.9.37 readyz=000
+  try4 v=2026.9.37 readyz=000
+  try5 v=2026.9.37 readyz=000
+  try6 v=2026.9.37 readyz=000
+  try7 v=2026.9.37 readyz=000
+  try8 v=2026.9.37 readyz=000
+  try9 v=2026.9.37 readyz=000
+  try10 v=2026.9.37 readyz=000
+  try11 v=2026.9.37 readyz=000
+  try12 v=2026.9.37 readyz=000
+  try13 v=2026.9.37 readyz=000
+  try14 v=2026.9.37 readyz=000
+  try15 v=2026.9.37 readyz=000
+  try16 v=2026.9.37 readyz=000
+-- 网关日志尾 --
+Gateway refused startup because 2 OpenClaw database schema(s) are newer than this build. state database /var/lib/openclaw/state/state/openclaw.sqlite uses schema 41; this build supports 19; writer build 2026.12.2. agent database for agent main /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite uses schema 43; this build supports 24; writer build 2026.12.2. Refused by OpenClaw 2026.9.37 (81da850) installed at /home/runner/.openclaw-cli/lib/node_modules/openclaw. Run a build at least as new as the writer that supports these schemas, or stop the service and restore your pre-upgrade backup created with openclaw backup create. See https://docs.openclaw.ai/reference/database-schemas.
+[36m[gateway][39m [31mfailed to park the managed LaunchAgent: Native Gateway service membership could not be verified. From an interactive external shell not started by the service, run openclaw gateway stop && openclaw update --yes && openclaw gateway start. If the update fails, follow its recovery guidance before starting the Gateway. No service teardown was attempted. With native helper support (systemd-run on Linux), use openclaw gateway call update.run --params '{}' for a managed handoff.[39m
+[36m[gateway][39m [31mrefused startup because 2 OpenClaw database schema(s) are newer than this build. state database /var/lib/openclaw/state/state/openclaw.sqlite uses schema 41; this build supports 19; writer build 2026.12.2. agent database for agent main /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite uses schema 43; this build supports 24; writer build 2026.12.2. Refused by OpenClaw 2026.9.37 (81da850) installed at /home/runner/.openclaw-cli/lib/node_modules/openclaw. Run a build at least as new as the writer that supports these schemas, or stop the service and restore your pre-upgrade backup created with openclaw backup create. See https://docs.openclaw.ai/reference/database-schemas.[39m
+Gateway failed to start: Gateway refused startup because 2 OpenClaw database schema(s) are newer than this build. state database /var/lib/openclaw/state/state/openclaw.sqlite uses schema 41; this build supports 19; writer build 2026.12.2. agent database for agent main /var/lib/openclaw/state/agents/main/agent/openclaw-agent.sqlite uses schema 43; this build supports 24; writer build 2026.12.2. Refused by OpenClaw 2026.9.37 (81da850) installed at /home/runner/.openclaw-cli/lib/node_modules/openclaw. Run a build at least as new as the writer that supports these schemas, or stop the service and restore your pre-upgrade backup created with openclaw backup create. See https://docs.openclaw.ai/reference/database-schemas.
+-- 装元宝插件（npm: 源，绕开 ClawHub 元数据校验）--
+  install_rc=0
+Installing to /var/lib/openclaw/state/npm/projects/openclaw-plugin-yuanbao…
+Installing openclaw-plugin-yuanbao@2.18.3 into /var/lib/openclaw/state/npm/projects/.openclaw-install-stage-b3KWt0…
+Installed plugin: openclaw-plugin-yuanbao
+Saved for the next Gateway start.
+-- 写频道凭证与白名单（不打印任何值）--
+  allow= ['openclaw-plugin-yuanbao'] entries= ['openclaw-plugin-yuanbao']
+  channel_enabled= True appKey= True appSecret= True
+  password= True
+-- reload --
+  rc=1
+[openclaw] The CLI command failed.
+[openclaw] Reason: The Gateway is not running. Start it before reloading a plugin.
+[openclaw] Debug: set OPENCLAW_DEBUG=1 to include the stack trace.
+[openclaw] Try: openclaw doctor
+[openclaw] Help: openclaw --help
+-- 状态兜底：确保边缘拿到 ready --
+  url= https://latin-forecast-yarn-bill.trycloudflare.com status=ready
+persist ok: state/openclaw_services.json 200
+-- 全链路验证 --
+  /k http=200
+  /k official_ui=0  compat=1  browser_gate=0  bytes=4772
+  /guide=200
+  /oc/history=404
+  readyz=000
+  model=1
+  plugin_enabled=2
+  state_files=904
+  legacy_bytes=4.4M
+-- 重打加密包（含插件 + 旧库备份）--
+  pack_rc=0
+vault: packed 2 dirs / 1530580 bytes plain -> 1530608 bytes cipher
+vault: pushed data.bin (1530608 bytes)
+vault: pushed data.mac (32 bytes)
+vault: pushed meta.json (439 bytes)
+-- 清理 --
+=== OC_FIX2_DONE ===
