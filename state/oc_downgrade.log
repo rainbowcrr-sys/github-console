@@ -1,8 +1,8 @@
-=== OC-DOWNGRADE 2026-12-04T12:20:14Z run=47327301161 ===
+=== OC-DOWNGRADE 2026-12-04T12:20:16Z run=47324359538 ===
 -- 降级前备份 --
-  state_backup_files=33
+  state_backup_files=35
   pack_before_rc=0
-vault: pushed data.bin (328032 bytes)
+vault: pushed data.bin (309968 bytes)
 vault: pushed data.mac (32 bytes)
 vault: pushed meta.json (437 bytes)
 -- 拉取固定版本的 boot.sh --
@@ -14,8 +14,8 @@ vault: pushed meta.json (437 bytes)
 Gateway stop blocked: service management skipped: non-default state dir or config path. Rerun with HOME set to the OS account home, OPENCLAW_HOME either unset or pointing at that same home, and OPENCLAW_STATE_DIR and OPENCLAW_CONFIG_PATH either unset or pointing at the canonical paths for that account home and profile to stop the gateway.
   readyz_before=000
 -- 起 boot（自动装 2026.9.37 + 拉起全部服务）--
-[1] 21149
-  try1 version=2026.9.37 readyz=000
+[1] 30772
+  try1 version=none readyz=000
   try2 version=2026.9.37 readyz=000
   try3 version=2026.9.37 readyz=000
   try4 version=2026.9.37 readyz=000
@@ -36,19 +36,19 @@ Gateway stop blocked: service management skipped: non-default state dir or confi
   try19 version=2026.9.37 readyz=000
   try20 version=2026.9.37 readyz=000
 -- boot 日志尾 --
-persist ok: state/openclaw_pull.log 200
-[oc 2026-12-04T12:21:08Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:21:34Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:22:00Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:22:27Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:22:53Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:23:20Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:23:46Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:24:13Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:24:39Z] 拉起 OpenClaw Gateway（readyz=000000）
-persist ok: state/openclaw_services.json 200
-[oc 2026-12-04T12:24:46Z] 写状态 status=switching url=https://latin-forecast-yarn-bill.trycloudflare.com model=1 gw=0
-[oc 2026-12-04T12:25:07Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:22:13Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:22:39Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:23:06Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:23:32Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:23:39Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:23:59Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:24:05Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:24:25Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:24:31Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:24:52Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:24:58Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T12:25:18Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:25:24Z] 本机为预热/旧机，不写状态（等主站切到本台）
 persist ok: state/openclaw_boot.log 200
 persist ok: state/openclaw_gateway.log 200
 persist ok: state/openclaw_pull.log 200
