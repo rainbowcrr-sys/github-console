@@ -1,1 +1,14 @@
 === CHAT2 2026-12-04T15:33:20Z run=47358964452 ===
+## GET 页面尾部（看 CF 注入）
+  bytes=8336  尾部='>\n          <button class="btn ghost" type="submit" name="act" value="clear">清空</button>\n          <button class="btn primary" type="submit" name="act" value="send">发送</button>\n        </div>\n      </div>\n    </form>\n  </main>\n</div>\n<div class="foot">OpenClaw Control · 服务端渲染 · 数据随加密保险箱持久化</div>\n</div>\n</body>\n</html>\n'
+  含form=True  含module=False  含/assets/=False
+## POST 表单聊天
+  code=HTTP/2 503   bytes=40
+  用户消息=False  AI气泡=False  消息数=?
+  气泡内容=[]
+## 历史落盘
+  size=120  行数=2
+## 清空
+  clear=200
+  清空后 size=0
+=== CT2_DONE ===
