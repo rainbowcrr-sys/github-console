@@ -1,0 +1,29 @@
+=== LEGACY-BUILD 2026-12-04T13:31:11Z run=47327301161 ===
+-- 找现成 esbuild --
+  found=/home/runner/.openclaw-cli/lib/node_modules/openclaw/node_modules/esbuild/bin/esbuild
+  EB=/home/runner/.openclaw-cli/lib/node_modules/openclaw/node_modules/esbuild/bin/esbuild  ver=0.28.2
+-- 复制并预处理源码（去 import.meta / 去 css import）--
+  patched_js=31
+-- esbuild 打成单 ESM --
+
+  oc-bundle.mjs  42.8mb ⚠️
+
+⚡ Done in 1015ms
+  bundle_rc=0  bytes=44876243
+  wrapped_bytes=44873671
+-- 二次降级到 es2017 --
+
+    oc-legacy-raw.js:1045:458:
+      1045 │ ...33603165251855960n, _2 = f2 - 1n, v2 = d2({ p: f2, n: p2, h: ...
+           ╵                                  ~~
+
+6 of 108 warnings shown (disable the message limit with --log-limit=0)
+
+  openclaw-legacy.js  39.5mb ⚠️
+
+⚡ Done in 1585ms
+  legacy_rc=0  bytes=41416407
+  node_check=0
+-- CSS 去 @layer --
+  css_files=73 css_bytes=1263492 layer_left=0
+=== LEGACY_BUILD_DONE ===
