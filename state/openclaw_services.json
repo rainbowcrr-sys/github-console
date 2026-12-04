@@ -3,9 +3,9 @@
   "url": "https://refused-transmission-boring-shakespeare.trycloudflare.com",
   "vm_id": "47358964452",
   "model": "qwen3:8b",
-  "context_tokens": 32768,
+  "context_tokens": 8192,
   "model_ready": true,
-  "version": 1796400341157,
-  "updated_at": "2026-12-04T16:05:41Z",
+  "version": 1796400344146,
+  "updated_at": "2026-12-04T16:05:44Z",
   "note": "固定域名不变；换 VM 由守护自动重新拉起网关与隧道"
 }
