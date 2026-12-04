@@ -1,0 +1,32 @@
+=== 接力自检报告 2026-12-04T10:28:01Z run=47315463442 ===
+结果：24/26 有失败项
+
+  OK   网站.用户表  users=1
+  OK   网站.文章表  articles=0
+  OK   网站.讨论表  threads=0
+  OK   网站.会话表  sessions=1
+  OK   网站.站点文件  全部存在
+  OK   OpenClaw.状态目录  27 个文件
+  OK   OpenClaw.配置  mode=local auth=password model={'primary': 'ollama/qwen3:8b'}
+  OK   OpenClaw.长期记忆  ## 换机验证：这条记忆在 2026-12-03 写入，应能跨 VM 保留
+  OK   OpenClaw.会话记录  6
+  OK   服务.nginx  19206 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;
+  OK   服务.php-fpm  19221 php-fpm: master process (/etc/php/8.5/fpm/php-fpm.conf)
+  OK   服务.ollama  20098 /usr/local/bin/ollama serve
+  OK   服务.OpenClaw 网关  20356 node /home/runner/.openclaw-cli/bin/openclaw gateway --port 18789
+  OK   服务.cloudflared 隧道  20468 cloudflared tunnel --no-autoupdate --url http://127.0.0.1:18789 --metrics 127.0.0.1:39285
+  OK   服务.OpenClaw 守护  19541 bash /tmp/openclaw_boot.sh
+  FAIL 服务.PTY 终端服务  未运行
+  OK   端口.网站  HTTP 302
+  OK   端口.Ollama  HTTP 200
+  OK   端口.OpenClaw 网关  HTTP 200
+  FAIL 端口.PTY 终端  HTTP 0
+  OK   大模型.已加载  NAME        ID              SIZE      MODIFIED       
+qwen3:8b    500a1f067a9f    5.2 GB    22 seconds ago
+  OK   入口.网站 /guide/  HTTP 200
+  OK   入口.网站 /articles  HTTP 200
+  OK   入口.网站 /login  HTTP 200
+  OK   入口.OpenClaw 无口令应拒绝  HTTP 401
+  OK   入口.OpenClaw 有口令可用  HTTP 200 <!DOCTYPE html><html data-openclaw-control-ui-base-path="" data-opencl
+
+=== RELAY_VERIFY_DONE ===
