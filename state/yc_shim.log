@@ -1,4 +1,4 @@
-=== YC-SHIM 2026-12-04T11:37:43Z ===
+=== YC-SHIM 2026-12-04T11:37:44Z ===
 -- runtime 里 reply/config/command 相关 exports --
    ./plugin-sdk/allowlist-config-edit
    ./plugin-sdk/approval-reply-runtime
