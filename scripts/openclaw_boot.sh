@@ -203,7 +203,13 @@ fs.writeFileSync(path.join(D, 'openclaw-legacy.css'), css);
 console.log('legacy built: js=' + fs.statSync(outJs).size + 'B css=' + css.length + 'B layer_left=' + (css.match(/@layer/g) || []).length);
 NODE
   if node /tmp/oc_legacy_build.mjs >> "$BOOT_LOG" 2>&1; then
-    log "官方 UI classic 等价构建完成（legacy.js / legacy.css）"
+    # 网关可能服务 npm 安装目录，也可能服务保险箱解回的 cache 目录：都放一份
+    find / -type f -name 'index-*.js' -path '*control-ui*' 2>/dev/null | while read -r F; do
+      local DD; DD=$(dirname "$F")
+      cp -f "$D/openclaw-legacy.js" "$DD/openclaw-legacy.js" 2>/dev/null || true
+      cp -f "$D/openclaw-legacy.css" "$DD/openclaw-legacy.css" 2>/dev/null || true
+    done
+    log "官方 UI classic 等价构建完成（legacy.js / legacy.css，已分发全部静态目录）"
   else
     log "legacy 构建失败，下轮重试：$(tail -n 3 "$BOOT_LOG" | tr '\n' ' ')"
   fi
