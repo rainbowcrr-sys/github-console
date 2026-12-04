@@ -1,4 +1,4 @@
-=== YC-NPMSPEC 2026-12-04T11:48:08Z ===
+=== YC-NPMSPEC 2026-12-04T11:48:10Z ===
 -- 清掉半装状态 --
   uninstall_rc=0
 Plugin: YuanBao (openclaw-plugin-yuanbao)
@@ -36,7 +36,7 @@ Gateway generation 10: replacement not applied.
 /var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"plugins\"}","1":"[plugins] openclaw-plugin-yuanbao failed during register from /var/lib/openclaw/state/npm/projects/openclaw-plugin-yuanbao/node_modules/openclaw-plugin-yuanbao/dist/index.js: Plugin openclaw-plugin-yuanbao c
 /var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"gateway/reload\"}","1":"config reload failed: PluginRuntimeApplicationError: Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-
 /var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"plugins\"}","1":"[plugins] openclaw-plugin-yuanbao failed during register from /var/lib/openclaw/state/npm/projects/openclaw-plugin-yuanbao/node_modules/openclaw-plugin-yuanbao/dist/index.js: Plugin openclaw-plugin-yuanbao c
-/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"gateway/ws\"}","1":"⇄ res ✗ plugins.reload 1224ms errorCode=UNAVAILABLE errorMessage=Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw
+/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"gateway/ws\"}","1":"⇄ res ✗ plugins.reload 1761ms errorCode=UNAVAILABLE errorMessage=Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw
 /var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"[openclaw] Reason: Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-sdk/command-auth (built with OpenClaw unknown; running core 2026.12.2); run
 -- config 摘要 --
   allow: None
