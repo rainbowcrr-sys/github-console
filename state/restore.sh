@@ -539,5 +539,20 @@ else
   echo "[7] 守护脚本拉取失败，下次接力自动重试"
 fi
 
+
+# ---------- 8. 接力自检：数据还在吗？服务都起了吗？入口能用吗？ ----------
+# 后台跑，先等 110 秒让 nginx / php / 隧道 / Ollama / Gateway 全部拉齐，
+# 结果自动写回 state/relay_verify.json 与 .log，每次换 VM 都有可核对的证据。
+echo "[8] 排入接力自检（约 2 分钟后出报告）"
+curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+     -H "Accept: application/vnd.github.raw" \
+     "https://api.github.com/repos/$REPO/contents/scripts/relay_verify.py?ref=main" \
+     -o /tmp/relay_verify.py 2>/dev/null || true
+if [ -s /tmp/relay_verify.py ]; then
+  setsid env GH_TOKEN="$GH_TOKEN" GITHUB_REPOSITORY="$REPO" BRANCH="${BRANCH:-main}" \
+    GITHUB_RUN_ID="${GITHUB_RUN_ID:-local}" OC_MODEL="${OC_MODEL:-qwen3:8b}" \
+    python3 /tmp/relay_verify.py </dev/null >/tmp/relay_verify.out 2>&1 & disown 2>/dev/null || true
+fi
+
 echo "=== restore done $(date -u +%FT%TZ) ==="
 exit 0
