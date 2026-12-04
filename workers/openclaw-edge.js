@@ -1,26 +1,27 @@
 // openclaw-edge —— 固定入口 openclaw.rainbowcrrsys.de5.net
 //
-// 仓库里只有模板：__OC_USER__ / __OC_SALT__ / __OC_HASH__ 三个占位符由
-// 部署脚本在 runner 里替换后上传，口令与口令摘要都不进仓库、不出现在 URL。
-// 访问必须带账号口令；换 VM 时按状态文件自动切到新隧道，域名不变。
-const USER = '__OC_USER__';
+// 私有入口：/k?=口令（也兼容 /k?k=口令 与 /?k=口令）
+//   → 校验通过种一年 HttpOnly Cookie → 跳到 / → 之后所有请求凭 Cookie 放行
+//   → 透传到 OpenClaw 官方 Web 界面（不再弹浏览器 Basic 框、不再返回纯文本）
+// 没带 Cookie 的请求一律 404，不暴露入口存在。
+//
+// 仓库里只有模板：盐 / 摘要 / Cookie 值三个占位符由部署脚本在 runner 里
+// 从 Actions Secret 算出后替换。口令明文、摘要、Cookie 值都不进仓库、不出现在页面或 URL。
 const SALT = '__OC_SALT__';
-const HASH = '__OC_HASH__';           // hex(SHA-256(SALT + USER + ':' + PASSWORD))
+const HASH = '__OC_HASH__';   // hex(sha256(SALT + ':' + PASSWORD))
+const GATE = '__OC_GATE__';   // hex(sha256('gate:' + SALT + ':' + HASH))
 const HOST = 'openclaw.rainbowcrrsys.de5.net';
+const COOKIE = 'oc_gate';
 const API_STATE = 'https://api.github.com/repos/rainbowcrr-sys/github-console/contents/state/openclaw_services.json?ref=main&t=';
 const RAW_STATE = 'https://raw.githubusercontent.com/rainbowcrr-sys/github-console/main/state/openclaw_services.json?v=';
 const MIRROR_STATE = 'https://raw.githubusercontent.com/rainbowcrr-sys/github-console-status/main/openclaw_services.json?v=';
 
 let CACHE = { at: 0, data: null };
 
-function unauthorized() {
-  return new Response('需要账号口令\n', {
-    status: 401,
-    headers: {
-      'WWW-Authenticate': 'Basic realm="OpenClaw", charset="UTF-8"',
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'no-store'
-    }
+function notFound() {
+  return new Response('Not Found\n', {
+    status: 404,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
   });
 }
 function switching() {
@@ -56,17 +57,40 @@ function timingSafeEq(a, b) {
   return d === 0;
 }
 
-async function authed(request) {
-  var h = request.headers.get('Authorization') || '';
-  if (!/^Basic\s+/i.test(h)) return false;
+// 兼容 /k?=zyr201560（空参数名）与 /k?k=zyr201560 以及 /?k=zyr201560
+async function keyOk(u) {
+  var cand = [];
   try {
-    var raw = atob(h.replace(/^Basic\s+/i, ''));
-    var i = raw.indexOf(':');
-    if (i < 0) return false;
-    var u = raw.slice(0, i), p = raw.slice(i + 1);
-    if (u !== USER) return false;
-    return timingSafeEq(await digest(SALT + u + ':' + p), HASH);
-  } catch (e) { return false; }
+    u.searchParams.forEach(function (v, k) { if (v) cand.push(v); });
+  } catch (e) {}
+  var mm = (u.search || '').match(/[?&][^=&]*=([^&]*)/g) || [];
+  for (var j = 0; j < mm.length; j++) {
+    var v = mm[j].slice(mm[j].indexOf('=') + 1);
+    if (v) cand.push(v);
+  }
+  for (var i = 0; i < cand.length; i++) {
+    if (timingSafeEq(await digest(SALT + ':' + cand[i]), HASH)) return true;
+  }
+  return false;
+}
+
+async function gateOk(request) {
+  var c = request.headers.get('Cookie') || '';
+  var m = c.match(/(?:^|;\s*)oc_gate=([a-f0-9]{64})(?:;|$)/i);
+  return !!m && timingSafeEq(m[1], GATE);
+}
+
+function gatePass() {
+  return new Response(null, {
+    status: 302,
+    headers: {
+      'Location': '/',
+      'Set-Cookie': COOKIE + '=' + GATE +
+        '; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax',
+      'Cache-Control': 'no-store',
+      'Content-Type': 'text/plain; charset=utf-8'
+    }
+  });
 }
 
 async function state() {
@@ -94,7 +118,13 @@ async function state() {
 }
 
 async function handle(request) {
-  if (!await authed(request)) return unauthorized();
+  var u0 = new URL(request.url);
+  var isKeyPath = (u0.pathname === '/k' || u0.pathname === '/k/');
+
+  // 私有链接：验 k → 种 Cookie → 落到官方界面
+  if ((isKeyPath || u0.pathname === '/') && u0.search && await keyOk(u0)) return gatePass();
+  if (isKeyPath) return notFound();
+  if (!await gateOk(request)) return notFound();
 
   var s = await state();
   if (!s || s.status !== 'ready' || !s.url) return switching();
@@ -105,7 +135,6 @@ async function handle(request) {
     return recovering('状态心跳超时，等待新 VM 接管');
   }
 
-  var u0 = new URL(request.url);
   var t;
   try { t = new URL(s.url); } catch (e) { return recovering('状态里的隧道地址异常'); }
 
@@ -113,7 +142,7 @@ async function handle(request) {
   u.protocol = t.protocol;
   u.host = t.host;
   var h = new Headers(request.headers);
-  h.delete('authorization');                 // 边缘口令不外泄，也不干扰网关自己的口令认证
+  h.delete('authorization');                 // 边缘不放行任何外部凭据，交给官方界面自己处理
   // 网关要求「代理必须重建客户端归属头」：客户端带的转发头一律剥掉，
   // 只保留 Cloudflare 边缘注入、无法伪造的客户端 IP，再由可信代理重写。
   ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-host', 'x-forwarded-port',
