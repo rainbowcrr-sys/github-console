@@ -148,3 +148,27 @@
 2026-12-04T04:23:16.763+00:00 [gateway] startup phase: runtime.worker-pool-metrics starting total=10947.1ms
 2026-12-04T04:23:16.770+00:00 [gateway] startup phase: runtime.worker-pool-metrics 6.4ms total=10953.5ms rssMb=1108.9 heapUsedMb=292.0 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
 2026-12-04T04:23:17.070+00:00 [gateway] Agent main resume deferred: agent database unavailable (agent-database-inspection-pending)
+2026-12-04T04:23:17.800+00:00 [cron/maintenance] Session registry maintenance skipped reason="session child inventory incomplete" retryAtMs=1796358257790 lastSuccessAtMs=null
+[state/agent-db] agent database stale lease: owner-pid-dead; previous release not observed
+[state/agent-db] agent database integrity gate for main: reason=no-proof, mode=deferred, outcome=pending, elapsedMs=37
+2026-12-04T04:23:18.266+00:00 [cron/maintenance] Session registry maintenance skipped reason="session child inventory incomplete" retryAtMs=1796358258265 lastSuccessAtMs=null
+2026-12-04T04:23:18.514+00:00 [gateway] previous Gateway run ended unexpectedly: cause unknown, last heartbeat after 2h32m, version 2026.12.2 (8c9b2cb)
+[state/agent-db] agent database clean-close receipt: active-leases; agent=main; blockingLeaseId=e9275c02-3a1c-4033-89fc-fa88588aabf6; ownerPid=19703
+[state/agent-db] agent database clean-close receipt: verification-missing; agent=main
+2026-12-04T04:23:19.683+00:00 [state/agent-admission] agent database recovered after background inspection and preparation
+2026-12-04T04:23:19.686+00:00 [restart-resume] startup restart resume: []
+2026-12-04T04:23:20.244+00:00 [health] Managed worktree cleanup completed: removed 0; deleted 0 orphans; retired 0 orphan records; pruned 0 snapshots; scratch (24 h): removed 0 entries / 0 bytes, skipped-live 0, deferred 0; eligible 0; deferred 0; failed 0; protected 0; limits satisfied.
+2026-12-04T04:23:20.519+00:00 [state/agent-admission] agent database background integrity verification complete
+2026-12-04T04:23:20.525+00:00 [cron/maintenance] Session registry maintenance completed
+2026-12-04T04:23:20.848+00:00 [gateway] session: transcript facts backfill discovered 0 active session(s)
+2026-12-04T04:23:23.057+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=16836 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=7.3 projectionQueryMs=n/a->n/a limited=false
+2026-12-04T04:23:24.045+00:00 [gateway] startup phase: post-ready.startup-maintenance starting total=18228.0ms
+2026-12-04T04:23:24.045+00:00 [gateway] startup phase: startup.maintenance.plugin-registry starting total=18228.8ms
+2026-12-04T04:23:24.045+00:00 [gateway] startup phase: startup.maintenance.channels starting total=18229.1ms
+2026-12-04T04:23:24.046+00:00 [gateway] startup phase: startup.maintenance.sessions starting total=18229.6ms
+2026-12-04T04:23:24.048+00:00 [gateway] startup phase: startup.maintenance.pairing starting total=18231.8ms
+2026-12-04T04:23:24.050+00:00 [gateway] startup phase: startup.maintenance.plugin-registry 4.2ms total=18233.1ms rssMb=1862.3 heapUsedMb=375.0 workers=22 workerHeapSamples=19/22 workerHeapMb=912.8 workerHeapSource=cached
+2026-12-04T04:23:24.051+00:00 [gateway] startup phase: startup.maintenance.sessions 4.7ms total=18234.3ms rssMb=1862.3 heapUsedMb=375.2 workers=22 workerHeapSamples=19/22 workerHeapMb=912.8 workerHeapSource=cached
+2026-12-04T04:23:24.052+00:00 [gateway] startup phase: startup.maintenance.channels 6.2ms total=18235.3ms rssMb=1862.3 heapUsedMb=375.3 workers=22 workerHeapSamples=19/22 workerHeapMb=912.8 workerHeapSource=cached
+2026-12-04T04:23:24.052+00:00 [gateway] startup phase: startup.maintenance.pairing 4.1ms total=18235.9ms rssMb=1862.3 heapUsedMb=375.4 workers=22 workerHeapSamples=19/22 workerHeapMb=912.8 workerHeapSource=cached
+2026-12-04T04:23:24.054+00:00 [gateway] startup phase: post-ready.startup-maintenance 9.7ms total=18237.7ms rssMb=1862.3 heapUsedMb=375.7 workers=22 workerHeapSamples=19/22 workerHeapMb=912.8 workerHeapSource=cached
