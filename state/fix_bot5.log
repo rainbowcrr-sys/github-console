@@ -1,1 +1,23 @@
 === FIX-BOT5 2026-12-04T16:01:19Z ===
+## 1) 清理非法键（agents.defaults 只留 model/workspace）
+  删除 agents.defaults.maxTokens
+  删除 agents.defaults.thinking
+  agents.defaults= {"model": {"primary": "ollama/qwen3:8b"}, "workspace": "/var/lib/openclaw/state/workspace"}
+  baseUrl= http://127.0.0.1:11435
+## 2) openclaw config validate
+  Config file not found: ~/.openclaw/openclaw.json
+  Create one with openclaw onboard or run openclaw doctor --fix.
+## 3) 重启网关
+[1] 39890
+  gw_ps=0
+0
+  readyz=000
+## 4) 网关日志（元宝 WS / 插件 / 报错）
+## 5) 代理与 Ollama 仍在
+  11435 tags=200
+  11434 tags=200
+  代理进程=1
+## 6) 公网入口
+  /k=200
+  /guide=200
+=== FB5_DONE ===
