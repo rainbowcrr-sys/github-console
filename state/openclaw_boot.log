@@ -1,10 +1,35 @@
-[oc 2026-12-04T12:15:07Z] boot start run=47327301161 model=qwen3:8b ctx=32768
-[oc 2026-12-04T12:15:07Z] 安装 Ollama
-[oc 2026-12-04T12:16:17Z] Ollama 安装完成
-[oc 2026-12-04T12:16:17Z] 拉起 ollama serve
-[oc 2026-12-04T12:16:21Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
-[oc 2026-12-04T12:16:21Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
-[oc 2026-12-04T12:16:40Z] OpenClaw CLI 安装完成
-[oc 2026-12-04T12:16:40Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:16:46Z] 拉起 OpenClaw 专用隧道
-[oc 2026-12-04T12:16:51Z] 本机为预热/旧机，不写状态（等主站切到本台）
+[oc 2026-12-04T11:22:57Z] boot start run=47324359538 model=qwen3:8b ctx=32768
+[oc 2026-12-04T11:22:58Z] 安装 Ollama
+[oc 2026-12-04T11:23:42Z] Ollama 安装完成
+[oc 2026-12-04T11:23:42Z] 模型权重已归集到 /home/runner/ollama-models
+[oc 2026-12-04T11:23:42Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
+[oc 2026-12-04T11:23:42Z] 安装 OpenClaw CLI（npm 全局，Node v24.22.3）
+[oc 2026-12-04T11:24:08Z] OpenClaw CLI 安装完成
+[oc 2026-12-04T11:24:08Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T11:24:14Z] 拉起 OpenClaw 专用隧道
+[oc 2026-12-04T11:24:56Z] 写状态 status=switching url=空 model=0 gw=0
+[oc 2026-12-04T11:25:20Z] 拉起 OpenClaw 专用隧道
+[oc 2026-12-04T11:26:02Z] 写状态 status=switching url=空 model=1 gw=1
+[oc 2026-12-04T11:26:22Z] 拉起 OpenClaw 专用隧道
+[oc 2026-12-04T11:26:27Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:28:52Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:30:58Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T11:31:06Z] 写状态 status=switching url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=0
+[oc 2026-12-04T11:31:28Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:32:33Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:34:45Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T11:34:52Z] 写状态 status=switching url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=0
+[oc 2026-12-04T11:35:14Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:36:17Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:39:47Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:43:21Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:46:51Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:50:21Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:53:51Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T11:57:24Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T12:00:54Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T12:04:23Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T12:07:53Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T12:11:22Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T12:14:54Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
+[oc 2026-12-04T12:18:24Z] 写状态 status=ready url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=1
