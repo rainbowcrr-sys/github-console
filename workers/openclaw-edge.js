@@ -3,9 +3,10 @@
 // 私有入口：/k?=口令（也兼容 /k?k=口令 与 /?k=口令）
 //   → 校验通过种一年 HttpOnly Cookie → 跳到 / → 之后所有请求凭 Cookie 放行
 //
-// 旧设备兜底：官方 UI 需要 ES modules + importmap + Popover/Anchor Positioning。
-//   内嵌 WebView 内核不够时会派发 unsupported-browser 事件，我们监听它自动跳 /c；
-//   /c 是纯 ES5 兼容界面，走 /oc/* 桥接，照样能聊天。
+// 受限设备优先：官方 UI 需要 ES modules + importmap + Popover/Anchor Positioning，
+//   旧内核连它的检测脚本都跑不完整，靠页面内跳转根本来不及。
+//   所以私有链接 /k 打开【直接 200 返回纯 ES5 兼容界面】，不二次跳转、不依赖任何
+//   官方脚本事件；官方完整界面退到 /full，想用新浏览器时手点进去。
 //
 // 仓库里只有模板：盐 / 摘要 / Cookie 值三个占位符由部署脚本在 runner 里
 // 从 Actions Secret 算出后替换。口令明文、摘要、Cookie 值都不进仓库、不出现在页面或 URL。
@@ -44,7 +45,7 @@ const COMPAT_HTML = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-
 '</style></head><body>' +
 '<div class="hd"><b>OpenClaw</b><span class="m">兼容模式 · qwen3:8b</span><span class="sp"></span>' +
 '<span class="m" id="cnt">0 条</span><button class="btn" onclick="clr()">清空</button>' +
-'<a class="btn" href="/">完整界面</a></div>' +
+'<a class="btn" href="/full">完整界面</a></div>' +
 '<div id="log"></div>' +
 '<div class="note" id="st">正在读取历史…</div>' +
 '<div class="ft"><div class="in"><textarea id="q" rows="1" placeholder="说点什么…"></textarea>' +
@@ -124,12 +125,18 @@ async function gateOk(request) {
   return !!m && timingSafeEq(m[1], GATE);
 }
 function gatePass() {
-  return new Response(null, {
-    status: 302,
-    headers: { 'Location': '/',
+  // 不再 302 再请求一次：受限 WebView / 预览服务可能丢掉第二次请求或吃缓存。
+  // 直接把界面本体随私有链接一起返回，一次请求就能用。
+  return new Response(COMPAT_HTML, {
+    status: 200,
+    headers: {
       'Set-Cookie': COOKIE + '=' + GATE +
         '; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax',
-      'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8' }
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0',
+      'Pragma': 'no-cache', 'Expires': '0',
+      'X-Content-Type-Options': 'nosniff'
+    }
   });
 }
 function compat() {
@@ -195,7 +202,8 @@ async function handle(request) {
   if ((isKeyPath || u0.pathname === '/') && u0.search && await keyOk(u0)) return gatePass();
   if (isKeyPath) return notFound();
   if (!await gateOk(request)) return notFound();
-  if (u0.pathname === '/c' || u0.pathname === '/c/') return compat();
+  // 根域与 /c 都是兼容界面：默认就是能用的那个，不再赌官方 UI 能不能跑起来。
+  if (u0.pathname === '/' || u0.pathname === '/c' || u0.pathname === '/c/') return compat();
 
   // /oc/* 走主站隧道（nginx 80 → PHP 桥），不经过 OpenClaw 网关
   if (u0.pathname.indexOf('/oc/') === 0) {
@@ -236,6 +244,7 @@ async function handle(request) {
   try { t = new URL(s.url); } catch (e) { return recovering('状态里的隧道地址异常'); }
   var u = new URL(request.url);
   u.protocol = t.protocol; u.host = t.host;
+  if (u0.pathname === '/full' || u0.pathname === '/full/') u.pathname = '/';
   var h = new Headers(request.headers);
   h.delete('authorization');
   ['x-forwarded-for', 'x-forwarded-proto', 'x-forwarded-host', 'x-forwarded-port',
@@ -262,12 +271,12 @@ async function handle(request) {
     }
     if (resp.status >= 500) return recovering('源站 HTTP ' + resp.status);
     var ct = (resp.headers.get('Content-Type') || '').toLowerCase();
-    if (ct.indexOf('text/html') >= 0 && (u0.pathname === '/' || u0.pathname === '/index.html')) {
+    if (ct.indexOf('text/html') >= 0 &&
+        (u0.pathname === '/full' || u0.pathname === '/full/' || u0.pathname === '/index.html')) {
       var body = await resp.text();
-      return new Response(injectShim(body), {
-        status: resp.status,
-        headers: resp.headers
-      });
+      var hh = new Headers(resp.headers);
+      hh.set('Cache-Control', 'no-store');
+      return new Response(injectShim(body), { status: resp.status, headers: hh });
     }
     return resp;
   } catch (e) { return recovering(String(e && e.message || e).slice(0, 90)); }
