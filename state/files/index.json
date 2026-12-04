@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261204T123145Z",
+  "updated_at": "20261204T123331Z",
   "count": 400,
   "files": [
     {
@@ -21,6 +21,10 @@
     {
       "name": "home/runner/.openclaw-cli/bin/openclaw",
       "size": 24736
+    },
+    {
+      "name": "home/runner/.openclaw/state/yuanbao/sticker-cache.json",
+      "size": 18833
     },
     {
       "name": "home/runner/.profile",
@@ -1597,10 +1601,6 @@
     {
       "name": "etc/php/8.5/mods-available/curl.ini",
       "size": 68
-    },
-    {
-      "name": "etc/php/8.5/mods-available/dba.ini",
-      "size": 66
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
