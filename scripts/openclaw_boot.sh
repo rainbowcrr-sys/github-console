@@ -360,6 +360,31 @@ print(' '.join(s for _, s in sites[:3]))
 PY
 )
   if [ -n "$cur" ] && printf '%s' "$cur" | grep -qF "$my"; then echo 1; return; fi
+
+  # 兜底：OpenClaw 自身状态超过 6 分钟没更新，说明主已死、隧道失效，
+  # 或所有活 VM 都误判成「预热机」互相谦让 —— 本机网关健康就接管。
+  # 不修这条，整条链会卡死在「谁都不写状态」→ 边缘一律 503。
+  stale=$(python3 - <<'PY' 2>/dev/null || true
+import json, time, datetime, urllib.request
+u = 'https://raw.githubusercontent.com/rainbowcrr-sys/github-console/main/state/openclaw_services.json?v=%d' % int(time.time())
+try:
+    with urllib.request.urlopen(urllib.request.Request(
+        u, headers={'User-Agent': 'oc-stale', 'Cache-Control': 'no-cache'}), timeout=8) as f:
+        d = json.loads(f.read())
+    ts = datetime.datetime.strptime(d.get('updated_at', ''), '%Y-%m-%dT%H:%M:%SZ')
+    ts = ts.replace(tzinfo=datetime.timezone.utc)
+    age = (datetime.datetime.now(datetime.timezone.utc) - ts).total_seconds()
+    print('1' if age > 360 else '0')
+except Exception:
+    print('0')
+PY
+)
+  if [ "$stale" = "1" ] &&
+     [ "$(http_code "http://127.0.0.1:$GW_PORT/readyz")" = "200" ]; then
+    log "检测到状态陈旧（主已失效），本机接管写状态"
+    echo 1; return
+  fi
+
   # 三源全不可达：本机曾经是主就继续接管，避免因为读不到状态而把域名晾着
   if [ -z "$cur" ] && [ -f /tmp/oc_was_primary ]; then echo 1; return; fi
   echo 0
