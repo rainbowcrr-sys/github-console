@@ -1,0 +1,12 @@
+=== FINAL-UA 2026-12-04T13:39:29Z ===
+  bytes=21024
+  官方标记=4  巡检=1  自造兼容=0
+  module脚本=1  Set-Cookie:
+set-cookie: oc_gate=d825f426b0ca64cdbb9ee3fd420893599dd1bb46884f919845d2a011661fc455; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=None
+  CSP响应头=1  Content-Length=content-length: 21024
+  /assets/index-ST8aIxf9.js -> %{http_code} %{size_download}
+  /assets/openclaw-legacy.js -> %{http_code} %{size_download}
+  /assets/openclaw-legacy.css -> %{http_code} %{size_download}
+  /guide=%{http_code}
+  readyz=%{http_code}
+=== FINAL_DONE ===
