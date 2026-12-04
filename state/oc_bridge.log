@@ -1,0 +1,20 @@
+=== BRIDGE 2026-12-04T10:59:45Z run=47315463442 ===
+-- 现有 php-fpm socket --
+total 4
+lrwxrwxrwx 1 root     root     30 Dec  4 10:23 php-fpm.sock -> /etc/alternatives/php-fpm.sock
+-rw-r--r-- 1 root     root      5 Dec  4 10:25 php8.5-fpm.pid
+srw-rw---- 1 www-data www-data  0 Dec  4 10:25 php8.5-fpm.sock
+-- 现有 nginx server 配置 --
+SOCK=/run/php/php-fpm.sock
+-- nginx -t --
+2026/12/04 10:59:45 [emerg] 24770#24770: "location" directive is not allowed here in /etc/nginx/conf.d/oc-bridge.conf:2
+nginx: configuration file /etc/nginx/nginx.conf test failed
+-- reload --
+Job for nginx.service failed.
+See "systemctl status nginx.service" and "journalctl -xeu nginx.service" for details.
+-- 本地探测 --
+  /oc/history    404  <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=de
+  /oc/chat       404  <!doctype html><html lang="zh-CN" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=de
+-- chat 真实一次 --
+
+=== BRIDGE_DONE ===
