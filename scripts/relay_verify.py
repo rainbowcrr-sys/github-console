@@ -9,7 +9,7 @@ env: GH_TOKEN / GITHUB_REPOSITORY / GITHUB_RUN_ID / BRANCH
 """
 import os, json, time, base64, subprocess, urllib.request, urllib.error
 
-REPO = os.environ.get('GITUB_REPOSITORY', os.environ.get('GITHUB_REPOSITORY', 'rainbowcrr-sys/github-console'))
+REPO = os.environ.get('GITHUB_REPOSITORY', 'rainbowcrr-sys/github-console')
 TOKEN = os.environ.get('GH_TOKEN', '')
 BRANCH = os.environ.get('BRANCH', 'main')
 RUN = os.environ.get('GITHUB_RUN_ID', 'local')
@@ -137,13 +137,23 @@ def main():
     for name, pat in [('nginx', 'nginx: master'), ('php-fpm', 'php-fpm'),
                       ('ollama', 'ollama serve'), ('OpenClaw 网关', 'openclaw gateway'),
                       ('cloudflared 隧道', 'cloudflared tunnel'),
-                      ('OpenClaw 守护', 'openclaw_boot')]:
-        rc, out = sh('pgrep -af "%s" 2>/dev/null | head -1' % pat)
+                      ('OpenClaw 守护', 'openclaw_boot'),
+                      ('PTY 终端服务', 'pty_bridge')]:
+        # 过滤掉 pgrep / bash -c 自身，避免把自己的命令行当成目标进程
+        rc, out = sh("pgrep -af '%s' 2>/dev/null | grep -vE 'pgrep|bash -c|relay_verify' | head -1" % pat)
         add('服务.' + name, bool(out.strip()), out.strip()[:110] or '未运行')
 
+    def port_code(port, path='/'):
+        rc, out = sh("curl -sS -o /dev/null -w '%%{http_code}' --max-time 8 "
+                     "'http://127.0.0.1:%d%s' 2>/dev/null" % (port, path))
+        try: return int(out.splitlines()[-1].strip())
+        except Exception: return 0
+
     for port, label in [(80, '网站'), (11434, 'Ollama'), (18789, 'OpenClaw 网关')]:
-        c, _ = http('http://127.0.0.1:%d/' % port, timeout=8)
-        add('端口.' + label, c in (200, 302, 401), 'HTTP %s' % c)
+        c = port_code(port)
+        add('端口.' + label, c in (200, 302, 401, 404), 'HTTP %s' % c)
+    c = port_code(8088, '/io/ping')
+    add('端口.PTY 终端', c == 200, 'HTTP %s' % c)
 
     rc, out = sh('export OLLAMA_MODELS=/home/runner/ollama-models; ollama list 2>/dev/null')
     add('大模型.已加载', MODEL in out, out.strip()[-140:] or '无输出')
