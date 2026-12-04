@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T14:21:39Z",
+  "at": "2026-12-04T14:24:58Z",
   "steps": [
     {
       "name": "upload_openclaw-edge",
@@ -63,9 +63,9 @@
     "asset_path": "/assets/rolldown-runtime-CNOWq4Kh.js",
     "asset_no_cookie": 200,
     "legacy_js_http": 200,
-    "legacy_js_bytes": 41425142,
+    "legacy_js_bytes": 41416497,
     "legacy_css_http": 200,
-    "legacy_css_bytes": 0,
+    "legacy_css_bytes": 1316157,
     "guard_js_http": 200,
     "guard_in_html": true,
     "no_inline_guard": true,
