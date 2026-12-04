@@ -1,4 +1,4 @@
-=== YC-INSTALL2 2026-12-04T11:34:13Z run=47324359538 ===
+=== YC-INSTALL2 2026-12-04T11:34:13Z run=47315463442 ===
 -- 打最小补丁：本地归档安装加 --force 与能力确认 --
   npm锚点 1 tgz锚点 1 staged锚点 1
   补丁脚本语法 OK
@@ -26,10 +26,10 @@ Plugin "openclaw-plugin-yuanbao" requires plugin API ^1.0.0, but this OpenClaw r
 [install]   npm install failed (exit: 1)
 [install]   falling back to Tencent mirror...
 [install]   downloading: https://registry.npmjs.org/openclaw-plugin-yuanbao/-/openclaw-plugin-yuanbao-2.18.3.tgz
-[install]   installing from local tgz: /tmp/tmp.VHM7mvBTww/openclaw-plugin-yuanbao-mirror.tgz
-WARNING - Installing plugin from local archive: /tmp/tmp.VHM7mvBTww/openclaw-plugin-yuanbao-mirror.tgz
+[install]   installing from local tgz: /tmp/tmp.lRaugvpNYV/openclaw-plugin-yuanbao-mirror.tgz
+WARNING - Installing plugin from local archive: /tmp/tmp.lRaugvpNYV/openclaw-plugin-yuanbao-mirror.tgz
 This source is outside ClawHub review and trust metadata. Only continue if you trust the publisher, package contents, and install source.
-Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-sdk/command-auth (built with OpenClaw unknown; running core 2026.12.2); run `openclaw plugins update openclaw-plugin-yuanbao` (Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './plugin-sdk/command-auth' is not defined by "exports" in /var/lib/openclaw/state/tmp/plugin-captures/629b0935-6561-4cc6-a0fb-130882f5fb5a/captures/plugin-preparation-bhhbeR/openclaw-plugin-build-vPyO8Z/node_modules/openclaw/package.json imported from /var/lib/openclaw/state/tmp/plugin-captures/629b0935-6561-4cc6-a0fb-130882f5fb5a/captures/plugin-preparation-bhhbeR/openclaw-plugin-build-vPyO8Z/package-0/node_modules/openclaw-plugin-yuanbao/dist/src/business/commands/command-sync/index.js)\nGateway generation 3: replacement not applied.\nPlugin "openclaw-plugin-yuanbao" installation is saved. Fix the reported issue, then run `openclaw plugins reload openclaw-plugin-yuanbao`. | UNAVAILABLE
+Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-sdk/command-auth (built with OpenClaw unknown; running core 2026.12.2); run `openclaw plugins update openclaw-plugin-yuanbao` (Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './plugin-sdk/command-auth' is not defined by "exports" in /var/lib/openclaw/state/tmp/plugin-captures/929ec733-1cbd-4e76-9696-3943ac210f32/captures/plugin-preparation-W1VKiN/openclaw-plugin-build-mGloJf/node_modules/openclaw/package.json imported from /var/lib/openclaw/state/tmp/plugin-captures/929ec733-1cbd-4e76-9696-3943ac210f32/captures/plugin-preparation-W1VKiN/openclaw-plugin-build-mGloJf/package-0/node_modules/openclaw-plugin-yuanbao/dist/src/business/commands/command-sync/index.js)\nGateway generation 3: replacement not applied.\nPlugin "openclaw-plugin-yuanbao" installation is saved. Fix the reported issue, then run `openclaw plugins reload openclaw-plugin-yuanbao`. | UNAVAILABLE
 [install] ERROR: 
 [install] ERROR: Installation failed, rolling back...
 [install]   ✓ config restored from: /tmp/.openclaw-yuanbao-backup/openclaw.json
@@ -52,12 +52,17 @@ Plugin operation failed during activate: plugin load failed: openclaw-plugin-yua
   wsUrl: None
   gateway.port: 18789 auth.mode: password password: True
 -- 插件列表中的元宝 --
+│                  │                  │          │          │ generation.              │           │                   │
+│ YuanBao          │ openclaw-plugin- │ openclaw │ enabled  │ global:openclaw-plugin-  │ 2.18.3    │ provenance-       │
+│                  │ yuanbao          │          │          │ yuanbao/dist/index.js    │           │ invalid           │
+│                  │                  │          │          │ YuanBao channel plugin   │           │                   │
+└──────────────────┴──────────────────┴──────────┴──────────┴──────────────────────────┴───────────┴───────────────────┘
 -- 插件目录 --
 drwxr-xr-x 4 runner runner 4096 Dec  4 11:34 /var/lib/openclaw/state/extensions/openclaw-plugin-yuanbao
 11M	/var/lib/openclaw/state/extensions/openclaw-plugin-yuanbao
 -- 网关恢复 --
   readyz_before=000
-[1] 24056
+[1] 30330
 [1]+  Done                       nohup bash /tmp/openclaw_boot.sh > /tmp/oc_reboot2.log 2>&1
   readyz_after=200
 -- 入口与主站 --
@@ -65,8 +70,8 @@ drwxr-xr-x 4 runner runner 4096 Dec  4 11:34 /var/lib/openclaw/state/extensions/
   /guide=200
 -- 主动打一次加密包 --
   pack_rc=0
-vault: packed 2 dirs / 1913263 bytes plain -> 1913280 bytes cipher
-vault: pushed data.bin (1913280 bytes)
+vault: packed 2 dirs / 1839488 bytes plain -> 1839520 bytes cipher
+vault: pushed data.bin (1839520 bytes)
 vault: pushed data.mac (32 bytes)
 vault: pushed meta.json (439 bytes)
 -- 清理安装残留 --
