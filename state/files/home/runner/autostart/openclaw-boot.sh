@@ -101,7 +101,7 @@ ensure_model() {
 # 看到空回复会反复重试，626 秒后判 stalled_agent_run 并中止，元宝 bot 就会
 # 回 "This turn was interrupted because it stopped making progress"。
 # 这个零依赖代理对所有 /api/chat、/api/generate 强制注入 think:false，
-# 并把 num_ctx 压到 8192（CPU 上 32K prefill 会把 8B 拖到超时）。
+# 不再压 num_ctx：agent 自带 36 个工具的 system prompt 超过 8192 token。
 PROXY_FILE=/home/runner/ollama-proxy.mjs
 PROXY_PORT=11435
 ensure_ollama_proxy() {
@@ -122,9 +122,8 @@ http.createServer(async (req, res) => {
   let body = Buffer.concat(chunks); const url = String(req.url || '/');
   if (req.method === 'POST' && (url.startsWith('/api/chat') || url.startsWith('/api/generate'))) {
     try { const j = JSON.parse(body.toString('utf8')); j.think = false;
-      j.options = j.options || {};
-      if (!j.options.num_ctx || j.options.num_ctx > 8192) j.options.num_ctx = 8192;
-      if (j.options.num_predict && j.options.num_predict > 1024) j.options.num_predict = 1024;
+      if (j.options && j.options.num_predict && j.options.num_predict > 2048)
+        j.options.num_predict = 2048;
       body = Buffer.from(JSON.stringify(j)); } catch (e) {}
   }
   const u = new URL(TARGET + url);
@@ -140,7 +139,7 @@ JSEOF
   pkill -f '[o]llama-proxy.mjs' 2>/dev/null || true
   nohup setsid node "$PROXY_FILE" </dev/null >/tmp/ollama-proxy.log 2>&1 & disown 2>/dev/null || true
   sleep 3
-  log "拉起 ollama-proxy :$PROXY_PORT（强制 think:false / num_ctx<=8192）"
+  log "拉起 ollama-proxy :$PROXY_PORT（强制 think:false）"
 }
 
 # Ollama 的 llama-server 会卡在 32K 巨型 prefill 上 indefinitely（CPU 199%）。
@@ -151,7 +150,7 @@ heal_ollama_stall() {
   c=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 50 \
       -X POST "http://127.0.0.1:$PROXY_PORT/api/chat" \
       -H 'Content-Type: application/json' \
-      -d '{"model":"'"$OC_MODEL"'","messages":[{"role":"user","content":"hi"}],"stream":false,"options":{"num_ctx":512,"num_predict":4}}' \
+      -d '{"model":"'"$OC_MODEL"'","messages":[{"role":"user","content":"hi"}],"stream":false,"options":{"num_predict":4}}' \
       2>/dev/null || echo 000)
   if [ "$c" = "200" ]; then return 0; fi
   log "Ollama 探活超时（$c），杀掉卡死的 runner 并重启"
@@ -366,11 +365,11 @@ cfg = {
         "baseUrl": "http://127.0.0.1:11435",
         "apiKey": "ollama-local",
         "api": "ollama",
-        "timeoutSeconds": 300,
+        "timeoutSeconds": 600,
         "models": [{
           "id": model, "name": "本地中型模型（大上下文）",
-          "input": ["text"], "contextTokens": 8192, "maxTokens": 1024,
-          "params": {"num_ctx": 8192},
+          "input": ["text"], "contextTokens": 32768, "maxTokens": 2048,
+          "params": {"num_ctx": 32768},
         }],
       },
     },
