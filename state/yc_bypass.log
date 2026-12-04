@@ -1,0 +1,24 @@
+=== YC-BYPASS 2026-12-04T11:33:09Z ===
+-- 错误字符串所在文件 --
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/native-hook-relay/resolve-ZqoY5uUl.mjs
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/clawhub-Oe8bc3_N.mjs
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/discovery-B-Epuzh8.mjs
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/managed-handoff-runtime.mjs
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/manifest-registry-build-8IwKaGY9.mjs
+-- 上下文（截取）--
+nction shouldSkipIncompatiblePackagePluginApi(e){if(e.origin===`bundled`)return false;const t=resolvePackagePluginApiRange(e.packageManifest);if(!t.ok){e.diagnostics.push({level:`warn`,configDisposition:`preserve`,source:path.join(e.packageDir,`package.json`),message:`invalid package plugin API metadata: ${t.error}; skipping discovery (check package.json openclaw.compat.pluginApi)`,pluginId:e.pluginId});return true}const n=t.range;if(!n||e.inspectingPreviousArtifact)return false;const r=resolveCompatibilityHostVersion(e.env);if(satisfiesPluginApiRange(r,n))return false;e.diagnostics.push({level:`warn`,configDisposition:`preserve`,source:path.join(e.packageDir,`package.json`),message:`plugin requires plugin API ${n}, but this host is ${r}; skipping discovery (check "openclaw --version", OPENCLAW_COMPATIBILITY_HOST_VERSION, or run "openclaw doctor")`,pluginId:e.pluginId});return true}function pluginPathFailureDiagnostic(e,t,n){if(t===`config`&&!isMissingPathError(n)){const t=extractErrorCode(n)??`UNKNOWN`;const r=`${t===`EACCES`||t===`EPERM`?`Fix permissions on ${e}`:t===`ELOOP`?`Fix t
+-- OVERRIDES 变量用法 --
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/onboarding-plugin-install-lAjYGDkn.mjs
+js";import{t as buildClawHubPluginInstallRecordFields}from"./clawhub-install-records-C3hXxakn.mjs";import{t as invalidatePluginRuntimeDiscoveryAfterConfigMutation}from"./registry-refresh-CXwlV7NI.mjs";import{t as createPluginCapabilityConsentPrompter}from"./plugin-capability-consent-NxLREwiX.mjs";import fs from"node:fs";import path from"node:path";
+//!src/plugins/install-overrides.ts
+const PLUGIN_INSTALL_OVERRIDES_ENV=`OPENCLAW_PLUGIN_INSTALL_OVERRIDES`;const ALLOW_PLUGIN_INSTALL_OVERRIDES_ENV=`OPENCLAW_ALLOW_PLUGIN_INSTALL_OVERRIDES`;function overrideAllowed(e){return e[ALLOW_PLUGIN_INSTALL_OVERRIDES_ENV]?.trim()===`1`}function parseOverrideSpec(e){const n=e.trim();if(!n)return null;if(n.startsWith(`npm:`)){const e=n.slice(4).trim();return e&&parseRegistryNpmSpec(e)?{kind:`npm`,spec:e}:null}if(n.startsWith(`npm-pack:`)){const e=n.slice(9).trim();if(!e)return null;return{kind:`npm-pack`,archivePath:resolveUserPath(e)}}return null}function resolvePluginInstallOverride(e){const n=process
+-- 试：环境变量 + --force --accept-capabilities --
+  rc=1
+Version not found on ClawHub: openclaw-plugin-yuanbao@2.18.3.
+-- plugins list 里有没有 yuanbao --
+-- config 变化 --
+  allow: None
+  entries: []
+  channels: []
+-- 插件目录 --
+=== YC_BYPASS_DONE ===
