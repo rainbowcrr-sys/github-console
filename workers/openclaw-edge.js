@@ -58,7 +58,7 @@ const LEGACY_GUARD = '<script data-cfasync="false">' +
   'c.href="/assets/openclaw-legacy.css";document.head.appendChild(c);' +
   'var s=document.createElement("script");s.src="/assets/openclaw-legacy.js";' +
   'document.head.appendChild(s);}' +
-  'setTimeout(function(){if(!ready())go();},2500);' +
+  'setTimeout(function(){if(!ready())go();},3500);' +
   '})();<\/script>';
 
 function injectGuard(html) {
