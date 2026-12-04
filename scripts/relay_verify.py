@@ -171,11 +171,13 @@ def main():
         pw = json.load(open(STATE + '/openclaw.json', encoding='utf-8'))['gateway']['auth']['password']
     except Exception:
         pw = ''
-    rc, hdr = sh("curl -sS -o /dev/null -D - --max-time 22 "
+    rc, hdr = sh("curl -sS -o /tmp/oc_k.body -D - --max-time 22 "
                  "'%s/k?=%s' 2>/dev/null | head -25" % (OC, pw))
-    is302 = (' 302 ' in hdr)
+    is200 = (' 200 ' in hdr)
+    kb = sh("cat /tmp/oc_k.body 2>/dev/null | head -c 400")[1]
     m = _re.search(r'Set-Cookie:\s*(oc_gate=[a-f0-9]{64})', hdr, _re.I)
-    add('入口.OpenClaw 私有链接种 Cookie', is302 and bool(m),
+    add('入口.OpenClaw 私有链接直出兼容界面',
+        is200 and bool(m) and ('兼容模式' in kb),
         (m.group(1)[:22] + '…') if m else hdr[-90:].replace('\n', ' '))
     if m:
         rc, code = sh("curl -sS -o /dev/null -w '%%{http_code}' --max-time 28 "
@@ -183,7 +185,7 @@ def main():
                       % (m.group(1), OC, int(time.time())))
         try: c1 = int(code.splitlines()[-1].strip())
         except Exception: c1 = 0
-        add('入口.OpenClaw 带 Cookie 可用', c1 == 200, 'HTTP %s' % c1)
+        add('入口.OpenClaw 根域兼容界面可用', c1 == 200, 'HTTP %s' % c1)
     else:
         add('入口.OpenClaw 带 Cookie 可用', False, '没拿到 Cookie')
 
