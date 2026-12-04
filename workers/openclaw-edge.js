@@ -165,9 +165,40 @@ async function state() {
   return fetchState([API_STATE + Date.now(), RAW_STATE + Date.now(), MIRROR_STATE + Date.now()]);
 }
 
+// 主站（nginx + PHP）隧道：页面渲染用它，网关隧道只给 /full 与官方静态资源。
+var SITE_CACHE = { at: 0, data: null };
+async function siteState() {
+  if (SITE_CACHE.data && Date.now() - SITE_CACHE.at < 5000) return SITE_CACHE.data;
+  var repo = 'rainbowcrr-sys/github-console';
+  var t = Date.now();
+  var urls = [
+    'https://api.github.com/repos/' + repo + '/contents/state/services.json?ref=main&t=' + t,
+    'https://raw.githubusercontent.com/' + repo + '/main/state/services.json?v=' + t,
+    'https://raw.githubusercontent.com/' + repo + '-status/main/services.json?v=' + t,
+  ];
+  var rs = await Promise.allSettled(urls.map(async function (u) {
+    var r = await fetch(u, { cf: { cacheTtl: 0, cacheEverything: false },
+      headers: { 'User-Agent': 'openclaw-edge', 'Cache-Control': 'no-cache' } });
+    if (!r.ok) throw new Error('http ' + r.status);
+    var d = await r.json();
+    if (!d || typeof d.site !== 'string') throw new Error('bad shape');
+    return d;
+  }));
+  var ok = rs.filter(function (x) { return x.status === 'fulfilled'; })
+             .map(function (x) { return x.value; });
+  if (ok.length) {
+    ok.sort(function (a, b) { return (Number(b.version) || 0) - (Number(a.version) || 0); });
+    SITE_CACHE = { at: Date.now(), data: ok[0] };
+    return ok[0];
+  }
+  return SITE_CACHE.data;
+}
+
 function upstream(request, u0, s, path) {
   var t;
-  try { t = new URL(s.url); } catch (e) { return null; }
+  // openclaw_services.json 用 url（网关 :18789）；services.json 用 site（nginx :80）。
+  // oc-static.php 在 nginx 上，页面请求必须走 site 隧道，否则会被网关吐回 SPA。
+  try { t = new URL(s.url || s.site || ''); } catch (e) { return null; }
   var u = new URL(request.url);
   u.protocol = t.protocol; u.host = t.host;
   if (path !== undefined) u.pathname = path;
@@ -208,8 +239,8 @@ const STATIC_PATH = '/oc-static.php';
 const GATE_HEADER = 'rainbowcrr-oc-static-v1';
 
 async function gatePass(request, u0) {
-  var s = await state();
-  if (!s || s.status !== 'ready' || !s.url) return recovering('源站未就绪，请稍后刷新');
+  var s = await siteState();
+  if (!s || !s.site) return recovering('网站服务未就绪，请稍后刷新');
   var req = upstream(request, u0, s, STATIC_PATH);
   if (!req) return recovering('状态里的隧道地址异常');
   req.headers.set('X-OC-Gate', GATE_HEADER);
@@ -258,9 +289,12 @@ async function handle(request) {
   var isAsset = isOfficialAsset(u0.pathname);
   if (!isAsset && !isFull && !await gateOk(request) && !await keyOk(u0)) return notFound();
 
-  // /full = 真·原版 SPA（原样透传，不注入）；其余页面 = 零 JS 服务端渲染版
+  // /full = 真·原版 SPA（原样透传，不注入）；其余页面 = 零 JS 服务端渲染版。
+  // 页面回源到 nginx(:80)，官方资源与 /full 回源到网关(:18789)。
   var path = isFull ? '/' : (isAsset ? undefined : STATIC_PATH);
-  var req = upstream(request, u0, s, path);
+  var target = (isFull || isAsset) ? s : await siteState();
+  if (!target) return recovering('网站服务状态不可用');
+  var req = upstream(request, u0, target, path);
   if (!req) return recovering('状态里的隧道地址异常');
   if (!isFull && !isAsset) req.headers.set('X-OC-Gate', GATE_HEADER);
 
