@@ -230,32 +230,29 @@ def main():
                                 follow=False)                             # 私有链接 → 200 直接给界面
         setck = hk.get('Set-Cookie') or hk.get('set-cookie') or ''
         cookie_hdr = {'Cookie': COOKIE + '=' + gate}
-        c1, h1, b1 = probe_full(base + '/?v=' + v, cookie_hdr)           # 根域 → 兼容界面
-        cf, hf, bf = probe_full(base + '/full?v=' + v, cookie_hdr)        # /full → 官方界面
-        cc, hc, bc = probe_full(base + '/c?v=' + v, cookie_hdr)           # /c → 兼容界面
-        cb, hb, bb = probe_full(base + '/oc/history?v=' + v, cookie_hdr)  # 兼容桥
+        c1, h1, b1 = probe_full(base + '/?v=' + v, cookie_hdr)           # 根域 → 原版官方 UI
+        cf, hf, bf = probe_full(base + '/full?v=' + v, cookie_hdr)        # /full → 原版官方 UI
         pub = {'no_cookie_http': c0, 'no_cookie_body': b0[:120].replace('\n', ' '),
                'key_http': ck, 'set_cookie_ok': (COOKIE + '=' in setck),
-               'key_is_direct_200': (ck == 200 and ('openclaw-control-ui' in bk or '兼容模式' in bk)),
-               'root_is_compat': (c1 == 200 and ('openclaw-control-ui' in b1 or '兼容模式' in b1)),
+               'key_is_official': (ck == 200 and 'openclaw-control-ui' in bk
+                                   and '兼容模式' not in bk),
+               'root_is_official': (c1 == 200 and 'openclaw-control-ui' in b1
+                                    and '兼容模式' not in b1),
                'full_http': cf, 'full_is_official': ('openclaw-control-ui' in bf),
-               'compat_http': cc, 'compat_es5': ('XMLHttpRequest' in bc and '兼容模式' in bc),
-               'bridge_http': cb, 'bridge_body': bb[:120].replace('\n', ' ')}
-        print('  第 %d 次 -> 无Cookie %s / 私有链接 %s(直出 %s,种Cookie %s) / 根域兼容 %s / 官方 %s / 桥 %s'
-              % (i + 1, c0, ck, pub['key_is_direct_200'], pub['set_cookie_ok'],
-                 pub['root_is_compat'], cf, cb), flush=True)
-        if (c0 == 404 and pub['key_is_direct_200'] and pub['set_cookie_ok']
-                and pub['root_is_compat'] and cf in (200, 503)
-                and cc == 200 and cb == 200):
+               'no_compat_page': ('兼容模式' not in bk and '兼容模式' not in b1)}
+        print('  第 %d 次 -> 无Cookie %s / 私有链接 %s(原版 %s,种Cookie %s) / 根域原版 %s / full %s'
+              % (i + 1, c0, ck, pub['key_is_official'], pub['set_cookie_ok'],
+                 pub['root_is_official'], cf), flush=True)
+        if (c0 == 404 and pub['key_is_official'] and pub['set_cookie_ok']
+                and pub['root_is_official'] and cf in (200, 503)):
             break
     out['public'] = pub
     out['ok'] = (pub.get('no_cookie_http') == 404
-                 and pub.get('key_is_direct_200') is True
+                 and pub.get('key_is_official') is True
                  and pub.get('set_cookie_ok') is True
-                 and pub.get('root_is_compat') is True
-                 and pub.get('full_http') in (200, 503)
-                 and pub.get('compat_http') == 200
-                 and pub.get('bridge_http') == 200)
+                 and pub.get('root_is_official') is True
+                 and pub.get('no_compat_page') is True
+                 and pub.get('full_http') in (200, 503))
     save_result()
     print('  OPENCLAW_DEPLOY_DONE ok=%s' % out['ok'], flush=True)
     return 0
