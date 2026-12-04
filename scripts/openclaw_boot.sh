@@ -348,6 +348,17 @@ ensure_tunnel() {
     [ -n "$url" ] && break
     sleep 2
   done
+  # 拿到的 URL 必须真的能回源：cloudflared 进程还在、日志里留着旧域名，
+  # 但隧道早已断开时，状态会一直指向死地址 → 边缘 503。直接判死并重建。
+  if [ -n "$url" ]; then
+    local probe
+    probe=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 8 \
+            "$url/readyz" 2>/dev/null || echo 000)
+    if [ "$probe" != "200" ]; then
+      log "隧道 URL 已失活（readyz=$probe），重建：$url"
+      url=""
+    fi
+  fi
   # 进程已存在但本次日志没留 URL（外部拉起、日志被清、隧道重连）：
   # 否则会永远返回空 → 主循环写 switching/url空 → 边缘 503。杀掉重建。
   if [ -z "$url" ]; then
