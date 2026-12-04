@@ -37,7 +37,9 @@ jobs:
       - name: 复用本地大模型缓存（换 VM 免重下）
         uses: actions/cache@v4
         with:
-          path: /home/runner/ollama-models
+          path: |
+            /home/runner/ollama-models
+            /home/runner/.ollama/models
           key: ollama-qwen3-8b-v1-${{ runner.os }}
           restore-keys: |
             ollama-
