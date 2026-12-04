@@ -22,7 +22,8 @@ OLLAMA_LOG=/tmp/ollama_serve.log
 PULL_LOG=/tmp/openclaw_pull.log
 BOOT_LOG=/tmp/openclaw_boot.log
 PERSIST=/tmp/persist_oc.py
-LOCK=/tmp/openclaw_boot.lock
+# 锁按 VM run_id 隔离：换机后 /tmp 里的旧锁或残留 fd 不会再让新守护误判「已有在跑」直接退出
+LOCK="/tmp/openclaw_boot_${RUN_ID}.lock"
 A=(-H "Authorization: Bearer ${GH_TOKEN:-}" -H "Accept: application/vnd.github.raw")
 BASE="https://api.github.com/repos/$REPO/contents"
 export OLLAMA_MODELS="$MODELS_DIR"
