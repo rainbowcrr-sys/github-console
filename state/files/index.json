@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261204T162332Z",
+  "updated_at": "20261204T162452Z",
   "count": 400,
   "files": [
     {
@@ -32,7 +32,7 @@
     },
     {
       "name": "home/runner/autostart/openclaw-boot.sh",
-      "size": 31055
+      "size": 31175
     },
     {
       "name": "opt/volume-initializer/initialize-volume.sh",
