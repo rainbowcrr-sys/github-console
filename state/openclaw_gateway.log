@@ -174,3 +174,4 @@
 2026-12-03T23:56:46.443+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15913 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=9.0 projectionQueryMs=n/a->n/a limited=false
 2026-12-04T00:11:46.557+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15913 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=7.9 projectionQueryMs=n/a->n/a limited=false
 [state/agent-db] agent database clean-close receipt: written; agent=main
+2026-12-04T00:26:46.683+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15913 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=8.7 projectionQueryMs=n/a->n/a limited=false
