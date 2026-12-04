@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-03T23:26:50Z",
+  "at": "2026-12-04T10:23:30Z",
   "steps": [
     {
       "name": "upload_openclaw-edge",
@@ -19,7 +19,8 @@
       "name": "route_openclaw.rainbowcrrsys.de5.net",
       "http": 200,
       "success": true,
-      "errors": []
+      "errors": [],
+      "note": "已存在"
     },
     {
       "name": "dns_openclaw.rainbowcrrsys.de5.net",
@@ -45,14 +46,14 @@
     }
   ],
   "zone_id": "a982eb1e2711eac5e01dbad248abaf9e",
-  "script_bytes": 5021,
+  "script_bytes": 5802,
   "placeholders_left": 0,
   "uploaded": true,
   "public": {
     "no_auth_http": 401,
     "no_auth_body": "需要账号口令 ",
-    "with_auth_http": 403,
-    "with_auth_body": "{\"error\":{\"message\":\"Proxy client attribution is required. Configure gateway.trustedProxies narrowly and make the proxy overwrite or safely rebuild forwarded client headers.\",\"type\":\"proxy_attribution"
+    "with_auth_http": 200,
+    "with_auth_body": "<!DOCTYPE html><html data-openclaw-control-ui-base-path=\"\" data-openclaw-terminal-enabled=\"true\" data-openclaw-control-ui-build-id=\"2026.12.2-release-8c9b2cb02e"
   },
-  "ok": false
+  "ok": true
 }
