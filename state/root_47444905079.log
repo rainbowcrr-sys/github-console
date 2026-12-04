@@ -1,1 +1,54 @@
 === ROOT 2026-12-04T23:23:18Z run=47444905079 ===
+## 1) 为什么 boot 守护没跑
+  autostart 目录:
+    total 40
+    drwxr-xr-x  2 runner runner  4096 Dec  4 23:14 .
+    drwxr-x--- 21 runner runner  4096 Dec  4 23:21 ..
+    -rwxr-xr-x  1 runner runner 31359 Dec  4 23:16 openclaw-boot.sh
+  restore.sh 里 openclaw 相关行:
+  oc_boot 日志尾:
+    ==> /tmp/oc_boot_restore.log <==
+    已有 openclaw_boot 在跑，退出
+    
+    ==> /tmp/openclaw_boot.log <==
+    [oc 2026-12-04T23:16:02Z] boot start run=local model=qwen3:8b ctx=32768
+    [oc 2026-12-04T23:16:03Z] 安装 Ollama
+    [oc 2026-12-04T23:16:43Z] Ollama 安装完成
+    [oc 2026-12-04T23:16:43Z] 拉起 ollama serve
+    [oc 2026-12-04T23:16:50Z] 拉起 ollama-proxy :11435（强制 think:false）
+    [oc 2026-12-04T23:16:50Z] 拉取模型 qwen3:8b（缓存未命中时会自动下载）
+    [oc 2026-12-04T23:16:50Z] 安装/切换 OpenClaw CLI 到 2026.9.37（当前 未安装，Node v24.22.3）
+    [oc 2026-12-04T23:17:20Z] OpenClaw CLI 2026.9.37 就绪
+    legacy built: js=41425142B css=1315736B layer_left=0
+## 2) 网关为什么起不来
+  config validate:
+    Config valid: /var/lib/openclaw/state/openclaw.json
+  直接前台试跑 8 秒看报错:
+    Another gateway (pid 20462) already owns this state directory; refusing to run automatic startup migrations or report the gateway ready. Stop it with "openclaw gateway stop" (or select a different OPENCLAW_STATE_DIR), then retry startup.
+## 3) 拉起 boot.sh 守护（仓库最新版）
+  脚本字节=31359
+[1] 20826
+  boot守护=0
+0
+  boot日志:
+    已有 openclaw_boot 在跑，退出
+## 4) 强制打开 bot 频道
+  enabled=true
+## 5) 等 boot 自己把网关拉起来（最多 90 秒）
+  1x5s readyz=200
+## 6) 结果
+  openclaw-gateway=1
+  ollama serve=1
+  ollama-proxy.mjs=1
+  oc_boot.sh|openclaw-boot.sh=0
+0
+  11434=200 11435=200 18789=200
+  WS:
+    {"0":"{\"subsystem\":\"gateway\"}","1":"spawn broker ready pid=30898","_meta":{"runtime":"node","runtimeVersion":"24.22.3","hostname":"runnervm5g69j","date":"2026-12-04T12:20:36.747Z","logLevelId":3,"logLevelName":"INFO","name":"{\"subsystem\":\"gateway\"}","parentNames":["openclaw"]},"time":"2026-12-04T12:20:36.747+00:00","hostname":"runnervm5g69j","message":"spawn broker ready pid=30898"}
+    [90m2026-12-04T23:21:44.107+00:00[39m [36m[gateway][39m [36mspawn broker ready pid=20619[39m
+    [90m2026-12-04T23:21:54.303+00:00[39m [36m[gateway][39m [36mready[39m
+    [90m2026-12-04T23:21:56.250+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] auth success: connectId=a4dd90d169824c2aa63404a59cbb9db3[39m
+    [90m2026-12-04T23:21:56.257+00:00[39m [32m[yuanbao][39m [36m[yuanbao:2.18.3][ws] [default] WS ready: connectId=a4dd90d169824c2aa63404a59cbb9db3 ✅[39m
+  /k=200
+  /guide=200
+=== R_DONE ===
