@@ -1,11 +1,12 @@
   zone_id = a982eb1e2711eac5e01dbad248abaf9e
-  上传脚本 9832 B，残留占位符 0
+  上传脚本 9623 B，残留占位符 0
   [upload_openclaw-edge      ] HTTP 200 success=True 
   [bind_openclaw.rainbowcrrsys.de5.net] HTTP 405 success=False ['Method not allowed for this authentication scheme']
   workers/domains 被拒，回退 zone route + DNS
   [route_openclaw.rainbowcrrsys.de5.net] HTTP 200 success=True 
   [dns_openclaw.rainbowcrrsys.de5.net] HTTP 200 success=True 
   等边缘生效并实测私有链接…
-  第 1 次 -> 无Cookie 404 / 私有链接 200(原版 True,种Cookie True,None True) / 根域原版 True / full 200 / 资源无Cookie 200 / legacy 200,200(41416407B) / 巡检 True
+  第 1 次 -> 无Cookie 404 / 原版 True / 资源 200 / legacy 200,200 / 巡检 True(404) / XFO去除 True / frame True
+  第 2 次 -> 无Cookie 404 / 原版 True / 资源 200 / legacy 200,200 / 巡检 True(200) / XFO去除 True / frame True
   结果入库 OK
   OPENCLAW_DEPLOY_DONE ok=True
