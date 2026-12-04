@@ -89,3 +89,88 @@
 [gateway] startup phase: gateway.server-start-import 284.0ms total=11131.3ms start=10847.3ms rssMb=802.7 heapUsedMb=230.5 workers=8 workerHeapSamples=7/8 workerHeapMb=293.5 workerHeapSource=cached
 2026-12-04T10:14:17.011+00:00 [gateway] startup phase: process.bootstrap 11138.2ms total=11138.2ms rssMb=802.8 heapUsedMb=236.8 workers=8 workerHeapSamples=7/8 workerHeapMb=293.5 workerHeapSource=cached
 2026-12-04T10:14:17.016+00:00 [gateway] startup phase: state.schema-preflight starting total=11142.6ms
+2026-12-04T10:14:17.692+00:00 [gateway] startup phase: state.schema-preflight 676.6ms total=11819.2ms rssMb=792.7 heapUsedMb=194.7 workers=8 workerHeapSamples=7/8 workerHeapMb=293.5 workerHeapSource=cached
+2026-12-04T10:14:18.065+00:00 [gateway] auto-enabled plugins for this runtime without writing config:
+- ollama/qwen3:8b model configured, enabled automatically.
+2026-12-04T10:14:18.069+00:00 [gateway] startup phase: config.auth starting total=12195.7ms
+2026-12-04T10:14:18.129+00:00 [gateway] startup phase: config.auth 61.0ms total=12256.6ms rssMb=801.5 heapUsedMb=225.7 workers=8 workerHeapSamples=7/8 workerHeapMb=293.5 workerHeapSource=cached
+2026-12-04T10:14:18.155+00:00 [gateway] startup phase: state.desktop-approval-admission starting total=12282.4ms
+2026-12-04T10:14:18.203+00:00 [gateway] startup phase: state.desktop-approval-admission 47.6ms total=12330.1ms rssMb=815.2 heapUsedMb=212.9 workers=8 workerHeapSamples=7/8 workerHeapMb=293.5 workerHeapSource=cached
+2026-12-04T10:14:18.203+00:00 [gateway] startup phase: sessions.admission starting total=12330.6ms
+2026-12-04T10:14:18.482+00:00 [gateway] startup phase: sessions.admission 278.7ms total=12609.3ms rssMb=875.1 heapUsedMb=231.2 workers=9 workerHeapSamples=7/9 workerHeapMb=293.5 workerHeapSource=cached
+2026-12-04T10:14:18.912+00:00 [gateway] starting HTTP server...
+2026-12-04T10:14:19.196+00:00 [health-monitor] started (interval: 300s, startup-grace: 60s, channel-connect-grace: 120s)
+2026-12-04T10:14:19.522+00:00 [gateway] startup phase: http.bound 0.0ms total=13649.0ms rssMb=963.6 heapUsedMb=242.1 workers=10 workerHeapSamples=8/10 workerHeapMb=328.2 workerHeapSource=cached
+2026-12-04T10:14:19.522+00:00 [gateway] startup phase: runtime.early starting total=13649.9ms
+2026-12-04T10:14:19.529+00:00 [gateway] startup phase: runtime.early.discovery starting total=13656.9ms
+2026-12-04T10:14:19.535+00:00 [gateway] startup phase: runtime.early.discovery 5.7ms total=13662.7ms rssMb=963.8 heapUsedMb=248.3 workers=10 workerHeapSamples=8/10 workerHeapMb=328.2 workerHeapSource=cached
+2026-12-04T10:14:19.535+00:00 [gateway] startup phase: runtime.early.lazy-runtime-imports starting total=13663.1ms
+2026-12-04T10:14:19.537+00:00 [gateway] startup phase: runtime.early.lazy-runtime-imports 1.8ms total=13664.8ms rssMb=963.9 heapUsedMb=250.2 workers=10 workerHeapSamples=8/10 workerHeapMb=328.2 workerHeapSource=cached
+2026-12-04T10:14:19.538+00:00 [gateway] startup phase: runtime.early.skills-listener starting total=13665.8ms
+2026-12-04T10:14:19.543+00:00 [gateway] startup phase: runtime.early.skills-listener 4.9ms total=13670.7ms rssMb=963.9 heapUsedMb=252.8 workers=10 workerHeapSamples=8/10 workerHeapMb=328.2 workerHeapSource=cached
+2026-12-04T10:14:19.544+00:00 [gateway] startup phase: runtime.early 21.2ms total=13671.1ms rssMb=963.9 heapUsedMb=252.8 workers=10 workerHeapSamples=8/10 workerHeapMb=328.2 workerHeapSource=cached
+2026-12-04T10:14:20.109+00:00 [gateway] startup phase: post-attach.system-ca starting total=14237.0ms
+2026-12-04T10:14:20.110+00:00 [gateway] startup phase: post-attach.system-ca 0.4ms total=14237.4ms rssMb=1044.8 heapUsedMb=260.9 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:20.115+00:00 [gateway] startup phase: plugins.runtime-post-bind starting total=14242.1ms
+2026-12-04T10:14:21.132+00:00 [gateway] startup trace: plugins.gateway-load.plugin.memory-core configValidationMs=2.5 artifactPreparationMs=0.3 loadMs=790.8 modulePreparationMs=773.3 loadFailedCount=0.0 registerMs=2.3 loadAndRegisterMs=793.2 registerFailedCount=0.0 workersStarted=1 workerScripts=plugin-generation-preparation.worker.js:1
+2026-12-04T10:14:21.285+00:00 [gateway] startup phase: plugins.runtime-post-bind 1169.8ms total=15411.9ms rssMb=1077.2 heapUsedMb=264.5 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.285+00:00 [gateway] startup phase: plugins.runtime-attach starting total=15412.6ms
+2026-12-04T10:14:21.294+00:00 [gateway] startup phase: plugins.runtime-attach 8.4ms total=15421.1ms rssMb=1077.4 heapUsedMb=269.4 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.304+00:00 [gateway] agent model: ollama/qwen3:8b (thinking=off, fast=off)
+2026-12-04T10:14:21.304+00:00 [gateway] http server listening (16 plugins: anthropic, browser, canvas, cua-computer, deep-research, device-pair, file-transfer, geolocation, github, linux-node, memory-core, ollama, openai, skill-workshop, talk-voice, xai; 5.5s)
+2026-12-04T10:14:21.304+00:00 [gateway] log file: /var/lib/openclaw/state/logs/openclaw-2026-12-04.log
+2026-12-04T10:14:21.304+00:00 [gateway] Older local CLI/SDK versions can bypass Gateway state mutation routing. Use matching CLI/SDK and Gateway versions; direct state writes from another process while this Gateway owns state are unsupported.
+2026-12-04T10:14:21.307+00:00 [gateway] startup phase: sidecars.worker-environments starting total=15434.3ms
+2026-12-04T10:14:21.313+00:00 [gateway] startup phase: sidecars.worker-environments.github-ready starting total=15441.1ms
+2026-12-04T10:14:21.314+00:00 [gateway] startup phase: sidecars.worker-environments.github-ready 0.3ms total=15441.4ms rssMb=1077.6 heapUsedMb=277.1 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.314+00:00 [gateway] startup phase: sidecars.worker-environments.workspaces starting total=15441.8ms
+2026-12-04T10:14:21.318+00:00 [gateway] native runtime: {"pid":20627,"platform":"linux","arch":"x64","node":"24.22.3","v8":"13.6.233.17-node.63","uv":"1.52.1","openssl":"3.5.9","sqlite":"3.54.1","sqliteClose":{"explicitSqliteCloseReleasesNativeResources":true,"decided":true,"reason":"Node runtime"}}
+2026-12-04T10:14:21.320+00:00 [gateway] worker startup state: {"workerCount":11,"sqliteReaderMetrics":[{"operation":"sessions.session-exact-entries","count":1,"readBytes":57344},{"operation":"plugins.metadata.read","count":2,"readBytes":643072},{"operation":"gatewayOwnerLease.read","count":3,"readBytes":0},{"operation":"machineState.read","count":2,"readBytes":0},{"operation":"gatewayBoot.lastShutdown","count":1,"readBytes":0},{"operation":"agentDatabaseDeletion.snapshot","count":2,"readBytes":0},{"operation":"workerEnvironments.snapshot","count":1,"readBytes":0},{"operation":"acpSessions.list","count":1,"readBytes":0},{"operation":"subagents.restore","count":1,"readBytes":0},{"operation":"devicePairing.list","count":2,"readBytes":0},{"operation":"mentions.snapshot","count":1,"readBytes":0},{"operation":"sandboxPersistentExec.list","count":1,"readBytes":0},{"operation":"sandboxRegistry.browsers","count":1,"readBytes":0},{"operation":"userProfiles.catalog","count":1,"readBytes":0},{"operation":"sessionGroups.snapshot","count":1,"readBytes":0},{"operation":"agentDatabaseRegistry.read","count":1,"readBytes":0},{"operation":"userGitHubConnections.list","count":1,"readBytes":0},{"operation":"plugins.deferredMigrations.read","count":2,"readBytes":0},{"operation":"hooks.internal.installs","count":1,"readBytes":0},{"operation":"preparedPoolPresence.read","count":1,"readBytes":0},{"operation":"agentDeletionJournal.status","count":0,"readBytes":0},{"operation":"cron.store","count":1,"readBytes":0},{"operation":"sandboxRegistry.list","count":1,"readBytes":0}],"postgresBridgeCount":0,"postgresPoolSelfRootCount":0,"workerLifecycle":[{"script":"worker-native-lifecycle.worker.js","started":1,"retired":[]},{"script":"openclaw-state-read.worker.js","started":3,"retired":[{"reason":"closed","count":1}]},{"script":"gateway-state-owner-heartbeat.worker.js","started":3,"retired":[{"reason":"exit","count":2}]},{"script":"session-transcript.worker.js","started":2,"retired":[{"reason":"rotation","count":1}]},{"script":"sqlite-store.worker.js","started":2,"retired":[{"reason":"exit","count":1}]},{"script":"plugin-model-catalog-read.worker.js","started":1,"retired":[]},{"script":"logger-file.worker.js","started":1,"retired":[]},{"script":"client-credential.worker.js","started":2,"retired":[{"reason":"closed","count":1}]},{"script":"openclaw-state-lease-heartbeat.worker.js","started":1,"retired":[]},{"script":"other","started":1,"retired":[]},{"script":"plugin-generation-preparation.worker.js","started":1,"retired":[{"reason":"closed","count":1}]}],"workerTaskMetrics":[{"workerClass":"other","script":"openclaw-state-read.worker.js","tasksCompleted":0,"heapUsedHighWaterBytes":24214568,"gc":[]},{"workerClass":"other","script":"session-transcript.worker.js","tasksCompleted":0,"heapUsedHighWaterBytes":16221192,"gc":[]},{"workerClass":"writer","script":"sqlite-store.worker.js","heapUsedHighWaterBytes":27716568,"gc":[]},{"workerClass":"other","script":"plugin-model-catalog-read.worker.js","tasksCompleted":0,"heapUsedHighWaterBytes":29295672,"gc":[]},{"workerClass":"writer","script":"logger-file.worker.js","tasksCompleted":0,"heapUsedHighWaterBytes":16299304,"gc":[]},{"workerClass":"singleton","script":"client-credential.worker.js","tasksCompleted":0,"heapUsedHighWaterBytes":29587504,"gc":[]},{"workerClass":"other","script":"plugin-generation-preparation.worker.js","tasksCompleted":0,"heapUsedHighWaterBytes":28978560,"gc":[]}],"compute":{"limit":3,"active":0,"waitingPools":0,"pendingTasks":0,"pendingBytes":0}}
+2026-12-04T10:14:21.408+00:00 [gateway] startup phase: sidecars.worker-environments.workspaces 94.0ms total=15535.8ms rssMb=1078.6 heapUsedMb=289.4 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.410+00:00 [gateway] startup phase: sidecars.worker-environments.active starting total=15537.3ms
+2026-12-04T10:14:21.412+00:00 [gateway] startup phase: sidecars.worker-environments 105.7ms total=15540.0ms rssMb=1078.6 heapUsedMb=289.7 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.413+00:00 [gateway] starting channels and sidecars...
+2026-12-04T10:14:21.413+00:00 [gateway] startup phase: sidecars.internal-hooks starting total=15541.1ms
+2026-12-04T10:14:21.415+00:00 [gateway] startup phase: sidecars.model-runtime starting total=15542.2ms
+2026-12-04T10:14:21.447+00:00 [gateway] startup phase: sidecars.internal-hooks 33.0ms total=15574.1ms rssMb=1079.0 heapUsedMb=310.8 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.465+00:00 [gateway] startup phase: sidecars.worker-environments.active 55.7ms total=15592.9ms rssMb=1078.8 heapUsedMb=265.3 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.472+00:00 [gateway] startup phase: sidecars.worker-environments.publications starting total=15600.0ms
+2026-12-04T10:14:21.505+00:00 [gateway] startup phase: sidecars.worker-environments.publications 32.5ms total=15632.5ms rssMb=1079.0 heapUsedMb=266.0 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.606+00:00 [gateway] startup phase: sidecars.model-runtime 191.0ms total=15733.1ms rssMb=1080.9 heapUsedMb=279.4 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.606+00:00 [gateway] startup phase: sidecars.chat-metadata starting total=15734.0ms
+2026-12-04T10:14:21.607+00:00 [state/agent-admission] agent database reads ready while writable inspection continues
+2026-12-04T10:14:21.611+00:00 [gateway] startup phase: sidecars.chat-metadata 4.2ms total=15738.2ms rssMb=1080.9 heapUsedMb=282.5 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.612+00:00 [gateway] startup phase: sidecars.plugin-services starting total=15739.2ms
+2026-12-04T10:14:21.614+00:00 [gateway] startup phase: sidecars.channels starting total=15741.5ms
+2026-12-04T10:14:21.619+00:00 [gateway] startup phase: sidecars.channels 5.4ms total=15746.8ms rssMb=1080.9 heapUsedMb=287.0 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.782+00:00 [gateway] startup phase: sidecars.plugin-services 170.4ms total=15909.6ms rssMb=1084.5 heapUsedMb=290.6 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:21.785+00:00 [gateway] startup outcomes: internal-hooks=skipped (not-configured); internal-startup-hook=skipped (no-handlers-loaded); gateway-start-hooks=scheduled; gmail-watcher=skipped (hooks-disabled); gmail-model=skipped (not-configured)
+2026-12-04T10:14:21.788+00:00 [gateway] startup phase: runtime.worker-pool-metrics starting total=15916.0ms
+2026-12-04T10:14:21.796+00:00 [gateway] startup phase: runtime.worker-pool-metrics 7.4ms total=15923.4ms rssMb=1084.6 heapUsedMb=299.9 workers=11 workerHeapSamples=9/11 workerHeapMb=349.5 workerHeapSource=cached
+2026-12-04T10:14:22.200+00:00 [gateway] Agent main resume deferred: agent database unavailable (agent-database-inspection-pending)
+2026-12-04T10:14:22.948+00:00 [cron/maintenance] Session registry maintenance skipped reason="session child inventory incomplete" retryAtMs=1796379322943 lastSuccessAtMs=null
+[state/agent-db] agent database stale lease: owner-pid-dead; previous release not observed
+[state/agent-db] agent database integrity gate for main: reason=no-proof, mode=deferred, outcome=pending, elapsedMs=34
+2026-12-04T10:14:23.608+00:00 [cron/maintenance] Session registry maintenance skipped reason="session child inventory incomplete" retryAtMs=1796379323607 lastSuccessAtMs=null
+2026-12-04T10:14:24.005+00:00 [gateway] previous Gateway run ended unexpectedly: cause unknown, last heartbeat after 2h32m, version 2026.12.2 (8c9b2cb)
+[state/agent-db] agent database clean-close receipt: active-leases; agent=main; blockingLeaseId=eab5a960-a3c5-44ba-aaf8-018b5fb2c663; ownerPid=20627
+[state/agent-db] agent database clean-close receipt: verification-missing; agent=main
+2026-12-04T10:14:25.953+00:00 [state/agent-admission] agent database recovered after background inspection and preparation
+2026-12-04T10:14:25.956+00:00 [restart-resume] startup restart resume: []
+2026-12-04T10:14:26.182+00:00 [health] Managed worktree cleanup completed: removed 0; deleted 0 orphans; retired 0 orphan records; pruned 0 snapshots; scratch (24 h): removed 0 entries / 0 bytes, skipped-live 0, deferred 0; eligible 0; deferred 0; failed 0; protected 0; limits satisfied.
+2026-12-04T10:14:26.914+00:00 [state/agent-admission] agent database background integrity verification complete
+2026-12-04T10:14:26.918+00:00 [cron/maintenance] Session registry maintenance completed
+2026-12-04T10:14:27.255+00:00 [gateway] session: transcript facts backfill discovered 0 active session(s)
+2026-12-04T10:14:27.415+00:00 [gateway] remote model catalog applied
+2026-12-04T10:14:28.561+00:00 [gateway] database page-cache residency: database=state scope=file-sample resident=100.0% readBytes=15608 diskBytes=0 payloadBytes=0 payloadMessages=0 elapsedMs=8.4 projectionQueryMs=n/a->n/a limited=false
+2026-12-04T10:14:29.541+00:00 [gateway] startup phase: post-ready.startup-maintenance starting total=23668.3ms
+2026-12-04T10:14:29.542+00:00 [gateway] startup phase: startup.maintenance.plugin-registry starting total=23669.2ms
+2026-12-04T10:14:29.542+00:00 [gateway] startup phase: startup.maintenance.channels starting total=23669.5ms
+2026-12-04T10:14:29.542+00:00 [gateway] startup phase: startup.maintenance.sessions starting total=23670.1ms
+2026-12-04T10:14:29.545+00:00 [gateway] startup phase: startup.maintenance.pairing starting total=23672.8ms
+2026-12-04T10:14:29.547+00:00 [gateway] startup phase: startup.maintenance.plugin-registry 5.2ms total=23674.4ms rssMb=1919.4 heapUsedMb=353.9 workers=21 workerHeapSamples=18/21 workerHeapMb=817.9 workerHeapSource=cached
+2026-12-04T10:14:29.550+00:00 [gateway] startup phase: startup.maintenance.sessions 7.1ms total=23677.1ms rssMb=1919.4 heapUsedMb=354.5 workers=21 workerHeapSamples=18/21 workerHeapMb=817.9 workerHeapSource=cached
+2026-12-04T10:14:29.551+00:00 [gateway] startup phase: startup.maintenance.channels 9.2ms total=23678.7ms rssMb=1919.4 heapUsedMb=354.7 workers=21 workerHeapSamples=18/21 workerHeapMb=817.9 workerHeapSource=cached
+2026-12-04T10:14:29.552+00:00 [gateway] startup phase: startup.maintenance.pairing 6.8ms total=23679.6ms rssMb=1919.4 heapUsedMb=354.8 workers=21 workerHeapSamples=18/21 workerHeapMb=817.9 workerHeapSource=cached
+2026-12-04T10:14:29.554+00:00 [gateway] startup phase: post-ready.startup-maintenance 13.5ms total=23681.8ms rssMb=1919.4 heapUsedMb=355.0 workers=21 workerHeapSamples=18/21 workerHeapMb=817.9 workerHeapSource=cached
+2026-12-04T10:14:54.043+00:00 [state/lease] Waiting for plugin lifecycle lease core:plugin-lifecycle/global held by plugins.lifecycle.lease:62003ab0-cd55-442f-bcdd-f97d9ccb4ae3; current lease expires at 2026-12-04T10:19:53.373Z.
