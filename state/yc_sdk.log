@@ -1,0 +1,105 @@
+=== YC-SDK 2026-12-04T11:36:03Z ===
+-- runtime openclaw exports 里 plugin-sdk 相关 --
+  count 370
+    ./plugin-sdk/core -> {'types': './dist/plugin-sdk/core.d.ts', 'default': './dist/plugin-sdk/core.js'}
+    ./plugin-sdk/collection-input-runtime -> {'default': './dist/plugin-sdk/collection-input-runtime.js'}
+    ./plugin-sdk/code-mode-executor-runtime -> {'types': './dist/plugin-sdk/code-mode-executor-runtime.d.ts', 'default': './dist/plugin-s
+    ./plugin-sdk/control-ui-link-reader -> {'types': './dist/plugin-sdk/control-ui-link-reader.d.ts', 'default': './dist/plugin-sdk/c
+    ./plugin-sdk/provider-setup -> {'default': './dist/plugin-sdk/provider-setup.js'}
+    ./plugin-sdk/sandbox -> {'default': './dist/plugin-sdk/sandbox.js'}
+    ./plugin-sdk/routing -> {'types': './dist/plugin-sdk/routing.d.ts', 'default': './dist/plugin-sdk/routing.js'}
+    ./plugin-sdk/runtime -> {'types': './dist/plugin-sdk/runtime.d.ts', 'default': './dist/plugin-sdk/runtime.js'}
+    ./plugin-sdk/health -> {'types': './dist/plugin-sdk/health.d.ts', 'default': './dist/plugin-sdk/health.js'}
+    ./plugin-sdk/doctor-repair-runtime -> {'default': './dist/plugin-sdk/doctor-repair-runtime.js'}
+    ./plugin-sdk/model-ref-parse -> {'default': './dist/plugin-sdk/model-ref-parse.js'}
+    ./plugin-sdk/model-catalog-pricing -> {'default': './dist/plugin-sdk/model-catalog-pricing.js'}
+    ./plugin-sdk/outbound-echo-runtime -> {'default': './dist/plugin-sdk/outbound-echo-runtime.js'}
+    ./plugin-sdk/secret-provider-alias -> {'default': './dist/plugin-sdk/secret-provider-alias.js'}
+    ./plugin-sdk/session-store-paths -> {'default': './dist/plugin-sdk/session-store-paths.js'}
+    ./plugin-sdk/plugin-state-store-runtime -> {'default': './dist/plugin-sdk/plugin-state-store-runtime.js'}
+    ./plugin-sdk/runtime-doctor -> {'default': './dist/plugin-sdk/runtime-doctor.js'}
+    ./plugin-sdk/runtime-doctor-migrations -> {'default': './dist/plugin-sdk/runtime-doctor-migrations.js'}
+    ./plugin-sdk/runtime-env -> {'types': './dist/plugin-sdk/runtime-env.d.ts', 'default': './dist/plugin-sdk/runtime-env.
+    ./plugin-sdk/runtime-profile -> {'types': './dist/plugin-sdk/runtime-profile.d.ts', 'default': './dist/plugin-sdk/runtime-
+    ./plugin-sdk/resource-profile -> {'types': './dist/plugin-sdk/resource-profile.d.ts', 'default': './dist/plugin-sdk/resourc
+    ./plugin-sdk/proxy-capture -> {'types': './dist/plugin-sdk/proxy-capture.d.ts', 'default': './dist/plugin-sdk/proxy-capt
+    ./plugin-sdk/setup -> {'types': './dist/plugin-sdk/setup.d.ts', 'default': './dist/plugin-sdk/setup.js'}
+    ./plugin-sdk/setup-runtime -> {'types': './dist/plugin-sdk/setup-runtime.d.ts', 'default': './dist/plugin-sdk/setup-runt
+    ./plugin-sdk/channel-setup -> {'types': './dist/plugin-sdk/channel-setup.d.ts', 'default': './dist/plugin-sdk/channel-se
+    ./plugin-sdk/channel-streaming-config -> {'types': './dist/plugin-sdk/channel-streaming-config.d.ts', 'default': './dist/plugin-sdk
+    ./plugin-sdk/setup-tools -> {'types': './dist/plugin-sdk/setup-tools.d.ts', 'default': './dist/plugin-sdk/setup-tools.
+    ./plugin-sdk/archive -> {'types': './dist/plugin-sdk/archive.d.ts', 'default': './dist/plugin-sdk/archive.js'}
+    ./plugin-sdk/blob-runtime -> {'default': './dist/plugin-sdk/blob-runtime.js'}
+    ./plugin-sdk/root-walk -> {'types': './dist/plugin-sdk/root-walk.d.ts', 'default': './dist/plugin-sdk/root-walk.js'}
+    ./plugin-sdk/secret-file -> {'types': './dist/plugin-sdk/secret-file.d.ts', 'default': './dist/plugin-sdk/secret-file.
+    ./plugin-sdk/approval-auth-runtime -> {'types': './dist/plugin-sdk/approval-auth-runtime.d.ts', 'default': './dist/plugin-sdk/ap
+    ./plugin-sdk/approval-client-runtime -> {'types': './dist/plugin-sdk/approval-client-runtime.d.ts', 'default': './dist/plugin-sdk/
+    ./plugin-sdk/approval-delivery-runtime -> {'types': './dist/plugin-sdk/approval-delivery-runtime.d.ts', 'default': './dist/plugin-sd
+    ./plugin-sdk/approval-gateway-runtime -> {'types': './dist/plugin-sdk/approval-gateway-runtime.d.ts', 'default': './dist/plugin-sdk
+    ./plugin-sdk/approval-reference-runtime -> {'default': './dist/plugin-sdk/approval-reference-runtime.js'}
+    ./plugin-sdk/approval-handler-adapter-runtime -> {'types': './dist/plugin-sdk/approval-handler-adapter-runtime.d.ts', 'default': './dist/pl
+    ./plugin-sdk/approval-handler-runtime -> {'types': './dist/plugin-sdk/approval-handler-runtime.d.ts', 'default': './dist/plugin-sdk
+    ./plugin-sdk/channel-runtime-context -> {'types': './dist/plugin-sdk/channel-runtime-context.d.ts', 'default': './dist/plugin-sdk/
+    ./plugin-sdk/approval-native-runtime -> {'types': './dist/plugin-sdk/approval-native-runtime.d.ts', 'default': './dist/plugin-sdk/
+    ./plugin-sdk/approval-reaction-runtime -> {'default': './dist/plugin-sdk/approval-reaction-runtime.js'}
+    ./plugin-sdk/approval-reply-runtime -> {'types': './dist/plugin-sdk/approval-reply-runtime.d.ts', 'default': './dist/plugin-sdk/a
+    ./plugin-sdk/approval-runtime -> {'types': './dist/plugin-sdk/approval-runtime.d.ts', 'default': './dist/plugin-sdk/approva
+    ./plugin-sdk/question-gateway-runtime -> {'types': './dist/plugin-sdk/question-gateway-runtime.d.ts', 'default': './dist/plugin-sdk
+    ./plugin-sdk/config-contracts -> {'types': './dist/plugin-sdk/config-contracts.d.ts', 'default': './dist/plugin-sdk/config-
+    ./plugin-sdk/plugin-config-runtime -> {'types': './dist/plugin-sdk/plugin-config-runtime.d.ts', 'default': './dist/plugin-sdk/pl
+    ./plugin-sdk/config-mutation -> {'types': './dist/plugin-sdk/config-mutation.d.ts', 'default': './dist/plugin-sdk/config-m
+    ./plugin-sdk/cron-store-runtime -> {'default': './dist/plugin-sdk/cron-store-runtime.js'}
+    ./plugin-sdk/cron-tool-defaults -> {'types': './dist/plugin-sdk/cron-tool-defaults.d.ts', 'default': './dist/plugin-sdk/cron-
+    ./plugin-sdk/json-schema-runtime -> {'default': './dist/plugin-sdk/json-schema-runtime.js'}
+    ./plugin-sdk/json-schema-validator -> {'types': './dist/plugin-sdk/json-schema-validator.d.ts', 'default': './dist/plugin-sdk/js
+    ./plugin-sdk/json-unsafe-integers -> {'default': './dist/plugin-sdk/json-unsafe-integers.js'}
+    ./plugin-sdk/reply-runtime -> {'types': './dist/plugin-sdk/reply-runtime.d.ts', 'default': './dist/plugin-sdk/reply-runt
+    ./plugin-sdk/reply-dispatch-runtime -> {'types': './dist/plugin-sdk/reply-dispatch-runtime.d.ts', 'default': './dist/plugin-sdk/r
+    ./plugin-sdk/reply-reference -> {'default': './dist/plugin-sdk/reply-reference.js'}
+    ./plugin-sdk/reply-chunking -> {'types': './dist/plugin-sdk/reply-chunking.d.ts', 'default': './dist/plugin-sdk/reply-chu
+    ./plugin-sdk/reply-payload -> {'types': './dist/plugin-sdk/reply-payload.d.ts', 'default': './dist/plugin-sdk/reply-payl
+    ./plugin-sdk/agent-lifecycle -> {'types': './dist/plugin-sdk/agent-lifecycle.d.ts', 'default': './dist/plugin-sdk/agent-li
+    ./plugin-sdk/agent-media-payload -> {'types': './dist/plugin-sdk/agent-media-payload.d.ts', 'default': './dist/plugin-sdk/agen
+    ./plugin-sdk/inbound-reply-dispatch -> {'types': './dist/plugin-sdk/inbound-reply-dispatch.d.ts', 'default': './dist/plugin-sdk/i
+  all_exports_head ['.', './plugin-sdk/core', './plugin-sdk/collection-input-runtime', './plugin-sdk/code-mode-executor-runtime', './plugin-sdk/control-ui-link-reader', './plugin-sdk/provider-setup', './plugin-sdk/sandbox', './plugin-sdk/routing', './plugin-sdk/runtime', './plugin-sdk/health', './plugin-sdk/doctor-repair-runtime', './plugin-sdk/model-ref-parse', './plugin-sdk/model-catalog-pricing', './plugin-sdk/outbound-echo-runtime', './plugin-sdk/secret-provider-alias', './plugin-sdk/session-store-paths', './plugin-sdk/plugin-state-store-runtime', './plugin-sdk/runtime-doctor', './plugin-sdk/runtime-doctor-migrations', './plugin-sdk/runtime-env']
+-- 已装插件的 import 路径集合 --
+openclaw/plugin-sdk/account-helpers
+openclaw/plugin-sdk/account-id
+openclaw/plugin-sdk/agent-harness-runtime
+openclaw/plugin-sdk/channel-config-helpers
+openclaw/plugin-sdk/channel-core
+openclaw/plugin-sdk/channel-entry-contract
+openclaw/plugin-sdk/channel-inbound
+openclaw/plugin-sdk/channel-plugin-common
+openclaw/plugin-sdk/channel-reply-pipeline
+openclaw/plugin-sdk/channel-setup
+openclaw/plugin-sdk/command-auth
+openclaw/plugin-sdk/config-runtime
+openclaw/plugin-sdk/core
+openclaw/plugin-sdk/diagnostic-runtime
+openclaw/plugin-sdk/reply-history
+openclaw/plugin-sdk/reply-payload
+openclaw/plugin-sdk/reply-runtime
+openclaw/plugin-sdk/run-command
+openclaw/plugin-sdk/runtime-store
+openclaw/plugin-sdk/setup
+openclaw/plugin-sdk/status-helpers
+openclaw/plugin-sdk/temp-path
+-- runtime 里有没有 command-auth 文件 --
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/extensions/device-pair/pair-command-auth.js
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/command-auth-BgiGQ6nY.mjs
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/command-auth-CFXO5TmD.mjs
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/command-auth-native-KnZNROvB.mjs
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/model-native-command-auth-Cx4HZInV.mjs
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/update-command-authority-9882Fazk.mjs
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/plugin-sdk/command-auth-native.d.ts
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/plugin-sdk/command-auth-native.js
+-- 候选版本 import 路径 --
+  2.18.2 : openclaw/plugin-sdk/account-helpers openclaw/plugin-sdk/account-id openclaw/plugin-sdk/agent-harness-runtime openclaw/plugin-sdk/channel-config-helpers openclaw/plugin-sdk/channel-core openclaw/plugin-sdk/channel-entry-contract openclaw/plugin-sdk/channel-inbo
+  2.18.3 : openclaw/plugin-sdk/account-helpers openclaw/plugin-sdk/account-id openclaw/plugin-sdk/agent-harness-runtime openclaw/plugin-sdk/channel-config-helpers openclaw/plugin-sdk/channel-core openclaw/plugin-sdk/channel-entry-contract openclaw/plugin-sdk/channel-inbo
+  2.18.4-beta.405f2287 : openclaw/plugin-sdk/account-helpers openclaw/plugin-sdk/account-id openclaw/plugin-sdk/agent-harness-runtime openclaw/plugin-sdk/channel-config-helpers openclaw/plugin-sdk/channel-core openclaw/plugin-sdk/channel-entry-contract openclaw/plugin-sdk/channel-inbo
+  2.18.4-beta.4983f1fb : openclaw/plugin-sdk/account-helpers openclaw/plugin-sdk/account-id openclaw/plugin-sdk/agent-harness-runtime openclaw/plugin-sdk/channel-config-helpers openclaw/plugin-sdk/channel-core openclaw/plugin-sdk/channel-entry-contract openclaw/plugin-sdk/channel-inbo
+  2.18.4-beta.68e22216 : openclaw/plugin-sdk/account-helpers openclaw/plugin-sdk/account-id openclaw/plugin-sdk/agent-harness-runtime openclaw/plugin-sdk/channel-config-helpers openclaw/plugin-sdk/channel-core openclaw/plugin-sdk/channel-entry-contract openclaw/plugin-sdk/channel-inbo
+  2.18.4-beta.94cbd98b : openclaw/plugin-sdk/account-helpers openclaw/plugin-sdk/account-id openclaw/plugin-sdk/agent-harness-runtime openclaw/plugin-sdk/channel-config-helpers openclaw/plugin-sdk/channel-core openclaw/plugin-sdk/channel-entry-contract openclaw/plugin-sdk/channel-inbo
+  3.0.1-beta.fc13eaa5 : openclaw/plugin-sdk/account-helpers openclaw/plugin-sdk/account-id openclaw/plugin-sdk/channel-config-helpers openclaw/plugin-sdk/channel-contract openclaw/plugin-sdk/channel-core openclaw/plugin-sdk/channel-entry-contract openclaw/plugin-sdk/channel-inbound o
+=== YC_SDK_DONE ===
