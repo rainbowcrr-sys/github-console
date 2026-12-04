@@ -1,0 +1,48 @@
+=== YC-PRE 2026-12-04T11:28:33Z ===
+-- openclaw config file --
+/home/runner/.openclaw/openclaw.json
+  CFG=/home/runner/.openclaw/openclaw.json
+-- CFG 展开后是否存在 --
+-- ~/.openclaw 目录 --
+-- 配置关键字段（不打印口令值）--
+  ERR [Errno 2] No such file or directory: '/home/runner/.openclaw/openclaw.json'
+-- 网关进程 --
+  20233 runner   bash /tmp/openclaw_boot.sh
+  20921 runner   node /home/runner/.openclaw-cli/bin/openclaw gateway --port 18789
+  20998 runner   /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/infra/directory-watch-host.worker.js 20921
+  21067 runner   /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/process/spawn-broker/worker.js
+  21138 runner   /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/process/spawn-broker/worker.js
+-- systemd 服务 --
+  ollama.service                                        loaded active running Ollama Service
+-- autostart --
+-- 保险箱 dirs（VM 上的脚本）--
+/tmp/data_vault.py:31:VAULT_DIRS = [
+/tmp/data_vault.py-32-    '/var/www/community-data',
+/tmp/data_vault.py-33-    '/etc/letsencrypt',
+/tmp/data_vault.py-34-    '/etc/nginx/ssl',
+/tmp/data_vault.py-35-    '/opt/1panel/data/ssl',
+/tmp/data_vault.py-36-    '/opt/1panel/ssl',
+/tmp/data_vault.py-37-    '/opt/1panel/data/acme',
+/tmp/data_vault.py-38-    '/etc/ssl/1panel',
+/tmp/data_vault.py-39-    '/var/lib/openclaw/state',   # OpenClaw 会话/记忆/配置/凭据，只以密文进仓库
+/tmp/data_vault.py-40-]
+/tmp/data_vault.py-41-
+/tmp/data_vault.py-42-H = {'Authorization': 'Bearer ' + TOKEN,
+/tmp/data_vault.py-43-     'Accept': 'application/vnd.github+json',
+--
+/tmp/data_vault.py:90:    """把 VAULT_DIRS 打成确定性 tar.gz → 加密 → 写 data.bin/data.mac/meta.json。"""
+/tmp/data_vault.py-91-    key = load_key()
+/tmp/data_vault.py-92-    if not key:
+/tmp/data_vault.py-93-        print('vault: NO KEY —— 跳过本次加密（明文目录已被 autosave 排除，不会泄露）', flush=True)
+/tmp/data_vault.py-94-        return False
+/tmp/data_vault.py:95:    dirs = [d for d in VAULT_DIRS if os.path.isdir(d)]
+/tmp/data_vault.py-96-    rels = [d.lstrip('/') for d in dirs]
+/tmp/data_vault.py-97-    os.makedirs(outdir, exist_ok=True)
+/tmp/data_vault.py-98-    tgz = os.path.join(outdir, '_plain.tar.gz')
+/tmp/data_vault.py-99-    kf = os.path.join(outdir, '_key')
+/tmp/data_vault.py-100-    with open(kf, 'w') as f:
+-- 出站连通性 --
+  https://bot.yuanbao.tencent.com               200
+  https://registry.npmjs.org                    200
+  https://mirrors.cloud.tencent.com             616
+=== YC_PRE_DONE ===
