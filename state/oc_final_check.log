@@ -1,0 +1,6 @@
+=== FINAL-CHECK 2026-12-04T11:22:47Z ===
+  http=200
+  compat=1  misleading_btn=0  old_warning=0
+  chat={"ok":true,"reply":"好","model":"qwen3:8b","ctx":2048}
+{"ok":true}
+=== FINAL_CHECK_DONE ===
