@@ -1,4 +1,4 @@
-=== YC-PRE 2026-12-04T11:28:33Z ===
+=== YC-PRE 2026-12-04T11:28:34Z ===
 -- openclaw config file --
 /home/runner/.openclaw/openclaw.json
   CFG=/home/runner/.openclaw/openclaw.json
@@ -7,11 +7,11 @@
 -- 配置关键字段（不打印口令值）--
   ERR [Errno 2] No such file or directory: '/home/runner/.openclaw/openclaw.json'
 -- 网关进程 --
-  20233 runner   bash /tmp/openclaw_boot.sh
-  20921 runner   node /home/runner/.openclaw-cli/bin/openclaw gateway --port 18789
-  20998 runner   /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/infra/directory-watch-host.worker.js 20921
-  21067 runner   /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/process/spawn-broker/worker.js
-  21138 runner   /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/process/spawn-broker/worker.js
+  19541 runner   bash /tmp/openclaw_boot.sh
+  20356 runner   node /home/runner/.openclaw-cli/bin/openclaw gateway --port 18789
+  20433 runner   /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/infra/directory-watch-host.worker.js 20356
+  20502 runner   /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/process/spawn-broker/worker.js
+  20581 runner   /usr/local/bin/node /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/process/spawn-broker/worker.js
 -- systemd 服务 --
   ollama.service                                        loaded active running Ollama Service
 -- autostart --
