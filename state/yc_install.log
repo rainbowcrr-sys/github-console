@@ -1,11 +1,11 @@
-=== YC-INSTALL 2026-12-04T11:30:41Z run=47324359538 ===
+=== YC-INSTALL 2026-12-04T11:30:43Z run=47315463442 ===
 -- config file（带环境变量）--
 /var/lib/openclaw/state/openclaw.json
 -- 备份原 config（只留内存副本，不落仓库）--
 -- 开始安装（timeout 600s）--
 install_rc=1
 -- 安装日志尾 70 行 --
-Log file: /tmp/yuanbao-openclaw-install-20261204_113042.log
+Log file: /tmp/yuanbao-openclaw-install-20261204_113044.log
 
 [install] 
 [install] 🦞 YuanBao OpenClaw Plugin Installer (npm)
@@ -26,8 +26,8 @@ Plugin "openclaw-plugin-yuanbao" requires plugin API ^1.0.0, but this OpenClaw r
 [install]   npm install failed (exit: 1)
 [install]   falling back to Tencent mirror...
 [install]   downloading: https://registry.npmjs.org/openclaw-plugin-yuanbao/-/openclaw-plugin-yuanbao-2.18.3.tgz
-[install]   installing from local tgz: /tmp/tmp.Vb9o6V1y19/openclaw-plugin-yuanbao-mirror.tgz
-WARNING - Installing plugin from local archive: /tmp/tmp.Vb9o6V1y19/openclaw-plugin-yuanbao-mirror.tgz
+[install]   installing from local tgz: /tmp/tmp.VSmXWCJVXA/openclaw-plugin-yuanbao-mirror.tgz
+WARNING - Installing plugin from local archive: /tmp/tmp.VSmXWCJVXA/openclaw-plugin-yuanbao-mirror.tgz
 This source is outside ClawHub review and trust metadata. Only continue if you trust the publisher, package contents, and install source.
 Install cancelled; rerun with --force after reviewing the source.
 [install] ERROR: 
@@ -42,7 +42,7 @@ Install cancelled; rerun with --force after reviewing the source.
 [install] Report issues or suggestions: 
 [install] https://support.qq.com/product/705132?auto_show_post_popup=1
 [install] 
-[install] Full log saved to: /tmp/yuanbao-openclaw-install-20261204_113042.log
+[install] Full log saved to: /tmp/yuanbao-openclaw-install-20261204_113044.log
 
 -- 插件列表 --
 Plugins (48/79 enabled)
@@ -86,9 +86,9 @@ Source roots:
   in_vault_path=yes
 -- 网关状态 --
   proc=1
-  readyz=503
+  readyz=000
 -- 若网关没起来，用 boot.sh 重新拉 --
-[1] 22825
+[1] 29071
 [1]+  Done                       nohup bash /tmp/openclaw_boot.sh > /tmp/oc_reboot.log 2>&1
   after_reboot readyz=200
 -- 固定域名入口 --
