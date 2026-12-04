@@ -392,5 +392,4 @@ main "$@"
 -- 本地 history 里是否已有那条命令（避免 token 再进仓库）--
   hist_hits=0
 -- 上次日志文件 --
--rw-r--r-- 1 runner runner 550 Dec  4 11:23 /home/runner/work/github-console/github-console/yuanbao-openclaw-install-20261204_112314.log
 === YC_FIX1_DONE ===
