@@ -252,6 +252,11 @@ def main():
         xfo_gone = not (hk.get('X-Frame-Options') or hk.get('x-frame-options'))
         frame_ok = "frame-ancestors 'none'" not in csp_val
         inline_script_gone = 'setTimeout(function(){if(!ready())' not in (bk or '')
+        # 官方 mount-fallback 默认 hidden 是纯白屏根因：必须已去掉
+        fb = re.search(r'<section[^>]*id="openclaw-mount-fallback"[^>]*>', bk or '', re.S)
+        fallback_visible = bool(fb) and not re.search(r'\bhidden\b', fb.group(0))
+        noscript_ok = ('2026-12-04-noscript-ok' in (bk or '')
+                       and 'openclaw-mount-fallback-active' in (bk or ''))
 
         pub = {'no_cookie_http': c0, 'no_cookie_body': b0[:120].replace('\n', ' '),
                'key_http': ck, 'set_cookie_ok': (COOKIE + '=' in setck),
@@ -268,16 +273,19 @@ def main():
                'guard_js_http': lg,
                'guard_in_html': ('openclaw-guard.js' in (bk or '')),
                'no_inline_guard': inline_script_gone,
+               'fallback_visible': fallback_visible, 'noscript_ok': noscript_ok,
                'xfo_gone': xfo_gone, 'frame_ancestors_ok': frame_ok}
         print('  第 %d 次 -> 无Cookie %s / 原版 %s / 资源 %s / legacy %s,%s / '
-              '巡检 %s(%s) / XFO去除 %s / frame %s'
+              '巡检 %s(%s) / fallback可见 %s / noscript %s / XFO去除 %s / frame %s'
               % (i + 1, c0, pub['key_is_official'], asset_no_cookie,
-                 lj, lc, pub['guard_in_html'], lg, xfo_gone, frame_ok), flush=True)
+                 lj, lc, pub['guard_in_html'], lg, fallback_visible,
+                 noscript_ok, xfo_gone, frame_ok), flush=True)
         if (c0 == 404 and pub['key_is_official'] and pub['set_cookie_ok']
                 and pub['samesite_none'] and pub['root_is_official']
                 and cf in (200, 503) and asset_no_cookie == 200
                 and lj == 200 and lc == 200 and lg == 200
                 and pub['guard_in_html'] and pub['no_inline_guard']
+                and fallback_visible and noscript_ok
                 and xfo_gone and frame_ok):
             break
     out['public'] = pub
@@ -293,6 +301,8 @@ def main():
                  and pub.get('guard_js_http') == 200
                  and pub.get('guard_in_html') is True
                  and pub.get('no_inline_guard') is True
+                 and pub.get('fallback_visible') is True
+                 and pub.get('noscript_ok') is True
                  and pub.get('xfo_gone') is True
                  and pub.get('frame_ancestors_ok') is True
                  and pub.get('full_http') in (200, 503))
