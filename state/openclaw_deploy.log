@@ -6,13 +6,6 @@
   [route_openclaw.rainbowcrrsys.de5.net] HTTP 200 success=True 
   [dns_openclaw.rainbowcrrsys.de5.net] HTTP 200 success=True 
   等边缘生效并实测私有链接…
-  第 1 次 -> 无Cookie 404 / 原版 False / 资源 None / legacy 503,503 / 巡检 False(503) / fallback可见 False / noscript False / XFO去除 True / frame True
-  第 2 次 -> 无Cookie 404 / 原版 False / 资源 None / legacy 503,503 / 巡检 False(503) / fallback可见 False / noscript False / XFO去除 True / frame True
-  第 3 次 -> 无Cookie 404 / 原版 False / 资源 None / legacy 503,503 / 巡检 False(503) / fallback可见 False / noscript False / XFO去除 True / frame True
-  第 4 次 -> 无Cookie 404 / 原版 False / 资源 None / legacy 503,503 / 巡检 False(503) / fallback可见 False / noscript False / XFO去除 True / frame True
-  第 5 次 -> 无Cookie 404 / 原版 False / 资源 None / legacy 503,503 / 巡检 False(503) / fallback可见 False / noscript False / XFO去除 True / frame True
-  第 6 次 -> 无Cookie 404 / 原版 False / 资源 None / legacy 503,503 / 巡检 False(503) / fallback可见 False / noscript False / XFO去除 True / frame True
-  第 7 次 -> 无Cookie 404 / 原版 False / 资源 None / legacy 503,503 / 巡检 False(503) / fallback可见 False / noscript False / XFO去除 True / frame True
-  第 8 次 -> 无Cookie 404 / 原版 False / 资源 None / legacy 503,503 / 巡检 False(503) / fallback可见 False / noscript False / XFO去除 True / frame True
+  第 1 次 -> 无Cookie 404 / 原版 True / 资源 200 / legacy 200,200 / 巡检 True(200) / fallback可见 True / noscript True / XFO去除 True / frame True
   结果入库 OK
-  OPENCLAW_DEPLOY_DONE ok=False
+  OPENCLAW_DEPLOY_DONE ok=True
