@@ -7,8 +7,8 @@ declare(strict_types=1);
 @ini_set('max_execution_time', '900');
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
-$S = '/var/lib/openclaw/state';
-$HIS = $S . '/compat_history.jsonl';
+$HIS = '/var/www/community-data/oc_compat_history.jsonl';
+// 这个目录属主 www-data、且在加密保险箱 dirs 里：可写 + 换 VM 原样解回
 $MODEL = 'qwen3:8b';
 $act = $_GET['act'] ?? 'history';
 
