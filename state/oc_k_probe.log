@@ -1,0 +1,20 @@
+=== K-PROBE 2026-12-04T10:49:52Z run=47315463442 ===
+pw_len=9
+-- 无 Cookie 直接开根域 --
+  HTTP 404
+-- 私有 /k 链接 --
+  HTTP 302
+set-cookie: oc_gate=d825f426b0ca…; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax
+  cookie_captured=yes
+-- 带 Cookie 开根域 --
+  HTTP 200
+  body: <!DOCTYPE html><html data-openclaw-control-ui-base-path="" data-openclaw-terminal-enabled="true" data-openclaw-control-ui-build-id="2026.12.2-release-8c9b2cb02e83-2026-12-03T14-13-
+  official_ui=2
+  old_text=0
+-- 数据与服务还在吗 --
+  oc_state_files=27
+  memory=## 换机验证：这条记忆在 2026-12-03 写入，应能跨 VM 保留
+  model=1
+  gw=200
+  site=200
+=== K_PROBE_DONE ===
