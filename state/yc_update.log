@@ -1,4 +1,4 @@
-=== YC-UPDATE 2026-12-04T11:47:10Z run=47324359538 ===
+=== YC-UPDATE 2026-12-04T11:47:10Z run=47315463442 ===
 -- 停网关（释放离线独占）--
   stop_rc=1
 This stops the operator's running gateway service. Use an isolated dev gateway (openclaw gateway run --dev, or --profile <name> with a free port) for testing, or re-run with --force if you really mean it.
@@ -7,15 +7,15 @@ This stops the operator's running gateway service. Use an isolated dev gateway (
   update_rc=1
 Cannot admit plugins.update for openclaw plugins update in state root /var/lib/openclaw/state: This operation requires exclusive offline state ownership. No local mutation was attempted. Inspect openclaw gateway status. This command is offline-only. To run offline, stop the Gateway through its service owner, wait for ownership to release, then rerun this exact command.
 -- 拉起网关 --
-[1] 26330
+[1] 32603
 [1]+  Done                       nohup bash /tmp/openclaw_boot.sh > /tmp/yc_boot4.log 2>&1
   try1 readyz=200
 -- 最近插件错误 --
 /var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"Plugin \"openclaw-plugin-yuanbao\" is not associated with a tracked package install. Package maintenance requires an unambiguous install record and its discovered package owner. Refresh the plugin registry and run openclaw plugins doctor to inspect the install 
-/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"gateway/ws\"}","1":"⇄ res ✗ plugins.install 3445ms errorCode=INVALID_REQUEST errorMessage=Plugin \"openclaw-plugin-yuanbao\" requires plugin API ^1.0.0, but this OpenClaw runtime exposes 2026.12.2. Upgrade OpenClaw or choose an explicit compati
+/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"gateway/ws\"}","1":"⇄ res ✗ plugins.install 3406ms errorCode=INVALID_REQUEST errorMessage=Plugin \"openclaw-plugin-yuanbao\" requires plugin API ^1.0.0, but this OpenClaw runtime exposes 2026.12.2. Upgrade OpenClaw or choose an explicit compati
 /var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"Plugin \"openclaw-plugin-yuanbao\" requires plugin API ^1.0.0, but this OpenClaw runtime exposes 2026.12.2. Upgrade OpenClaw or choose an explicit compatible plugin version.","_meta":{"runtime":"node","runtimeVersion":"24.22.3","hostname":"runnervm5g69j","date"
 /var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"plugins\"}","1":"[plugins] openclaw-plugin-yuanbao failed during register from /var/lib/openclaw/state/extensions/openclaw-plugin-yuanbao/dist/index.js: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-sdk/command-auth (built with O
-/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"gateway/ws\"}","1":"⇄ res ✗ plugins.install 5835ms errorCode=UNAVAILABLE errorMessage=Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-sdk/command
+/var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"{\"subsystem\":\"gateway/ws\"}","1":"⇄ res ✗ plugins.install 7275ms errorCode=UNAVAILABLE errorMessage=Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-sdk/command
 /var/lib/openclaw/state/logs/openclaw-2026-12-04.log:{"0":"Plugin operation failed during activate: plugin load failed: openclaw-plugin-yuanbao: Plugin openclaw-plugin-yuanbao cannot import openclaw/plugin-sdk/command-auth (built with OpenClaw unknown; running core 2026.12.2); run `openclaw plugins update openclaw-plug
 -- plugins doctor --
 -- 入口 --
