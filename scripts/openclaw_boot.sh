@@ -619,10 +619,11 @@ while true; do
   P=$(primary)
   # 只有当前主 VM 连元宝 WS；身份变化时同步一次并重启网关。
   # 注意：primary() 只管 WS 归属，不再决定「要不要写状态」。
-  if [ "$P" != "$LAST_CH_OWNER" ]; then
-    sync_channel_owner "$P"
-    LAST_CH_OWNER="$P"
-  fi
+  # 每轮都按主 VM 身份强制同步一次：换 VM 时保险箱解回的 config 可能把
+  # channels.yuanbao.enabled 带回 true，预热机也连 WS 会触发 4014
+  # instanceid conflict，把主 VM 的 bot 踢下线。只在变化时同步不够。
+  sync_channel_owner "$P"
+  LAST_CH_OWNER="$P"
 
   # 换 VM 自动接管：状态陈旧 / 非 ready / 里面的隧道已死，就由本机直接写
   # 健康状态。以前只认 primary()=1，三源读不到或全员互判「预热机」时谁都
