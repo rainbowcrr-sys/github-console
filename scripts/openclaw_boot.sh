@@ -524,26 +524,73 @@ while true; do
   URL=$(ensure_tunnel)
 
   P=$(primary)
-  # 只有当前主 VM 连元宝 WS；身份变化时同步一次并重启网关
+  # 只有当前主 VM 连元宝 WS；身份变化时同步一次并重启网关。
+  # 注意：primary() 只管 WS 归属，不再决定「要不要写状态」。
   if [ "$P" != "$LAST_CH_OWNER" ]; then
     sync_channel_owner "$P"
     LAST_CH_OWNER="$P"
   fi
-  if [ "$P" = "1" ]; then
+
+  # 换 VM 自动接管：状态陈旧 / 非 ready / 里面的隧道已死，就由本机直接写
+  # 健康状态。以前只认 primary()=1，三源读不到或全员互判「预热机」时谁都
+  # 不写，边缘只能 503 —— 这正是「换 VM 后进程没自动拉起」的真根因。
+  NEED_TAKE=$(python3 - <<'PY' 2>/dev/null || echo 1
+import json, base64, time, datetime, urllib.request, os
+repo = os.environ.get('GITHUB_REPOSITORY', 'rainbowcrr-sys/github-console')
+tok = os.environ.get('GH_TOKEN', '')
+v = int(time.time())
+urls = [
+ 'https://api.github.com/repos/%s/contents/state/openclaw_services.json?ref=main&t=%d' % (repo, v),
+ 'https://raw.githubusercontent.com/%s/main/state/openclaw_services.json?v=%d' % (repo, v),
+ 'https://raw.githubusercontent.com/%s-status/main/openclaw_services.json?v=%d' % (repo, v),
+]
+d = None
+for u in urls:
+    try:
+        h = {'User-Agent': 'oc-take', 'Cache-Control': 'no-cache'}
+        if 'api.github.com' in u and tok:
+            h['Authorization'] = 'Bearer ' + tok
+            h['Accept'] = 'application/vnd.github.raw'
+        x = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=8).read())
+        if isinstance(x, dict) and isinstance(x.get('content'), str):
+            x = json.loads(base64.b64decode(x['content']))
+        if isinstance(x, dict) and 'status' in x:
+            d = x; break
+    except Exception:
+        pass
+if not d:
+    print('1'); raise SystemExit
+age = 999999
+try:
+    ts = datetime.datetime.strptime(d.get('updated_at', ''), '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc)
+    age = (datetime.datetime.now(datetime.timezone.utc) - ts).total_seconds()
+except Exception:
+    pass
+ok = False
+if d.get('url'):
+    try:
+        ok = urllib.request.urlopen(d['url'].rstrip('/') + '/readyz', timeout=6).status == 200
+    except Exception:
+        ok = False
+print('1' if (d.get('status') != 'ready' or not ok or age > 360) else '0')
+PY
+)
+
+  if [ "$P" = "1" ] || [ "$NEED_TAKE" = "1" ]; then
     : > /tmp/oc_was_primary
     if [ -n "$URL" ] && [ "$GW_OK" = "1" ] && [ "$MODEL_OK" = "1" ]; then
       ST=ready
     else
       ST=switching
     fi
-    SIG="$ST|$URL|$MODEL_OK|$GW_OK"
-    if [ "$SIG" != "$LAST_STATE" ] || [ $((ROUND % 10)) -eq 0 ]; then
+    SIG="$ST|$URL|$MODEL_OK|$GW_OK|$NEED_TAKE"
+    if [ "$SIG" != "$LAST_STATE" ] || [ $((ROUND % 10)) -eq 0 ] || [ "$NEED_TAKE" = "1" ]; then
       write_state "$ST" "$URL" "$MODEL_OK"
-      log "写状态 status=$ST url=${URL:-空} model=$MODEL_OK gw=$GW_OK"
+      log "写状态 status=$ST url=${URL:-空} model=$MODEL_OK gw=$GW_OK take=$NEED_TAKE"
       LAST_STATE="$SIG"
     fi
   else
-    log "本机为预热/旧机，不写状态（等主站切到本台）"
+    log "状态健康由其它 VM 服务，本机待命（不抢写）"
   fi
 
   if [ $((ROUND % 10)) -eq 1 ]; then
