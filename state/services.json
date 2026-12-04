@@ -1,13 +1,13 @@
 {
   "status": "ready",
-  "site": "https://savannah-pressure-mega-finest.trycloudflare.com",
-  "io": "https://widespread-organ-podcast-bookmarks.trycloudflare.com",
+  "site": "https://town-glasgow-clerk-fleet.trycloudflare.com",
+  "io": "https://locations-tray-mime-according.trycloudflare.com",
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796383370168,
+  "version": 1796383458703,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-04T10:30:08Z",
+  "updated_at": "2026-12-04T11:24:18Z",
   "ssh": {
     "host": "wnykq-20-106-23-243.run.pinggy-free.link",
     "port": 33491,
