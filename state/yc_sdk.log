@@ -87,13 +87,13 @@ openclaw/plugin-sdk/status-helpers
 openclaw/plugin-sdk/temp-path
 -- runtime 里有没有 command-auth 文件 --
 /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/extensions/device-pair/pair-command-auth.js
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/plugin-sdk/command-auth-native.d.ts
+/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/plugin-sdk/command-auth-native.js
 /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/command-auth-BgiGQ6nY.mjs
 /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/command-auth-CFXO5TmD.mjs
 /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/command-auth-native-KnZNROvB.mjs
 /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/model-native-command-auth-Cx4HZInV.mjs
 /home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/update-command-authority-9882Fazk.mjs
-/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/plugin-sdk/command-auth-native.d.ts
-/home/runner/.openclaw-cli/lib/node_modules/openclaw/dist/plugin-sdk/command-auth-native.js
 -- 候选版本 import 路径 --
   2.18.2 : openclaw/plugin-sdk/account-helpers openclaw/plugin-sdk/account-id openclaw/plugin-sdk/agent-harness-runtime openclaw/plugin-sdk/channel-config-helpers openclaw/plugin-sdk/channel-core openclaw/plugin-sdk/channel-entry-contract openclaw/plugin-sdk/channel-inbo
   2.18.3 : openclaw/plugin-sdk/account-helpers openclaw/plugin-sdk/account-id openclaw/plugin-sdk/agent-harness-runtime openclaw/plugin-sdk/channel-config-helpers openclaw/plugin-sdk/channel-core openclaw/plugin-sdk/channel-entry-contract openclaw/plugin-sdk/channel-inbo
