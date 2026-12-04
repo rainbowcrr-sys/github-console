@@ -1,5 +1,6 @@
-[oc 2026-12-04T12:20:24Z] boot start run=47327301161 model=qwen3:8b ctx=32768
-[oc 2026-12-04T12:20:25Z] 安装/切换 OpenClaw CLI 到 2026.9.37（当前 2026.12.2，Node v24.22.3）
-[oc 2026-12-04T12:20:36Z] OpenClaw CLI 2026.9.37 就绪
-[oc 2026-12-04T12:20:36Z] 拉起 OpenClaw Gateway（readyz=000000）
-[oc 2026-12-04T12:20:43Z] 写状态 status=switching url=https://latin-forecast-yarn-bill.trycloudflare.com model=1 gw=0
+[oc 2026-12-04T12:20:31Z] boot start run=47324359538 model=qwen3:8b ctx=32768
+[oc 2026-12-04T12:20:32Z] 安装/切换 OpenClaw CLI 到 2026.9.37（当前 2026.12.2，Node v24.22.3）
+[oc 2026-12-04T12:20:38Z] 写状态 status=switching url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=0
+[oc 2026-12-04T12:20:49Z] OpenClaw CLI 2026.9.37 就绪
+[oc 2026-12-04T12:20:49Z] 拉起 OpenClaw Gateway（readyz=000000）
+[oc 2026-12-04T12:20:56Z] 写状态 status=switching url=https://narrative-nursery-epson-netscape.trycloudflare.com model=1 gw=0
