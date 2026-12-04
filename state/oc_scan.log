@@ -1,0 +1,85 @@
+=== OC-SCAN 2026-12-04T12:15:50Z ===
+  stable 2026.8+ count 46
+  2026.8.1         sdk=3/3 node=>=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0
+  2026.8.2         sdk=3/3 node=>=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0
+  2026.8.33        sdk=3/3 node=>=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0
+  2026.8.34        sdk=3/3 node=>=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0
+  2026.8.35        sdk=3/3 node=>=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0
+  2026.9.1         sdk=3/3 node=>=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0
+  2026.9.2         sdk=3/3 node=>=22.22.3 <23 || >=24.15.0 <25 || >=25.9.0
+  2026.9.3         sdk=3/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.9.4         sdk=3/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.9.5         sdk=3/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.9.6         sdk=3/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.9.7         sdk=3/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.9.8         sdk=3/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.9.9         sdk=3/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.9.33        sdk=3/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.9.34        sdk=3/3 node=>=24.22.1 <25 || >=26.12.1
+  2026.9.35        sdk=3/3 node=>=24.22.1 <25 || >=26.12.1
+  2026.9.36        sdk=3/3 node=>=24.22.1 <25 || >=26.12.1
+  2026.9.37        sdk=3/3 node=>=24.22.1 <25 || >=26.12.1
+  2026.10.1        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.10.2        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.10.3        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.10.4        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.10.5        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.10.6        sdk=0/3 node=>=24.22.1 <25 || >=26.12.1
+  2026.10.7        sdk=0/3 node=>=24.22.1 <25 || >=26.12.1
+  2026.10.8        sdk=0/3 node=>=24.22.1 <25 || >=26.12.1
+  2026.10.9        sdk=0/3 node=>=24.22.1 <25 || >=26.12.1
+  2026.10.10       sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.10.33       sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.10.34       sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.1        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.2        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.3        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.4        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.5        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.6        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.7        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.8        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.9        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.10       sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.11       sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.12       sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.11.13       sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.12.1        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  2026.12.2        sdk=0/3 node=>=24.16.0 <25 || >=26.1.0
+  === LAST COMPATIBLE === ('2026.9.37', '>=24.22.1 <25 || >=26.12.1')
+  TARGET=2026.9.37
+-- 下载 2026.9.37 tarball 验证符号与浏览器检测 --
+  url=https://registry.npmjs.org/openclaw/-/openclaw-2026.9.37.tgz
+  bytes=114442913
+  version=2026.9.37
+-- 三个 SDK 命名导出 --
+  command-auth               listChatCommandsForConfig resolveControlCommandGate 
+  channel-reply-pipeline     createChannelReplyPipeline 
+  config-runtime             
+-- Control UI 浏览器检测关键字 --
+/tmp/ocscan/x/package/dist/relay-server-CYo9iLS-.mjs
+/tmp/ocscan/x/package/dist/control-ui/assets/rfb-EZqnmn5l.js
+/tmp/ocscan/x/package/dist/control-ui/assets/control-ui-core-D5aUcmfA.js
+/tmp/ocscan/x/package/dist/control-ui/assets/control-ui-boot-shared-CGiGKZVU.js
+/tmp/ocscan/x/package/dist/control-ui/assets/control-ui-foundation-Cl3tD5X6.js
+/tmp/ocscan/x/package/dist/control-ui/assets/en-settings-Fe0pchmi.js
+/tmp/ocscan/x/package/dist/extensions/browser/skills/browser-automation/SKILL.md
+/tmp/ocscan/x/package/dist/chrome-DYIlFJxX.mjs
+/tmp/ocscan/x/package/dist/worker/sqlite-store.worker.mjs
+/tmp/ocscan/x/package/dist/worker/worker.mjs
+/tmp/ocscan/x/package/dist/registry-BOohJITk.mjs
+  hits=0
+-- Control UI 入口文件 --
+/tmp/ocscan/x/package/dist/draft-stream-controls-DsxovMMn.mjs
+/tmp/ocscan/x/package/dist/control-ui-links-DdMMLWz6.mjs
+/tmp/ocscan/x/package/dist/browser-control-state-DoECJmUb.mjs
+/tmp/ocscan/x/package/dist/update-control-plane-sentinel-DjI41U9a.mjs
+/tmp/ocscan/x/package/dist/subagent-control.runtime.js
+/tmp/ocscan/x/package/dist/control-ui-public-session-token-CUI8nfRV.mjs
+/tmp/ocscan/x/package/dist/control-ui-link-base-DWOk9vAB.mjs
+/tmp/ocscan/x/package/dist/browser-control-auth-CrGWo95F.mjs
+/tmp/ocscan/x/package/dist/agent-run-control.runtime.js
+/tmp/ocscan/x/package/dist/code-mode-control-tools-BY0lAjk6.mjs
+/tmp/ocscan/x/package/dist/control-ui-session-prs-N7ukw7HQ.mjs
+/tmp/ocscan/x/package/dist/control-ui-public-session-render-BPNPPHnD.mjs
+=== OC_SCAN_DONE ===
