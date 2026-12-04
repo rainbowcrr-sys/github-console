@@ -79,23 +79,40 @@ function ollama_chat(string $prompt, array $hist, string $ollama, string $model,
 
 $hist = load_hist($HIST);
 $notice = '';
+$BG_PROMPT = '';   // 非空 = 本次请求结束后后台生成
+$LOCK = $DATA_DIR . '/oc_chat.lock';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $act = (string)($_POST['act'] ?? 'send');
     if ($act === 'clear') {
         save_hist($HIST, []);
+        @unlink($LOCK);
         $hist = [];
         // 不重定向：保持私有链接里的口令参数，后续提交不依赖 Cookie
     } else {
         $msg = trim((string)($_POST['msg'] ?? ''));
-        if ($msg !== '') {
+        if ($msg !== '' && !is_file($LOCK)) {
+            @file_put_contents($LOCK, (string)time(), LOCK_EX);
             $hist[] = ['role' => 'user', 'content' => mb_substr($msg, 0, 8000), 'at' => gmdate('H:i')];
-            $reply = ollama_chat($msg, $hist, $OLLAMA, $MODEL, $CTX);
-            $hist[] = ['role' => 'assistant', 'content' => $reply, 'at' => gmdate('H:i')];
+            // 先放一条占位，立刻把页面还给用户；模型回复由后台进程补上。
+            $hist[] = ['role' => 'assistant', 'content' => '', 'pending' => 1, 'at' => gmdate('H:i')];
             save_hist($HIST, $hist);
-            $notice = '已生成回复';
+            $BG_PROMPT = $msg;
+            $notice = '正在生成';
         }
     }
+}
+
+// pending 时让页面自己刷新（HTML meta，不需要 JavaScript）；生成完就不刷了。
+$pending = false;
+foreach ($hist as $r) { if (!empty($r['pending'])) { $pending = true; break; } }
+// 卡死兜底：锁超过 10 分钟就清掉，避免永远卡在「正在生成」
+if ($pending && is_file($LOCK) && (time() - (int)@file_get_contents($LOCK)) > 600) {
+    @unlink($LOCK);
+    foreach ($hist as &$r) { if (!empty($r['pending'])) { $r['content'] = '生成超时，请重新发送。'; unset($r['pending']); } }
+    unset($r);
+    save_hist($HIST, $hist);
+    $pending = false;
 }
 
 $gw_ok   = probe($GW . '/readyz', 3);
@@ -114,6 +131,7 @@ header('X-Content-Type-Options: nosniff');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<?php if ($pending): ?><meta http-equiv="refresh" content="6"><?php endif; ?>
 <title>OpenClaw Control</title>
 <style>
 :root{
@@ -242,7 +260,7 @@ a:hover{text-decoration:underline}
         <div class="avatar"><?= $r['role'] === 'user' ? '你' : 'AI' ?></div>
         <div style="min-width:0;flex:1">
           <div class="meta"><span><?= $r['role'] === 'user' ? '你' : 'OpenClaw' ?></span><span><?= h((string)($r['at'] ?? '')) ?></span></div>
-          <div class="bubble"><?= h((string)$r['content']) ?></div>
+          <div class="bubble"><?= !empty($r['pending']) ? '正在生成…页面会自动刷新，别关闭。' : h((string)$r['content']) ?></div>
         </div>
       </div>
 <?php endforeach; ?>
@@ -265,3 +283,34 @@ a:hover{text-decoration:underline}
 </div>
 </body>
 </html>
+<?php
+// 先把完整响应交给浏览器，再在后台慢慢调本地模型写回历史。
+// 这样表单提交永远秒回，不会因为 CPU 推理几分钟被边缘判成超时 503。
+if ($BG_PROMPT !== '') {
+    @ignore_user_abort(true);
+    @set_time_limit(0);
+    if (function_exists('fastcgi_finish_request')) {
+        @fastcgi_finish_request();
+    } else {
+        @ob_end_flush(); @flush();
+    }
+    $rows = load_hist($HIST);
+    $ctx = [];
+    foreach ($rows as $r) {
+        if (!empty($r['pending'])) continue;
+        $ctx[] = $r;
+    }
+    // 最后一条正是本次写入的 user，ollama_chat() 会自己追加，先去掉避免重复
+    if ($ctx) array_pop($ctx);
+    $reply = ollama_chat($BG_PROMPT, $ctx, $OLLAMA, $MODEL, $CTX);
+    $out = [];
+    foreach ($rows as $r) {
+        if (!empty($r['pending'])) {
+            $out[] = ['role' => 'assistant', 'content' => $reply, 'at' => gmdate('H:i')];
+        } else {
+            $out[] = $r;
+        }
+    }
+    save_hist($HIST, $out);
+    @unlink($LOCK);
+}
