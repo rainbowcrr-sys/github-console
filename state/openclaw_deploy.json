@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-04T15:31:20Z",
+  "at": "2026-12-04T15:37:49Z",
   "steps": [
     {
       "name": "upload_openclaw-edge",
@@ -57,12 +57,12 @@
     "key_http": 200,
     "set_cookie_ok": true,
     "samesite_none": true,
-    "key_is_ui": false,
-    "root_is_ui": false,
+    "key_is_ui": true,
+    "root_is_ui": true,
     "full_http": 200,
     "full_is_official": true,
     "no_compat_page": true,
-    "self_contained": false,
+    "self_contained": true,
     "zero_external": true,
     "asset_path": "/assets/index-ST8aIxf9.js",
     "asset_no_cookie": 200,
@@ -74,5 +74,5 @@
     "xfo_gone": true,
     "frame_ancestors_ok": true
   },
-  "ok": false
+  "ok": true
 }
