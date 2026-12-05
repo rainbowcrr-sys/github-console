@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261205T005455Z",
+  "updated_at": "20261205T010704Z",
   "count": 400,
   "files": [
     {
@@ -384,7 +384,7 @@
     },
     {
       "name": "var/www/html/guide/index.html",
-      "size": 53388
+      "size": 45949
     },
     {
       "name": "var/www/html/index.html",
@@ -648,7 +648,7 @@
     },
     {
       "name": "var/www/openref/dist/guide/index.html",
-      "size": 53388
+      "size": 45949
     },
     {
       "name": "var/www/openref/dist/privacy/index.html",
@@ -708,7 +708,7 @@
     },
     {
       "name": "var/www/openref/src/content/pages/使用教程/index.md",
-      "size": 34239
+      "size": 29050
     },
     {
       "name": "var/www/openref/src/content/pages/隐私/index.md",
