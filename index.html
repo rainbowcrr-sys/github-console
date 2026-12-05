@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>terminal · github-console</title>
+<title>ubuntu</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:#080b0e;overflow:hidden}
@@ -102,10 +102,28 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
 #copypath:focus{border-color:#58a6ff}
 .msg{color:#3fb950;font-size:11px;min-height:1.4em;margin-top:8px;word-break:break-all}
 .msg.bad{color:#ff7b72}
+
+/* ===== 纯 Ubuntu 终端：只留终端本身，说明/状态/提示全部不显示 ===== */
+html,body{background:#300a24!important;color:#eeeeec!important;
+  font-family:"Ubuntu Mono","DejaVu Sans Mono",Menlo,Consolas,monospace!important}
+#bar{background:#2c0922!important;border-bottom:1px solid #5c2a4d!important;
+  color:#d5c4d1!important;padding:5px 10px!important}
+#bar b,#repo,#eta,#title,#svc,#auto,#sshline,#sys,#hint{display:none!important}
+#screen{background:#300a24!important;color:#eeeeec!important;padding:12px 14px!important}
+.l{color:#eeeeec!important;padding:0!important}
+.raw{color:#eeeeec!important}
+#quick{background:#2c0922!important;padding:6px 10px 0!important}
+#dock{background:#2c0922!important;border-top:1px solid #5c2a4d!important}
+#ps{color:#8ae234!important}
+#cmd{color:#eeeeec!important;caret-color:#8ae234!important}
+#send{background:#4e9a06!important}
+#rl,.k,.pb,.btn{background:#3d1233!important;border-color:#6b3a5c!important;color:#d5c4d1!important}
+#kb,#pane{background:#2c0922!important;border-color:#6b3a5c!important}
+.tiny,.lbl,#kbhead span,#panehead span,#pane,#bs,#bp,#rl{display:none!important}
 </style>
 </head>
 <body>
-<div id="bar"><span class="dot" id="dot"></span><b id="title">terminal</b><span id="repo"></span><span id="eta"></span><button class="pb" id="bs" title="会话管理：新建 / 删除 Actions">⧉ 会话</button><button class="pb" id="bp" title="数据持久化">⇪ 持久化</button><button id="rl" title="强制重载最新版">↻</button></div>
+<div id="bar"><span class="dot" id="dot"></span><b id="title">terminal</b><span id="repo"></span><span id="eta"></span><button class="pb" id="bs" title="会话管理：新建 / 删除 Actions">⧉</button><button class="pb" id="bp" title="数据持久化">⇪</button><button id="rl" title="强制重载最新版">↻</button></div>
 <div id="svc"><span class="tag" id="svctag">● 服务已就绪</span><span id="svcurl"></span><span id="svcauth"></span><span id="svctime"></span><span id="svcsnap"></span></div>
 <div id="auto"><span class="tag">● 全自动保护中</span><span id="autoInfo">正在读取…</span><span id="autoTime"></span></div>
 <div id="sshline"><span class="tag">⌘ 真 SSH</span><span id="sshtxt"></span></div>
@@ -120,18 +138,18 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
   <button class="k" data-k="down">↓</button>
   <button class="k" data-k="tab">TAB</button>
   <button class="k" data-k="esc">ESC</button>
-  <button class="k" id="toggle">▲ 全键盘</button>
+  <button class="k" id="toggle">⌨</button>
 </div>
-<div id="hint" >CTRL 按一下选中、再按一下取消；选中后点 C = Ctrl+C 停掉当前脚本</div>
-<div id="dock"><span id="ps">$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入命令 / 回答脚本提问…"><button id="send">发送 ↵</button></div>
+<div id="hint"></div>
+<div id="dock"><span id="ps">$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=""><button id="send">↵</button></div>
 
 <div id="kb">
-  <div id="kbhead"><span>⌨ 全键盘 · 拖这行可移动 · 修饰键点一下选中、再点取消</span><button id="kbclose">收起 ▼</button></div>
+  <div id="kbhead"><span>⌨</span><button id="kbclose">✕</button></div>
   <div id="kbrows"></div>
 </div>
 
 <div id="pane">
-  <div id="panehead"><span>⚙ 控制台 · 拖这行可移动</span><button id="paneclose">收起 ▼</button></div>
+  <div id="panehead"><span>⚙</span><button id="paneclose">✕</button></div>
   <div id="panetabs">
     <button class="pt on" data-t="sess">会话 Actions</button>
     <button class="pt" data-t="persist">数据持久化</button>
@@ -144,7 +162,7 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
       </div>
       <div class="sec">
         <label class="opt"><input type="checkbox" id="inherit" checked> 新建时继承上一个会话的数据</label>
-        <div class="tiny">关 = 只清空终端历史 / 输入 / 命令产物等运行态；<b>自动保护的快照和文件永远保留</b>，新会话会自动解回。</div>
+        <div class="tiny"></div>
         <div style="margin-top:9px"><button class="btn primary" id="newrun">➕ 新建会话</button><button class="btn" id="refresh">刷新列表</button></div>
       </div>
       <div id="sessmsg" class="msg"></div>
@@ -152,7 +170,7 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
     <div class="tabpane" id="tab-persist" style="display:none">
       <div class="sec">
         <label class="opt"><input type="checkbox" id="autocol" checked> 全自动保护（默认开启，不用管）</label>
-        <div class="tiny">会话后台每轮随机 <b>3~10 分钟</b>扫一遍 VM，有变化就存进仓库；<b>接力后自动解回</b>。写文件、装软件、建网站都会被保住：apt / npm / pip 装的包、项目依赖、自启服务、启动脚本全部自动重放，<b>不需要指定路径或点任何按钮</b>。</div>
+        <div class="tiny"></div>
       </div>
       <div class="sec">
         <div class="lbl">当前保护状态</div>
@@ -161,11 +179,11 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
       <div class="sec">
         <div class="lbl">可直接点开的文件 <button class="btn mini" id="refreshup">刷新</button></div>
         <div id="uplist" class="list">读取中…</div>
-        <div class="tiny">小文本自动镜像成单文件；大文件、数据库都在快照里，接力时自动恢复。</div>
+        <div class="tiny"></div>
       </div>
       <div class="sec">
         <button class="btn" id="donow">⏱ 立即保存一次</button>
-        <div class="tiny">通常完全不用点，这个只是想立刻留个底时才用。</div>
+        <div class="tiny"></div>
       </div>
       <div id="pmsg" class="msg"></div>
     </div>
@@ -173,7 +191,7 @@ body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Lib
 </div>
 
 <script>
-const BUILD='20261202-0520-ssh';
+const BUILD='20261205-ubuntu-ansi';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -206,54 +224,87 @@ try{sysLines=JSON.parse(localStorage.getItem('gh_sys')||'[]');}catch(e){sysLines
 if(localStorage.getItem('gh_sys_ver')!==BUILD){
   sysLines=[];localStorage.setItem('gh_sys','[]');localStorage.setItem('gh_sys_ver',BUILD);
 }
-function say(r,t){
-  String(t).split('\n').forEach(x=>sysLines.push({r,x}));
-  if(sysLines.length>40)sysLines=sysLines.slice(-40);
-  localStorage.setItem('gh_sys',JSON.stringify(sysLines));
-  $('#sys').innerHTML=sysLines.map(o=>`<div class="l ${o.r}">${esc(o.x)}</div>`).join('');
-}
+function say(){}
 $('#sys').innerHTML=sysLines.map(o=>`<div class="l ${o.r}">${esc(o.x)}</div>`).join('');
 
-/* ---------- 终端仿真：把 PTY 原文还原成屏幕 ---------- */
+/* ---------- 终端仿真：真 Ubuntu ANSI 颜色（16 / 256 / RGB） ---------- */
+const C16=['#2e3436','#cc0000','#4e9a06','#c4a000','#3465a4','#75507b','#06989a','#d3d7cf',
+           '#555753','#ef2929','#8ae234','#fce94f','#729fcf','#ad7fa8','#34e2e2','#eeeeec'];
+function cube256(n){
+  if(n<16)return C16[n];
+  if(n<232){const q=[0,95,135,175,215,255],i=n-16;
+    return '#'+[q[Math.floor(i/36)],q[Math.floor((i%36)/6)],q[i%6]]
+      .map(x=>x.toString(16).padStart(2,'0')).join('');}
+  const v=8+(n-232)*10;
+  return '#'+[v,v,v].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function cssOf(st){
+  const fg=st.rev?(st.bg||'#300a24'):st.fg, bg=st.rev?(st.fg||'#eeeeec'):st.bg, o=[];
+  if(fg)o.push('color:'+fg);
+  if(bg)o.push('background:'+bg);
+  if(st.b)o.push('font-weight:700');
+  if(st.d)o.push('opacity:.7');
+  if(st.i)o.push('font-style:italic');
+  if(st.u)o.push('text-decoration:underline');
+  if(st.s)o.push('text-decoration:line-through');
+  return o.join(';');
+}
 function emulate(lines,tail){
-  let rows=[''],r=0,c=0;
-  const putc=ch=>{
-    if(r>=rows.length)rows.push('');
-    const s=rows[r];
-    rows[r]=(s+' '.repeat(Math.max(0,c-s.length))).slice(0,c)+ch+(s.length>c+1?s.slice(c+1):'');
-    c++;
+  let rows=[[]],r=0,c=0;
+  const st={fg:null,bg:null,b:false,d:false,i:false,u:false,s:false,rev:false};
+  const cur=()=>cssOf(st);
+  const putc=ch=>{if(r>=rows.length)rows.push([]);rows[r][c]={ch:ch,s:cur()};c++;};
+  const sgr=p=>{
+    const a=(p||'').split(';').map(x=>x===''?0:(parseInt(x,10)||0));
+    for(let k=0;k<a.length;k++){
+      const v=a[k];
+      if(v===0){st.fg=st.bg=null;st.b=st.d=st.i=st.u=st.s=st.rev=false;}
+      else if(v===1)st.b=true; else if(v===2)st.d=true;
+      else if(v===3)st.i=true; else if(v===4)st.u=true;
+      else if(v===7)st.rev=true; else if(v===9)st.s=true;
+      else if(v===22){st.b=false;st.d=false;} else if(v===23)st.i=false;
+      else if(v===24)st.u=false; else if(v===27)st.rev=false; else if(v===29)st.s=false;
+      else if(v>=30&&v<=37)st.fg=C16[v-30];
+      else if(v>=40&&v<=47)st.bg=C16[v-40];
+      else if(v>=90&&v<=97)st.fg=C16[v-82];
+      else if(v>=100&&v<=107)st.bg=C16[v-92];
+      else if(v===39)st.fg=null; else if(v===49)st.bg=null;
+      else if(v===38||v===48){
+        const isFg=(v===38),mode=a[k+1];
+        if(mode===5&&a[k+2]!==undefined){const col=cube256(a[k+2]);if(isFg)st.fg=col;else st.bg=col;k+=2;}
+        else if(mode===2&&a[k+4]!==undefined){
+          const col='#'+[a[k+2],a[k+3],a[k+4]]
+            .map(x=>Math.max(0,Math.min(255,x)).toString(16).padStart(2,'0')).join('');
+          if(isFg)st.fg=col;else st.bg=col;k+=4;}
+      }
+    }
   };
   const feed=str=>{
     for(let i=0;i<str.length;i++){
       const ch=str[i];
       if(ch==='\r'){c=0;continue;}
-      if(ch==='\n'){r++;if(r>=rows.length)rows.push('');c=0;continue;}
+      if(ch==='\n'){r++;if(r>=rows.length)rows.push([]);c=0;continue;}
       if(ch==='\b'){c=Math.max(0,c-1);continue;}
+      if(ch==='\t'){const n=8-(c%8);for(let j=0;j<n;j++)putc(' ');continue;}
       if(ch==='\x07'){continue;}
       if(ch==='\x1b'){
-        if(str[i+1]===']'){ // OSC
-          i+=2;while(i<str.length&&str[i]!=='\x07'&&str[i]!=='\\')i++;continue;
-        }
+        if(str[i+1]===']'){i+=2;while(i<str.length&&str[i]!=='\x07'&&str[i]!=='\\')i++;continue;}
         if(str[i+1]==='['){
           i+=2;let p='';
-          while(i<str.length&&(/[0-9;?]/.test(str[i]))){p+=str[i];i++;}
-          const f=str[i]||'';const n=parseInt(p,10)||1;
-          if(f==='m'||f==='h'||f==='l'){}
-          else if(f==='K'){rows[r]=(rows[r]||'').slice(0,c);}
-          else if(f==='J'){if(p.includes('2')||p===''||p==='2'){rows=[''];r=0;c=0;}}
-          else if(f==='A'){r=Math.max(0,r-n);c=Math.min(c,(rows[r]||'').length);}
-          else if(f==='B'){r+=n;while(r>=rows.length)rows.push('');}
-          else if(f==='C'){c+=n;}
-          else if(f==='D'){c=Math.max(0,c-n);}
-          else if(f==='G'){c=n-1;}
+          while(i<str.length&&/[0-9;?]/.test(str[i])){p+=str[i];i++;}
+          const f=str[i]||'',n=parseInt(p,10)||1;
+          if(f==='m')sgr(p.replace(/\?/g,''));
+          else if(f==='K'){if(!rows[r])rows[r]=[];rows[r].length=c;}
+          else if(f==='J'){rows=[[]];r=0;c=0;}
+          else if(f==='A')r=Math.max(0,r-n);
+          else if(f==='B'){r+=n;while(r>=rows.length)rows.push([]);}
+          else if(f==='C')c+=n;
+          else if(f==='D')c=Math.max(0,c-n);
+          else if(f==='G')c=n-1;
           else if(f==='H'||f==='f'){r=0;c=0;}
-          else if(f==='~'){
-            if(p==='3'){rows[r]=(rows[r]||'').slice(0,c)+(rows[r]||'').slice(c+1);}
-            else if(p==='5'||p==='6'){}
-          }
+          else if(f==='~'&&p==='3'&&rows[r])rows[r].splice(c,1);
           continue;
         }
-        // 单字符 ESC 序列（Alt+键等）
         i+=1;continue;
       }
       if(ch>=' '&&ch!=='\x7f')putc(ch);
@@ -264,12 +315,22 @@ function emulate(lines,tail){
   while(rows.length>600)rows.shift();
   return rows;
 }
+function rowHtml(row){
+  let out='',cs=null,buf='';
+  for(let i=0;i<row.length;i++){
+    const cell=row[i]||{ch:' ',s:''},ss=cell.s||'';
+    if(ss!==cs){if(buf)out+=cs?'<span style="'+cs+'">'+esc(buf)+'</span>':esc(buf);cs=ss;buf='';}
+    buf+=cell.ch;
+  }
+  if(buf)out+=cs?'<span style="'+cs+'">'+esc(buf)+'</span>':esc(buf);
+  return out||'&nbsp;';
+}
 let lastSig='';
 function renderTerm(lines,tail){
   const sig=lines.length+'|'+(lines[lines.length-1]||'')+'|'+tail;
   if(sig===lastSig)return;lastSig=sig;
   const rows=emulate(lines,tail);
-  $('#term').innerHTML=rows.map(x=>`<div class="l raw">${esc(x.replace(/\s+$/,''))||'&nbsp;'}</div>`).join('');
+  $('#term').innerHTML=rows.map(x=>'<div class="l">'+rowHtml(x)+'</div>').join('');
   $('#screen').scrollTop=$('#screen').scrollHeight;
 }
 
@@ -474,7 +535,7 @@ function syncMods(){
     ctrl:ctrlOn,alt:altOn,shift:shiftOn,caps:capsOn}[b.dataset.mod]));
   $('#hint').textContent=(ctrlOn||altOn||shiftOn||capsOn)
     ? `修饰键已选中：${[ctrlOn&&'Ctrl',altOn&&'Alt',shiftOn&&'Shift',capsOn&&'Caps'].filter(Boolean).join('+')} → 点任意键组合发送；再点修饰键取消`
-    : 'CTRL 按一下选中、再按一下取消；选中后点 C = Ctrl+C 停掉当前脚本';
+    : '';
 }
 function toggleMod(m){
   if(m==='ctrl')ctrlOn=!ctrlOn;
@@ -530,7 +591,7 @@ document.querySelectorAll('#kbrows .k').forEach(b=>{
 /* 展开 / 收起 / 拖动 */
 function toggleKb(show){
   $('#kb').classList.toggle('show',show);
-  $('#toggle').textContent=show?'▼ 收起键盘':'▲ 全键盘';
+  $('#toggle').textContent=show?'✕':'⌨';
   if(show){
     const p=JSON.parse(localStorage.getItem('gh_kbpos')||'null');
     if(p){$('#kb').style.left=p.x+'px';$('#kb').style.top=p.y+'px';$('#kb').style.bottom='auto';}
@@ -655,7 +716,7 @@ function fmtRun(r){
 async function refreshRuns(){
   try{
     const rs=await listRuns();
-    $('#runlist').innerHTML=rs.length?rs.map(fmtRun).join(''):'<div class="tiny">暂无记录</div>';
+    $('#runlist').innerHTML=rs.length?rs.map(fmtRun).join(''):'<div class="tiny"></div>';
     $('#runlist').querySelectorAll('button[data-act]').forEach(b=>{
       b.onclick=()=>runAction(b.dataset.act,+b.dataset.id);
     });
@@ -776,8 +837,8 @@ async function refreshUploads(){
     $('#uplist').innerHTML=fs.length?fs.map(f=>
       `<div class="filerow"><a href="${esc(rawUrl(f.name))}" target="_blank" rel="noopener">${esc(f.name)}</a>`+
       `<span class="fsz">${(Number(f.size||0)/1024).toFixed(1)} KB</span></div>`).join('')
-      :'<div class="tiny">还没有小文件。大文件/数据库都在快照里自动保着。</div>';
-  }catch(e){$('#uplist').innerHTML='<div class="tiny">等第一轮自动保存完成后这里会列出文件</div>';}
+      :'<div class="tiny"></div>';
+  }catch(e){$('#uplist').innerHTML='<div class="tiny"></div>';}
 }
 let lastAuto='',lastAutoAt=0;
 async function pollAuto(force){
@@ -805,7 +866,7 @@ async function pollAuto(force){
   }catch(e){
     $('#autoInfo').innerHTML='<span class="warn">守护进程启动中，首轮自动保存约 30 秒后完成</span>';
     $('#auto').classList.remove('show');
-    $('#autoStat').innerHTML='<div class="tiny">等第一份快照生成，之后全自动，无需操作。</div>';
+    $('#autoStat').innerHTML='<div class="tiny"></div>';
   }
 }
 $('#autocol').onchange=async()=>{

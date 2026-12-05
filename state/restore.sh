@@ -163,25 +163,6 @@ else
   echo "[3.5] ⚠ replay_install.py 拉取失败，跳过重放"
 fi
 
-# ---------- 3.55 OpenClaw 服务端渲染页（零 JS / 零外链，换 VM 必带）----------
-# App 内嵌 WebView 不加载子资源、不执行脚本，官方 SPA 必然停在
-# "Control UI did not start"。边缘 Worker 把入口回源到这个 PHP 文件，
-# 主文档一个响应就是完整界面；文件本身必须在每台新 VM 上都存在。
-echo "[3.55] 落盘 OpenClaw 服务端渲染页 oc-static.php"
-curl -fsS "${AUTH[@]}" \
-  "https://api.github.com/repos/$REPO/contents/scripts/oc-static.php?ref=main&t=$(date +%s)" \
-  -o /tmp/oc-static.php 2>/dev/null || true
-if [ -s /tmp/oc-static.php ]; then
-  sudo -n cp -f /tmp/oc-static.php /var/www/html/oc-static.php 2>/dev/null || true
-  sudo -n chown www-data:www-data /var/www/html/oc-static.php 2>/dev/null || true
-  sudo -n chmod 644 /var/www/html/oc-static.php 2>/dev/null || true
-  echo "[3.55] ✓ $(wc -c < /var/www/html/oc-static.php) 字节"
-else
-  echo "[3.55] ⚠ 拉取失败，/k 会回退到正在恢复页"
-fi
-
-# ---------- 3.6 默认页处理（重要：绝不删用户自己的 index.html） ----------
-# 旧版这里无条件 rm -f index.html，会把快照解回来的用户首页一起删掉 —— 真 bug，已修。
 # 现在只删 nginx 镜像自带的那个欢迎页；用户文件原样保留。
 echo "[3.6] 清默认页 / 写干净占位"
 sudo -n rm -f /var/www/html/index.nginx-debian.html 2>/dev/null || true
@@ -261,34 +242,6 @@ else
   echo "  ⚠ ssh_tunnel.py 拉取失败"
 fi
 
-# ---------- 4.55 OpenClaw 全家桶（Ollama / 网关 / 插件 / 18789 隧道 / 状态心跳）----------
-# session.yml 只跑 restore.sh，以前这里【完全没有】拉起 OpenClaw，换 VM 后
-# 网关、大模型、专用隧道、状态心跳全部不在线，边缘只能回 503。现在统一交给
-# openclaw_boot.sh 常驻守护：自带 flock 单实例（重复拉起不会打架），主循环
-# 每 20s 自愈一次（缺什么补什么），并持续写状态心跳让边缘知道该往哪打。
-echo "[4.55] 拉起 OpenClaw 全家桶守护"
-curl -fsS "${AUTH[@]}" \
-  "https://api.github.com/repos/$REPO/contents/scripts/openclaw_boot.sh?ref=main&t=$(date +%s)" \
-  -o /tmp/oc_boot_restore.sh 2>/dev/null || true
-if [ -s /tmp/oc_boot_restore.sh ]; then
-  mkdir -p /home/runner/autostart 2>/dev/null || true
-  cp -f /tmp/oc_boot_restore.sh /home/runner/autostart/openclaw-boot.sh 2>/dev/null || true
-  chmod +x /home/runner/autostart/openclaw-boot.sh 2>/dev/null || true
-  nohup setsid env GH_TOKEN="${GH_TOKEN:-}" GITHUB_REPOSITORY="$REPO" BRANCH="${BRANCH:-main}" \
-    bash /tmp/oc_boot_restore.sh </dev/null >/tmp/oc_boot_restore.log 2>&1 & disown 2>/dev/null || true
-  echo "[4.55] ✓ 守护已后台常驻（autostart 里也放了一份，双重保险）"
-  for i in $(seq 1 18); do
-    G=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:18789/readyz 2>/dev/null || echo 000)
-    O=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:11434/api/tags 2>/dev/null || echo 000)
-    echo "[4.55] 第 ${i} 次 -> gateway=$G ollama=$O"
-    [ "$G" = "200" ] && [ "$O" = "200" ] && break
-    sleep 5
-  done
-else
-  echo "[4.55] ⚠ openclaw_boot.sh 拉取失败，跳过（边缘会显示正在恢复）"
-fi
-
-# ---------- 4.6 保险箱还原后，重启全部服务并确认都活着 ----------
 echo "[4.6] 解密还原完成，统一重启全部服务"
 sudo -n systemctl daemon-reload 2>/dev/null || true
 sudo -n systemctl restart nginx 2>/dev/null || sudo -n nginx 2>/dev/null || true

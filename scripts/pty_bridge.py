@@ -352,13 +352,57 @@ print('bridge start sid=%s baseline_seq=%s dur=%dmin prep_at=%dmin final_at=%dmi
 threading.Thread(target=dispatch_standby, daemon=True).start()
 threading.Thread(target=finalize_thread, daemon=True).start()
 
+UBUNTU_PS1 = (
+    r'\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}'
+    r'\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+)
+
+def start_autosave():
+    """自动保存守护在 PTY 之外启动。
+    终端开机就是干净的 Ubuntu 彩色提示符，不回显任何启动命令、不打印任何横幅。
+    这里只由主会话调用（standby 不经过此分支），避免两台 VM 并发写快照。"""
+    hdr = {'Authorization': 'Bearer ' + TOKEN,
+           'Accept': 'application/vnd.github.raw',
+           'User-Agent': 'github-console-pty'}
+    for name, dest in (('scripts/autosave.py', '/tmp/autosave.py'),
+                       ('scripts/data_vault.py', '/tmp/data_vault.py')):
+        try:
+            u = API + name + '?ref=' + BRANCH + '&t=' + str(time.time())
+            with urllib.request.urlopen(urllib.request.Request(u, headers=hdr), timeout=30) as f:
+                open(dest, 'wb').write(f.read())
+        except Exception as e:
+            print('autosave download err', name, e, flush=True)
+    try:
+        with open('/tmp/autosave.env', 'w') as f:
+            f.write('GH_TOKEN=%s\nGITHUB_REPOSITORY=%s\nBRANCH=%s\nGITHUB_RUN_ID=%s\n'
+                    % (TOKEN, REPO, BRANCH, SID))
+    except Exception as e:
+        print('autosave env err', e, flush=True)
+    try:
+        if os.path.getsize('/tmp/autosave.py') > 0:
+            logf = open('/tmp/autosave.log', 'ab')
+            subprocess.Popen(
+                ['setsid', 'bash', '-c',
+                 'while true; do sudo -n -E python3 /tmp/autosave.py --watch; sleep 10; done'],
+                stdin=subprocess.DEVNULL, stdout=logf, stderr=subprocess.STDOUT,
+                start_new_session=True)
+            print('autosave daemon started outside PTY', flush=True)
+    except Exception as e:
+        print('autosave daemon err', e, flush=True)
+
 pid, fd = pty.fork()
 if pid == 0:
-    # 保留 ECHO / ISIG / ICANON：和真 Ubuntu 终端一致
-    os.environ['PS1'] = '$ '
+    # 真 Ubuntu 交互终端：256 色、彩色 PS1、标准作业控制。零启动横幅。
+    os.environ['PS1'] = UBUNTU_PS1
     os.environ['TERM'] = 'xterm-256color'
     os.environ['DEBIAN_FRONTEND'] = 'noninteractive'
-    os.execv('/bin/bash', ['bash', '--noprofile', '--norc'])
+    os.environ['LS_COLORS'] = ('di=01;34:ln=01;36:ex=01;32:*.tar=01;31:*.gz=01;31:'
+                               '*.py=01;33:*.js=01;33:*.md=01;36:*.html=01;35')
+    try:
+        os.chdir(os.environ.get('GITHUB_WORKSPACE') or os.path.expanduser('~'))
+    except OSError:
+        pass
+    os.execv('/bin/bash', ['bash', '--noprofile', '--norc', '-i'])
 
 try:
     fcntl.ioctl(fd, termios.TIOCSWINSZ, struct.pack('HHHH', 48, 160, 0, 0))
@@ -367,55 +411,11 @@ except Exception:
 os.set_blocking(fd, False)
 io_fd[0] = fd
 threading.Thread(target=io_server, daemon=True).start()
-
 threading.Thread(target=reader, args=(fd,), daemon=True).start()
 threading.Thread(target=writer, daemon=True).start()
 threading.Thread(target=poller, args=(fd,), daemon=True).start()
 threading.Thread(target=gc_inputs, daemon=True).start()
-
-boot = (
-    'cd "$GITHUB_WORKSPACE" 2>/dev/null || true\n'
-    'echo "== 空会话已启动（纯 Ubuntu，未预装任何面板）=="\n'
-    '. /etc/os-release; echo "$PRETTY_NAME  |  $(id -un)@$(hostname)"\n'
-    'echo "sudo / docker / nginx 均可直接使用"\n'
-    # 全自动持久化：接力后自动恢复数据 + 后台守护自动保存，用户零操作。
-    # 用 setsid 完全脱离 PTY 会话，避免被 SIGTTIN/SIGHUP 停住。
-    # 脚本实时从仓库拉，当前 checkout 是旧版也没关系。
-    # restore.sh 已由 workflow 的前置 step 前台跑完（必执行，不靠 PTY 写入），
-    # 这里只拉 autosave 守护，避免两台 VM 并发解快照互相覆盖。
-    'mkdir -p ~/upload\n'
-    'curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" '
-    '"https://api.github.com/repos/$GITHUB_REPOSITORY/contents/scripts/autosave.py?ref=main" '
-    '-o /tmp/autosave.py 2>/dev/null || true\n'
-    # 加密保险箱模块必须和 autosave 放同一目录，否则独立跑 /tmp/autosave.py
-    # 时 import data_vault 会失败，导致每轮悄悄跳过加密包。
-    'curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" '
-    '"https://api.github.com/repos/$GITHUB_REPOSITORY/contents/scripts/data_vault.py?ref=main" '
-    '-o /tmp/data_vault.py 2>/dev/null || true\n'
-    # 守护以 root 跑：/www、/var/lib/mysql 等软件目录常是 root:700，
-    # 普通用户 os.walk 进不去会漏扫。env 落文件供 sudo -E 兜底。
-    'printf "GH_TOKEN=%s\\nGITHUB_REPOSITORY=%s\\nBRANCH=%s\\nGITHUB_RUN_ID=%s\\n" '
-    '"$GH_TOKEN" "$GITHUB_REPOSITORY" "$BRANCH" "$GITHUB_RUN_ID" > /tmp/autosave.env\n'
-    # 自愈循环：守护万一异常退出，10 秒后自动重启；nohup+setsid 三重隔离，
-    # 终端里按 Ctrl+C / 关页面都带不走它。
-    'if [ -s /tmp/autosave.py ]; then nohup setsid bash -c "while true; do sudo -n -E python3 /tmp/autosave.py --watch; sleep 10; done" </dev/null >/tmp/autosave.log 2>&1 & disown 2>/dev/null || true; fi\n'
-    'echo "== 全自动持久化已开启：用户/软件目录改动自动进仓库，接力自动还原 =="\n'
-)
-# 单独拼接，避免 % 作用于整块（块里 printf 自带 %s）
-boot += ('echo "== 本轮时长 %d 分钟 | 第 %d 分钟开影子机预热(留 %d 分钟) | 第 %d 分钟最后同步 =="\n'
-         % (DUR_MIN, PREP_AT, PREP_MIN, FINAL_AT))
-boot += 'echo "== 自动保存每轮随机 3~10 分钟；段末强制同步后换新 VM =="\n'
-time.sleep(1)
-print('bridge writing boot, sid=%s' % SID, flush=True)
-try:
-    b = boot.encode(); off = 0
-    while off < len(b):
-        try:
-            off += os.write(fd, b[off:])
-        except BlockingIOError:
-            time.sleep(0.1)
-except OSError as e:
-    print('boot write err', e, flush=True)
+start_autosave()
 
 end = time.time() + DUR_MIN * 60
 while alive and time.time() < end:

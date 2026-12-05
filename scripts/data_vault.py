@@ -36,7 +36,6 @@ VAULT_DIRS = [
     '/opt/1panel/ssl',
     '/opt/1panel/data/acme',
     '/etc/ssl/1panel',
-    '/var/lib/openclaw/state',   # OpenClaw 会话/记忆/配置/凭据，只以密文进仓库
 ]
 
 H = {'Authorization': 'Bearer ' + TOKEN,

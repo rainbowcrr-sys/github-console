@@ -1,6 +1,6 @@
 {
   "updated_at": "20261205T001046Z",
-  "count": 400,
+  "count": 393,
   "files": [
     {
       "name": "home/runner/.bash_profile",
@@ -15,28 +15,8 @@
       "size": 167
     },
     {
-      "name": "home/runner/.ollama/id_ed25519",
-      "size": 387
-    },
-    {
-      "name": "home/runner/.openclaw-cli/bin/openclaw",
-      "size": 24736
-    },
-    {
-      "name": "home/runner/.openclaw/state/yuanbao/sticker-cache.json",
-      "size": 18833
-    },
-    {
       "name": "home/runner/.profile",
       "size": 807
-    },
-    {
-      "name": "home/runner/autostart/openclaw-boot.sh",
-      "size": 31876
-    },
-    {
-      "name": "home/runner/oc_boot.sh",
-      "size": 31876
     },
     {
       "name": "opt/volume-initializer/initialize-volume.sh",
@@ -413,14 +393,6 @@
     {
       "name": "var/www/html/index.php",
       "size": 24952
-    },
-    {
-      "name": "var/www/html/oc-bridge.php",
-      "size": 3309
-    },
-    {
-      "name": "var/www/html/oc-static.php",
-      "size": 15279
     },
     {
       "name": "var/www/html/privacy/index.html",

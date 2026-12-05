@@ -76,7 +76,6 @@ SKIP_DIR = {
     'microsoft', 'actions', 'runner', 'pipx', 'pipx_bin', 'google', 'az',
     'runner-cache', 'actionarchivecache', 'pipelinesagent-cache', 'hca',
     'primer', 'post-generation', 'containerd', 'actions-runner',
-    'ollama-models', 'blobs', 'manifests',   # 本地大模型权重不进快照
     'ssl', 'ssh', 'alternatives', 'pam.d', 'security',     # /etc 下的系统关键/密钥
     # 镜像自带的大块（实测：.dotnet 139MB、MySQL 系统表 188MB、PG 系统库 39MB）
     # 接力后新 VM 完全一样，打进去只会触发总量熔断、把整轮快照拦掉。
@@ -109,7 +108,6 @@ VAULT_DIRS = [
     '/opt/1panel/ssl',
     '/opt/1panel/data/acme',
     '/etc/ssl/1panel',
-    '/var/lib/openclaw/state',   # OpenClaw 会话/记忆/配置/凭据，只以密文进仓库
 ]
 
 
@@ -134,7 +132,6 @@ SKIP_PATH_GLOBS = [
     '/opt/1panel/ssl/*',
     '/opt/1panel/data/acme/*',
     '/etc/ssl/1panel/*',
-    '/var/lib/openclaw/state/*',
 ]
 MAX_SCAN_BYTES = 250 * 1024 * 1024   # 兜底：扫出来超过 250MB 说明混进镜像目录，拒绝打包
 # /usr/local 整盘是镜像自带（849MB）不能扫，但手动装的软件可能留小工具脚本在这里，
