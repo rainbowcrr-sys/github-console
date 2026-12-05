@@ -2106,7 +2106,6 @@
       "egress-outbound-proxy.service",
       "hosted-compute-agent.service",
       "initialize-volume.service",
-      "ollama.service",
       "primer.service",
       "update-aws-apt-source.service"
     ],
