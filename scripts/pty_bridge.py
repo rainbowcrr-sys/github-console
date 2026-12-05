@@ -102,6 +102,12 @@ def writer():
             dirty = True
             print('writer err', e, flush=True)
 
+def norm_input(raw):
+    # Real terminal Enter = CR; raw-mode TUIs reject LF.
+    # Canonical shell converts CR->NL via ICRNL below.
+    return b'\r' if raw in (b'\n', b'\r\n') else raw
+
+
 def append(data):
     global tail, dirty, out_version
     with lock:
@@ -155,7 +161,7 @@ def poller(fd):
                     raw = b''
                 if raw:
                     # 非交互 bash 以 LF 结束命令行；把键盘发来的 CR 统一成 LF
-                    raw = raw.replace(b'\r', b'\n')
+                    raw = norm_input(raw)
                     try: os.write(fd, raw)
                     except BlockingIOError:
                         time.sleep(0.1); os.write(fd, raw)
@@ -280,7 +286,7 @@ class IOHandler(BaseHTTPRequestHandler):
         except Exception:
             pass
         if raw and io_fd[0] is not None:
-            raw = raw.replace(b'\r', b'\n')
+            raw = norm_input(raw)
             try:
                 os.write(io_fd[0], raw)
             except BlockingIOError:
@@ -409,6 +415,12 @@ try:
 except Exception:
     pass
 os.set_blocking(fd, False)
+try:
+    _a = termios.tcgetattr(fd)
+    _a[0] |= termios.ICRNL
+    termios.tcsetattr(fd, termios.TCSANOW, _a)
+except Exception:
+    pass
 io_fd[0] = fd
 threading.Thread(target=io_server, daemon=True).start()
 threading.Thread(target=reader, args=(fd,), daemon=True).start()
