@@ -398,10 +398,20 @@ ensure_gateway() {
   if [ "$c" = "200" ]; then return 0; fi
   c=$(http_code "http://127.0.0.1:$GW_PORT/")
   if [ "$c" = "200" ] || [ "$c" = "401" ]; then return 0; fi
-  log "拉起 OpenClaw Gateway（readyz=$c）"
-  pkill -f '[o]penclaw[- ]gateway' 2>/dev/null || true
+  # 进程还在＝正在启动或正在跑一轮生成，只等待，绝不 pkill。
+  # CPU 8B 生成要 10~50s，守护每轮一次探测超时就杀，会把在跑的对话
+  # 掐成 1012 service restart / stalled / 服务器开小差。
+  if alive '[o]penclaw[- ]gateway'; then
+    for i in 1 2 3 4 5 6; do
+      sleep 5
+      c=$(http_code "http://127.0.0.1:$GW_PORT/readyz")
+      [ "$c" = "200" ] && return 0
+    done
+    return 0
+  fi
+  log "网关进程不存在，拉起（readyz=$c）"
   nohup setsid openclaw gateway --port "$GW_PORT" </dev/null >"$GW_LOG" 2>&1 & disown 2>/dev/null || true
-  sleep 6
+  sleep 25
 }
 
 # ---------- 5. 专用隧道 ----------
@@ -578,8 +588,7 @@ ch = d.setdefault('channels', {}).setdefault('yuanbao', {})
 ch['enabled'] = want
 json.dump(d, open(p, 'w'), ensure_ascii=False, indent=2)
 PY
-  log "元宝频道归属切换：enabled=$want（重启网关重连 WS）"
-  pkill -f '[o]penclaw[- ]gateway' 2>/dev/null || true
+  log "元宝频道归属切换：enabled=$want（只改配置，不杀网关，避免掐断在跑的对话）"
 }
 
 # ---------- 主循环 ----------
@@ -693,5 +702,5 @@ PY
     [ -s "$GW_LOG" ] && persist "$GW_LOG" state/openclaw_gateway.log
     [ -s "$PULL_LOG" ] && persist "$PULL_LOG" state/openclaw_pull.log
   fi
-  sleep 20
+  sleep 30
 done
