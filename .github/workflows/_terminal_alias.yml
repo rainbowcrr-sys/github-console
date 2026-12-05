@@ -1,0 +1,125 @@
+name: 临时绑定 terminal 别名域名
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      PANEL_KEY: ${{ secrets.PANEL_KEY }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 绑定现有终端 Worker 到新域名并实测
+        run: |
+          python3 - <<'PYEOF'
+          import os, json, time, base64, urllib.request, urllib.error, urllib.parse
+          tok = os.environ['CF_API_TOKEN']; acc = os.environ['CF_ACCOUNT_ID']
+          key = os.environ['PANEL_KEY']
+          host = 'terminal.rainbowcrrsys.de5.net'
+          zid_known = 'a982eb1e2711eac5e01dbad248abaf9e'
+          BASE = 'https://api.cloudflare.com/client/v4'
+          H = {'Authorization':'Bearer '+tok, 'Content-Type':'application/json', 'User-Agent':'terminal-alias'}
+          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'host': host, 'steps': []}
+          def req(m, p, body=None):
+              u = BASE + p
+              d = json.dumps(body).encode() if body is not None else None
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u, data=d, method=m, headers=H), timeout=50) as f:
+                      return f.status, json.loads(f.read())
+              except urllib.error.HTTPError as e:
+                  try: return e.code, json.loads(e.read())
+                  except Exception: return e.code, {}
+              except Exception as e:
+                  return 0, {'err': str(e)[:140]}
+          def rec(name, st, j):
+              out['steps'].append({'name': name, 'http': st, 'success': j.get('success'),
+                                   'errors': str(j.get('errors') or j.get('err') or '')[:200]})
+              print(name, st, j.get('success'), str(j.get('errors') or j.get('err') or '')[:120], flush=True)
+          # 0) zone
+          st, j = req('GET', '/zones?name=de5.net&per_page=50')
+          zid = zid_known
+          for z in (j.get('result') or []):
+              if z.get('name') == 'de5.net': zid = z['id']; break
+          out['zone_id'] = zid
+          print('zone', zid, flush=True)
+          # 1) 确认现有终端 Worker 存在
+          st, j = req('GET', '/accounts/%s/workers/scripts/panel-edge' % acc)
+          rec('worker_exists', st, j)
+          # 2) 现有绑定
+          st, j = req('GET', '/accounts/%s/workers/domains' % acc)
+          doms = j.get('result') or []
+          out['existing_domains'] = [d.get('hostname') for d in doms]
+          print('existing domains', out['existing_domains'], flush=True)
+          bound = False
+          same = [d for d in doms if d.get('hostname') == host]
+          if same and all(d.get('service') == 'panel-edge' for d in same):
+              rec('domain_already_bound', 200, {'success': True}); bound = True
+          else:
+              for d in same:
+                  req('DELETE', '/accounts/%s/workers/domains/%s' % (acc, d.get('id')))
+              st, j = req('POST', '/accounts/%s/workers/domains' % acc,
+                          {'zone_id': zid, 'hostname': host, 'service': 'panel-edge',
+                           'environment': 'production'})
+              rec('bind_workers_domain', st, j)
+              bound = st in (200, 201) and j.get('success') is True
+          # 3) 回退：zone route + DNS
+          if not bound:
+              st, j = req('GET', '/zones/%s/workers/routes' % zid)
+              for r in (j.get('result') or []):
+                  if host in str(r.get('pattern','')):
+                      req('DELETE', '/zones/%s/workers/routes/%s' % (zid, r.get('id')))
+              st, j = req('POST', '/zones/%s/workers/routes' % zid,
+                          {'pattern': host + '/*', 'script': 'panel-edge'})
+              rec('bind_zone_route', st, j)
+              st, j = req('GET', '/zones/%s/dns_records?name=%s&per_page=100' % (zid, host))
+              recs = [x for x in (j.get('result') or []) if x.get('type') in ('A','AAAA','CNAME')]
+              if not recs:
+                  st, j = req('POST', '/zones/%s/dns_records' % zid,
+                              {'type':'A','name':host,'content':'192.0.2.1','proxied':True})
+                  rec('create_dns', st, j)
+              else:
+                  rec('create_dns', 200, {'success': True})
+          # 4) 实测：带口令的入口 + 同一 PTY 的 /io/ping + 裸域名应拒绝
+          time.sleep(4)
+          def hit(url):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'terminal-alias'}), timeout=30) as f:
+                      return f.status, f.read()[:300].decode('utf-8','replace')
+              except urllib.error.HTTPError as e: return e.code, ''
+              except Exception as e: return 0, str(e)[:80]
+          u1 = 'https://' + host + '/?k=' + urllib.parse.quote(key) + '&v=' + str(int(time.time()))
+          c1, b1 = hit(u1)
+          out['page_with_key'] = c1
+          out['page_is_ubuntu'] = ('ubuntu' in b1.lower() or 'ansi' in b1.lower() or len(b1) > 100)
+          print('page with key', c1, 'bytes', len(b1), flush=True)
+          u2 = 'https://' + host + '/io/ping?k=' + urllib.parse.quote(key) + '&v=' + str(int(time.time()))
+          c2, b2 = hit(u2)
+          out['io_ping'] = c2
+          out['io_body'] = b2[:200]
+          print('io/ping', c2, b2[:160], flush=True)
+          c3, _ = hit('https://' + host + '/')
+          out['bare_no_cookie'] = c3
+          print('bare', c3, flush=True)
+          out['ok'] = (c1 == 200 and c2 == 200 and c3 in (401, 403))
+          # 5) 写结果（不含口令明文）
+          gh = os.environ['GH_TOKEN']; repo = os.environ['GITHUB_REPOSITORY']
+          u = 'https://api.github.com/repos/%s/contents/state/terminal_alias.json' % repo
+          h = {'Authorization':'Bearer '+gh,'Accept':'application/vnd.github+json','User-Agent':'alias','Content-Type':'application/json'}
+          b = {'message':'alias: terminal 域名绑定结果',
+               'content':base64.b64encode(json.dumps(out,ensure_ascii=False,indent=2).encode()).decode(),'branch':'main'}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(u+'?t='+str(time.time()),headers=h),timeout=25) as f:
+                  b['sha']=json.loads(f.read())['sha']
+          except Exception: pass
+          try:
+              with urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(b).encode(),method='PUT',headers=h),timeout=30) as f:
+                  print('result saved', f.status, flush=True)
+          except Exception as e: print('save err', str(e)[:100], flush=True)
+          print('ALIAS_DONE ok=%s' % out['ok'], flush=True)
+          PYEOF
