@@ -1,0 +1,68 @@
+name: 临时清理旧边缘入口
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 删除 Worker / 绑定 / 路由 / DNS
+        run: |
+          python3 - <<'PYEOF'
+          import os, json, time, base64, urllib.request, urllib.error
+          tok = os.environ['CF_API_TOKEN']; acc = os.environ['CF_ACCOUNT_ID']
+          zid = 'a982eb1e2711eac5e01dbad248abaf9e'
+          host = 'openclaw.rainbowcrrsys.de5.net'
+          BASE = 'https://api.cloudflare.com/client/v4'
+          H = {'Authorization': 'Bearer '+tok, 'Content-Type': 'application/json', 'User-Agent': 'cleanup'}
+          out = {'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'steps': []}
+          def req(m, p):
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(BASE+p, method=m, headers=H), timeout=45) as f:
+                      return f.status, json.loads(f.read())
+              except urllib.error.HTTPError as e:
+                  try: return e.code, json.loads(e.read())
+                  except Exception: return e.code, {}
+              except Exception as e:
+                  return 0, {'err': str(e)[:120]}
+          def rec(name, st, j):
+              out['steps'].append({'name': name, 'http': st, 'success': j.get('success'), 'errors': str(j.get('errors'))[:160]})
+              print(name, st, j.get('success'), flush=True)
+          st, j = req('DELETE', '/accounts/%s/workers/scripts/openclaw-edge' % acc)
+          rec('delete_worker_script', st, j)
+          st, j = req('GET', '/accounts/%s/workers/domains' % acc)
+          for d in (j.get('result') or []):
+              if host in str(d.get('hostname','')):
+                  s2, j2 = req('DELETE', '/accounts/%s/workers/domains/%s' % (acc, d.get('id')))
+                  rec('delete_domain', s2, j2)
+          st, j = req('GET', '/zones/%s/workers/routes' % zid)
+          for r in (j.get('result') or []):
+              if host in str(r.get('pattern','')):
+                  s2, j2 = req('DELETE', '/zones/%s/workers/routes/%s' % (zid, r.get('id')))
+                  rec('delete_route', s2, j2)
+          st, j = req('GET', '/zones/%s/dns_records?name=%s&per_page=100' % (zid, host))
+          for r in (j.get('result') or []):
+              s2, j2 = req('DELETE', '/zones/%s/dns_records/%s' % (zid, r.get('id')))
+              rec('delete_dns', s2, j2)
+          gh = os.environ['GH_TOKEN']; repo = os.environ['GITHUB_REPOSITORY']
+          u = 'https://api.github.com/repos/%s/contents/state/_oc_cf_cleanup.json' % repo
+          h = {'Authorization':'Bearer '+gh,'Accept':'application/vnd.github+json','User-Agent':'cleanup','Content-Type':'application/json'}
+          b = {'message':'cleanup: 边缘入口清理结果','content':base64.b64encode(json.dumps(out,ensure_ascii=False,indent=2).encode()).decode(),'branch':'main'}
+          try:
+              with urllib.request.urlopen(urllib.request.Request(u+'?t='+str(time.time()),headers=h),timeout=25) as f:
+                  b['sha']=json.loads(f.read())['sha']
+          except Exception: pass
+          try:
+              with urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(b).encode(),method='PUT',headers=h),timeout=30) as f:
+                  print('result saved', f.status, flush=True)
+          except Exception as e: print('save err', str(e)[:100], flush=True)
+          print('CLEAN_DONE', flush=True)
+          PYEOF
