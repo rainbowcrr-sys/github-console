@@ -1,16 +1,16 @@
 {
-  "id": "snap_20261206T031749Z_254133",
+  "id": "snap_20261206T041638Z_254133",
   "session_id": "47602254133",
-  "created_at": "20261206T031749Z",
+  "created_at": "20261206T041638Z",
   "vault": "ok",
   "interval_sec": "random:180-600",
-  "fingerprint": "69168825fe7490bdf297a65839db21ff7e315366b885a9fb35c4aa40764e4b3a|b2e4015858df00f8",
-  "bytes": 2951896,
+  "fingerprint": "fd3183f3bddbc19a5d283870772dc644c0c2cd07ca7083f7b2eace1724586f0e|d57a78a37cacfd11",
+  "bytes": 2951900,
   "parts": 1,
   "chunk": 4194304,
-  "part_prefix": "state/autosave/snap_20261206T031749Z_254133/part_",
-  "file_count": 524,
-  "total_bytes": 34748136,
+  "part_prefix": "state/autosave/snap_20261206T041638Z_254133/part_",
+  "file_count": 525,
+  "total_bytes": 34772872,
   "small_files": [
     "home/runner/.bash_profile",
     "home/runner/.bashrc",
@@ -24,6 +24,7 @@
     "usr/local/bin/n",
     "usr/local/bin/npm",
     "usr/local/bin/npx",
+    "usr/local/bin/openclaw",
     "usr/local/bin/pipx",
     "usr/local/bin/register-python-argcomplete",
     "usr/local/bin/userpath",
@@ -410,8 +411,7 @@
     "etc/systemd/system/multi-user.target.wants/console-setup.service",
     "etc/systemd/system/multi-user.target.wants/containerd.service",
     "etc/systemd/system/multi-user.target.wants/cron.service",
-    "etc/systemd/system/multi-user.target.wants/dmesg.service",
-    "etc/systemd/system/multi-user.target.wants/docker.service"
+    "etc/systemd/system/multi-user.target.wants/dmesg.service"
   ],
   "watch_dirs": [
     "/home/runner",
@@ -2095,6 +2095,7 @@
       "corepack@0.36.0",
       "n@12.0.0",
       "npm@11.19.1",
+      "openclaw@2026.9.37",
       "yarn@1.22.22"
     ],
     "pip_user": "",

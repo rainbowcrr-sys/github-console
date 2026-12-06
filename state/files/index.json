@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261206T031749Z",
+  "updated_at": "20261206T041638Z",
   "count": 400,
   "files": [
     {
@@ -49,6 +49,10 @@
     {
       "name": "usr/local/bin/npx",
       "size": 2921
+    },
+    {
+      "name": "usr/local/bin/openclaw",
+      "size": 24736
     },
     {
       "name": "usr/local/bin/pipx",
@@ -1597,10 +1601,6 @@
     {
       "name": "etc/systemd/system/multi-user.target.wants/dmesg.service",
       "size": 409
-    },
-    {
-      "name": "etc/systemd/system/multi-user.target.wants/docker.service",
-      "size": 1268
     }
   ],
   "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
