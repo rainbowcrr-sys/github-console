@@ -1,13 +1,13 @@
 {
   "status": "ready",
-  "site": "https://during-sox-wrestling-lot.trycloudflare.com",
-  "io": "https://lens-bicycle-harbour-screen.trycloudflare.com",
+  "site": "https://respondents-broker-shake-difference.trycloudflare.com",
+  "io": "https://acdbentity-lopez-trusts-survivor.trycloudflare.com",
   "panel": "https://administratorterminal.rainbowcrrsys.de5.net",
   "site_url": "https://rainbowcrrsys.de5.net",
   "panel_url": "https://administratorterminal.rainbowcrrsys.de5.net",
-  "version": 1796548056164,
+  "version": 1796548063158,
   "note": "纯 Nginx + PHP + Node.js；主站走隧道，终端走同域 /io/* 直连 PTY；接力只换隧道不改域名",
-  "updated_at": "2026-12-06T05:54:28Z",
+  "updated_at": "2026-12-06T09:07:43Z",
   "ssh": {
     "host": "gdljm-20-221-70-227.run.pinggy-free.link",
     "port": 39915,
