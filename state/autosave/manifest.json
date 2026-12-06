@@ -1,20 +1,21 @@
 {
-  "id": "snap_20261206T041638Z_254133",
+  "id": "snap_20261206T042615Z_254133",
   "session_id": "47602254133",
-  "created_at": "20261206T041638Z",
+  "created_at": "20261206T042615Z",
   "vault": "ok",
   "interval_sec": "random:180-600",
-  "fingerprint": "fd3183f3bddbc19a5d283870772dc644c0c2cd07ca7083f7b2eace1724586f0e|d57a78a37cacfd11",
-  "bytes": 2951900,
+  "fingerprint": "fff38d1590d80a4fd1c2a1b77ad1f7e3d1412306cf198c989e2a6355316f6bcb|d57a78a37cacfd11",
+  "bytes": 3012922,
   "parts": 1,
   "chunk": 4194304,
-  "part_prefix": "state/autosave/snap_20261206T041638Z_254133/part_",
-  "file_count": 525,
-  "total_bytes": 34772872,
+  "part_prefix": "state/autosave/snap_20261206T042615Z_254133/part_",
+  "file_count": 530,
+  "total_bytes": 37764646,
   "small_files": [
     "home/runner/.bash_profile",
     "home/runner/.bashrc",
     "home/runner/.docker/config.json",
+    "home/runner/.openclaw/openclaw.json",
     "home/runner/.profile",
     "usr/local/bin/LICENSE.txt",
     "usr/local/bin/activate-global-python-argcomplete",
@@ -410,8 +411,7 @@
     "etc/systemd/system/multi-user.target.wants/chrony.service",
     "etc/systemd/system/multi-user.target.wants/console-setup.service",
     "etc/systemd/system/multi-user.target.wants/containerd.service",
-    "etc/systemd/system/multi-user.target.wants/cron.service",
-    "etc/systemd/system/multi-user.target.wants/dmesg.service"
+    "etc/systemd/system/multi-user.target.wants/cron.service"
   ],
   "watch_dirs": [
     "/home/runner",
